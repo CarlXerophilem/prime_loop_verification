@@ -1,0 +1,681 @@
+{
+  "description": "GPF迭代循环检测：a_{n+1} = k * gpf(a_n) + (gpf(a_n) mod 10)",
+  "n_range": "2 ~ 200000",
+  "k_range": "2 ~21",
+  "max_steps": 5000,
+  "results": [
+    {
+      "k": 10,
+      "total_cycles": 1,
+      "cycles": [
+        {
+          "length": 26,
+          "cycle": [
+            233,
+            2333,
+            23333,
+            233333,
+            6611,
+            6011,
+            60111,
+            66799,
+            9977,
+            9077,
+            3133,
+            2411,
+            24111,
+            477,
+            533,
+            411,
+            1377,
+            177,
+            599,
+            5999,
+            8577,
+            9533,
+            95333,
+            136199,
+            194577,
+            8211
+          ],
+          "min_element": 177
+        }
+      ],
+      "all_converge": true,
+      "non_convergent_examples": []
+    },
+    {
+      "k": 11,
+      "total_cycles": 6,
+      "cycles": [
+        {
+          "length": 1,
+          "cycle": [
+            36
+          ],
+          "min_element": 36
+        },
+        {
+          "length": 1,
+          "cycle": [
+            60
+          ],
+          "min_element": 60
+        },
+        {
+          "length": 1,
+          "cycle": [
+            84
+          ],
+          "min_element": 84
+        },
+        {
+          "length": 1,
+          "cycle": [
+            121
+          ],
+          "min_element": 121
+        },
+        {
+          "length": 8,
+          "cycle": [
+            786,
+            1451,
+            15971,
+            175691,
+            1932611,
+            1250522,
+            75588,
+            69296
+          ],
+          "min_element": 786
+        },
+        {
+          "length": 3,
+          "cycle": [
+            14979,
+            54933,
+            201428
+          ],
+          "min_element": 14979
+        }
+      ],
+      "all_converge": true,
+      "non_convergent_examples": []
+    },
+    {
+      "k": 12,
+      "total_cycles": 3,
+      "cycles": [
+        {
+          "length": 2,
+          "cycle": [
+            445,
+            1073
+          ],
+          "min_element": 445
+        },
+        {
+          "length": 18,
+          "cycle": [
+            3521,
+            6047,
+            72575,
+            34847,
+            418175,
+            4673,
+            56081,
+            672977,
+            8075729,
+            38749,
+            464989,
+            4411,
+            4817,
+            57809,
+            693713,
+            224993,
+            2699921,
+            75887
+          ],
+          "min_element": 3521
+        },
+        {
+          "length": 5,
+          "cycle": [
+            2395,
+            5759,
+            5327,
+            9137,
+            109649
+          ],
+          "min_element": 2395
+        }
+      ],
+      "all_converge": true,
+      "non_convergent_examples": []
+    },
+    {
+      "k": 13,
+      "total_cycles": 6,
+      "cycles": [
+        {
+          "length": 1,
+          "cycle": [
+            98
+          ],
+          "min_element": 98
+        },
+        {
+          "length": 1,
+          "cycle": [
+            154
+          ],
+          "min_element": 154
+        },
+        {
+          "length": 1,
+          "cycle": [
+            169
+          ],
+          "min_element": 169
+        },
+        {
+          "length": 2,
+          "cycle": [
+            535,
+            1394
+          ],
+          "min_element": 535
+        },
+        {
+          "length": 2,
+          "cycle": [
+            2182,
+            14195
+          ],
+          "min_element": 2182
+        },
+        {
+          "length": 6,
+          "cycle": [
+            51868,
+            168577,
+            75571,
+            982425,
+            170295,
+            147593
+          ],
+          "min_element": 51868
+        }
+      ],
+      "all_converge": true,
+      "non_convergent_examples": []
+    },
+    {
+      "k": 14,
+      "total_cycles": 9,
+      "cycles": [
+        {
+          "length": 1,
+          "cycle": [
+            75
+          ],
+          "min_element": 75
+        },
+        {
+          "length": 1,
+          "cycle": [
+            105
+          ],
+          "min_element": 105
+        },
+        {
+          "length": 1,
+          "cycle": [
+            165
+          ],
+          "min_element": 165
+        },
+        {
+          "length": 1,
+          "cycle": [
+            195
+          ],
+          "min_element": 195
+        },
+        {
+          "length": 14,
+          "cycle": [
+            1537,
+            753,
+            3527,
+            49391,
+            691487,
+            122545,
+            343135,
+            73907,
+            1034699,
+            149351,
+            2090927,
+            88441,
+            20987,
+            9483
+          ],
+          "min_element": 753
+        },
+        {
+          "length": 24,
+          "cycle": [
+            331,
+            4643,
+            65011,
+            910163,
+            20263,
+            12347,
+            172871,
+            2420207,
+            6151,
+            86119,
+            109609,
+            1534529,
+            93823,
+            77269,
+            1081769,
+            2427,
+            11337,
+            52919,
+            740879,
+            100713,
+            7975,
+            407,
+            527,
+            437
+          ],
+          "min_element": 331
+        },
+        {
+          "length": 19,
+          "cycle": [
+            587,
+            8231,
+            115247,
+            146683,
+            2053567,
+            701227,
+            9817187,
+            2329505,
+            6522623,
+            6287,
+            88019,
+            1232267,
+            40979,
+            13343,
+            16991,
+            18303,
+            85425,
+            949,
+            1025
+          ],
+          "min_element": 587
+        },
+        {
+          "length": 3,
+          "cycle": [
+            37571,
+            526003,
+            120735
+          ],
+          "min_element": 37571
+        },
+        {
+          "length": 3,
+          "cycle": [
+            37405,
+            104739,
+            488793
+          ],
+          "min_element": 37405
+        }
+      ],
+      "all_converge": true,
+      "non_convergent_examples": []
+    },
+    {
+      "k": 15,
+      "total_cycles": 8,
+      "cycles": [
+        {
+          "length": 1,
+          "cycle": [
+            32
+          ],
+          "min_element": 32
+        },
+        {
+          "length": 1,
+          "cycle": [
+            48
+          ],
+          "min_element": 48
+        },
+        {
+          "length": 1,
+          "cycle": [
+            80
+          ],
+          "min_element": 80
+        },
+        {
+          "length": 1,
+          "cycle": [
+            112
+          ],
+          "min_element": 112
+        },
+        {
+          "length": 1,
+          "cycle": [
+            176
+          ],
+          "min_element": 176
+        },
+        {
+          "length": 1,
+          "cycle": [
+            208
+          ],
+          "min_element": 208
+        },
+        {
+          "length": 21,
+          "cycle": [
+            257,
+            3857,
+            449,
+            6749,
+            5962,
+            4066,
+            1607,
+            24107,
+            361607,
+            3599,
+            916,
+            3439,
+            2716,
+            1462,
+            658,
+            707,
+            1526,
+            1639,
+            2249,
+            2603,
+            2057
+          ],
+          "min_element": 257
+        },
+        {
+          "length": 5,
+          "cycle": [
+            562,
+            4226,
+            31708,
+            118912,
+            13949
+          ],
+          "min_element": 562
+        }
+      ],
+      "all_converge": true,
+      "non_convergent_examples": []
+    },
+    {
+      "k": 16,
+      "total_cycles": 1,
+      "cycles": [
+        {
+          "length": 2,
+          "cycle": [
+            273,
+            221
+          ],
+          "min_element": 221
+        }
+      ],
+      "all_converge": true,
+      "non_convergent_examples": []
+    },
+    {
+      "k": 17,
+      "total_cycles": 10,
+      "cycles": [
+        {
+          "length": 1,
+          "cycle": [
+            54
+          ],
+          "min_element": 54
+        },
+        {
+          "length": 1,
+          "cycle": [
+            90
+          ],
+          "min_element": 90
+        },
+        {
+          "length": 1,
+          "cycle": [
+            126
+          ],
+          "min_element": 126
+        },
+        {
+          "length": 1,
+          "cycle": [
+            198
+          ],
+          "min_element": 198
+        },
+        {
+          "length": 1,
+          "cycle": [
+            234
+          ],
+          "min_element": 234
+        },
+        {
+          "length": 1,
+          "cycle": [
+            289
+          ],
+          "min_element": 289
+        },
+        {
+          "length": 4,
+          "cycle": [
+            397,
+            6755,
+            3287,
+            2944
+          ],
+          "min_element": 397
+        },
+        {
+          "length": 2,
+          "cycle": [
+            2330,
+            3973
+          ],
+          "min_element": 2330
+        },
+        {
+          "length": 3,
+          "cycle": [
+            201071,
+            262953,
+            165578
+          ],
+          "min_element": 165578
+        },
+        {
+          "length": 3,
+          "cycle": [
+            101691,
+            192094,
+            233259
+          ],
+          "min_element": 101691
+        }
+      ],
+      "all_converge": true,
+      "non_convergent_examples": []
+    },
+    {
+      "k": 18,
+      "total_cycles": 6,
+      "cycles": [
+        {
+          "length": 2,
+          "cycle": [
+            343,
+            133
+          ],
+          "min_element": 133
+        },
+        {
+          "length": 2,
+          "cycle": [
+            1315,
+            4745
+          ],
+          "min_element": 1315
+        },
+        {
+          "length": 2,
+          "cycle": [
+            1963,
+            2725
+          ],
+          "min_element": 1963
+        },
+        {
+          "length": 7,
+          "cycle": [
+            7013,
+            126245,
+            64933,
+            106271,
+            173911,
+            51325,
+            36955
+          ],
+          "min_element": 7013
+        },
+        {
+          "length": 2,
+          "cycle": [
+            5603,
+            7775
+          ],
+          "min_element": 5603
+        },
+        {
+          "length": 6,
+          "cycle": [
+            89519,
+            1611347,
+            266099,
+            4789787,
+            790979,
+            2033957
+          ],
+          "min_element": 89519
+        }
+      ],
+      "all_converge": true,
+      "non_convergent_examples": []
+    },
+    {
+      "k": 19,
+      "total_cycles": 9,
+      "cycles": [
+        {
+          "length": 1,
+          "cycle": [
+            100
+          ],
+          "min_element": 100
+        },
+        {
+          "length": 1,
+          "cycle": [
+            140
+          ],
+          "min_element": 140
+        },
+        {
+          "length": 1,
+          "cycle": [
+            220
+          ],
+          "min_element": 220
+        },
+        {
+          "length": 1,
+          "cycle": [
+            260
+          ],
+          "min_element": 260
+        },
+        {
+          "length": 1,
+          "cycle": [
+            340
+          ],
+          "min_element": 340
+        },
+        {
+          "length": 1,
+          "cycle": [
+            361
+          ],
+          "min_element": 361
+        },
+        {
+          "length": 8,
+          "cycle": [
+            2647,
+            50299,
+            5354,
+            50880,
+            1022,
+            1403,
+            1163,
+            22101
+          ],
+          "min_element": 1022
+        },
+        {
+          "length": 3,
+          "cycle": [
+            171835,
+            652988,
+            443107
+          ],
+          "min_element": 171835
+        },
+        {
+          "length": 3,
+          "cycle": [
+            116542,
+            1107166,
+            10518095
+          ],
+          "min_element": 116542
+        }
+      ],
+      "all_converge": true,
+      "non_convergent_examples": []
+    }
+  ]
+}
