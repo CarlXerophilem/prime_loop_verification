@@ -1,0 +1,7 @@
+{
+  "mode": "engineering",
+  "rationale": "GOAL decomposes into concrete, verifiable LaTeX TODOs (term-reduction entries, glossary apparatus, TikZ diagrams, KB ingestion + citations) against a compilable-build gate. Not a terse open-conjecture attack, so generative/field mode does not apply.",
+  "deliverable": "prelimilaries/iutt-preliminaries.tex",
+  "build_gate": "xelatex -interaction=nonstopmode iutt-preliminaries.tex",
+  "completion_token": "IUTT-REDUCTION-DONE"
+}

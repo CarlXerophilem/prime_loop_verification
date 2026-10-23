@@ -1,0 +1,159 @@
+\subsection{Recent developments (2021--2026): independent work that re-grounds the terminology}
+\label{app:reduce-recent}
+
+The terminology assembled in this document --- $\Theta$-link, log-theta-lattice,
+Hodge theater, multiradiality, the various indeterminacies --- did not stop
+evolving after Mochizuki's four papers. Between 2021 and 2026 a body of
+\emph{independent} work appeared that reconstructs the same objects from a
+different starting point, and in doing so it gives the reader a second,
+externally anchored vocabulary for nearly every term used above. The most
+sustained such effort is Kirti Joshi's program of \emph{Arithmetic
+Teichm\"uller Spaces}. We summarize it here in plain prose, tie each piece to
+the IUTT object it is meant to model, and then record what the most recent
+report (2025) concludes about the Scholze--Stix dispute. We are deliberately
+neutral: this work is offered by its author as a parallel and as a vindication
+of Mochizuki's claims, but the status of inter-universal Teichm\"uller theory
+and of the $abc$ inequality remains contested in parts of the community, and
+nothing below should be read as a community consensus that the matter is
+settled.
+
+\paragraph{Arithmetic holomorphic structures.}
+The conceptual seed of the program is the observation that a number field, or a
+$p$-adic field, should be treated like a Riemann surface that can carry many
+inequivalent ``holomorphic structures.'' In \cite{JoshiATS1} Joshi proves a
+Berkovich-analytic analogue of the classical fact that there exist many
+non-isomorphic Riemann surfaces of a fixed topological type, and on the basis
+of this he defines, for a geometrically connected smooth quasi-projective
+variety $X/E$ over a $p$-adic field $E$, a category he calls the
+\emph{Arithmetic Teichm\"uller Space} of $X/E$, together with its global
+(adelic) counterpart over a number field. The points of this space are
+\emph{arithmetic holomorphic structures}. This is the independent counterpart
+of the IUTT picture in which one deforms the ring/field structure while holding
+fixed a more rigid underlying datum --- precisely the move the present document
+describes when it separates a ring into its multiplicative (Frobenius-like) and
+additive (\'etale-like) ``combinatorial dimensions.'' The author is explicit
+that the construction is inspired by, and directly related to, Mochizuki's
+ideas while resting on a different set of techniques.
+
+\paragraph{Untilts and labeled isomorphs of fundamental groups.}
+The technical engine that makes ``many holomorphic structures'' precise is
+developed in \cite{JoshiUntilts}. There Joshi exhibits, for $X/E$ as above,
+many isomorphs of the tempered (hence also the \'etale) fundamental group of
+$X/E$ that are \emph{labeled by distinct arithmetic holomorphic structures} ---
+exactly as isomorphs of the fundamental group of a Riemann surface $\Sigma$ can
+be labeled by the other Riemann surfaces $\Sigma'$ sitting in the Teichm\"uller
+space of $\Sigma$. The labels are produced using \emph{untilts}: starting from
+a perfectoid/tilt datum one recovers many different characteristic-zero
+``untilts,'' and each untilt pins down an arithmetic holomorphic structure on
+the same underlying topological group. This is the independent model of the
+IUTT device of \emph{mutually alien copies} of a fundamental group, and it
+directly addresses the question --- raised by Scholze and Stix --- of whether
+genuinely distinct arithmetic holomorphic structures exist at all: here they
+are constructed, indexed, and distinguished. In the language of this document,
+the labeled isomorphs are what allow the two columns of the
+\emph{log-theta-lattice} to be regarded as carrying \emph{different} ring
+structures while remaining \'etale-theoretically comparable.
+
+\paragraph{Dismantling and regrowing the ring.}
+The algebraic mechanism behind ``vary the additive structure, keep the
+multiplicative structure'' is isolated in the earlier paper \cite{JoshiRing}.
+Its main theorem associates to a multiplicative monoid $M$ a universal
+one-dimensional formal group law carrying an $M$-action; when $M$ is the
+multiplicative monoid $\mathcal{O}_K$ of the integers of a $p$-adic field, the
+additive structures compatible with that fixed multiplication are interpolated
+into a single universal algebraic family (Lubin--Tate formal groups appear as
+special fibers). The same construction applies to the multiplicative monoid of
+the tilt $R^\flat$ of a perfectoid ring $R$ and interpolates the additive
+structures of its various untilts, yielding a number-field analogue of
+Fontaine's ring $A_{\mathrm{inf}}$. This is the precise sense in which
+Mochizuki's anabelian slogan --- two $p$-adic fields with isomorphic absolute
+Galois groups have isomorphic multiplicative monoids but possibly
+non-isomorphic ring structures --- is \emph{algebraized}: the ring is
+dismantled into a rigid monoid plus a deformable additive law, and then regrown
+along a universal family. Read against the present document, this is the
+rigorous backbone of the Frobenius-like/\'etale-like dichotomy and of the claim
+that the \emph{log-link} can shift the additive structure without disturbing
+the multiplicative data that the $\Theta$-link transports.
+
+\paragraph{The $\Theta$-link, indeterminacies, and a local Corollary 3.12.}
+In \cite{JoshiATS2} the program reaches the heart of the IUTT machinery. Joshi
+shows that the Tate parameter of a Tate elliptic curve can be viewed as a
+\emph{function} on the arithmetic Teichm\"uller space, constructs his own
+versions of Mochizuki's $\Theta_{\mathrm{gau}}$-links (the family of such links
+is named ``Mochizuki's Ansatz''), and proves the \emph{valuation-scaling}
+property that those links satisfy --- the independent analogue of the
+$\Theta$-link's effect of rescaling $q$-parameters to theta values. From this
+he builds a theta-values set comparable to Mochizuki's and proves
+\emph{Theorem~9.2.1}, a local (fixed $p$-adic field) prototype of Mochizuki's
+Corollary~3.12. For completeness the same paper gives intrinsic existence
+proofs of Mochizuki's \emph{log-links} and of the \emph{log-Kummer
+indeterminacy} inside this framework. This matters for the present exposition
+because Corollary~3.12 --- the multiradial comparison that bounds the
+$\Theta$-pilot against the $q$-pilot up to specified indeterminacies --- is the
+single inequality on which the $abc$ application hinges, and here a local form
+of it is obtained by independent means, with the indeterminacies appearing as
+honest ambiguities of the comparison rather than as imposed conventions.
+
+\paragraph{The ``Rosetta Stone'' and the multiradial comparison.}
+The third installment \cite{JoshiATS3} supplies what its author calls a
+\emph{Rosetta Stone}: an explicit dictionary for reading Mochizuki's theory and
+the theory of arithmetic Teichm\"uller spaces in parallel. On the IUTT side of
+the dictionary sit the Hodge theaters, the prime-strips, the Frobenioids, and
+the gluings between them; on the arithmetic-Teichm\"uller side sit the
+categories of arithmetic holomorphic structures and the morphisms between them.
+Joshi argues that Mochizuki's gluing of Hodge theaters and of Frobenioids along
+prime-strips is \emph{naturally provided} by the mere existence of the
+arithmetic Teichm\"uller space, and on this basis states a proof of
+Mochizuki's Corollary~3.12 (including, in a later section, the geometric case).
+For the reader of this document the Rosetta Stone is the most useful artifact
+in the whole program: it is an item-by-item map between the terminology
+catalogued here --- \emph{Hodge theater}, \emph{prime-strip},
+\emph{multiradial} comparison, \emph{indeterminacy} --- and a second framework
+in which those same items are constructed from Berkovich and perfectoid
+geometry.
+
+\paragraph{The route to the $abc$ inequality.}
+The fourth installment \cite{JoshiATS4} carries the comparison to its
+arithmetic payoff: using Mochizuki's rubric, Joshi states that the theory of
+arithmetic Teichm\"uller spaces yields a proof of the $abc$-conjecture in the
+form asserted by Mochizuki. We report this as the stated conclusion of that
+work and not as an endorsed fact: the $abc$ inequality via inter-universal
+methods remains disputed, and an independent re-derivation, however carefully
+constructed, does not by itself constitute community acceptance. What it does
+provide --- and what is genuinely useful for grounding the present
+terminology --- is a second, self-contained path from the same
+$\Theta$-link/log-theta-lattice apparatus to the same target inequality, so
+that each link in the chain (theta values, valuation scaling, the
+multiradial bound, the log-volume estimate) can be examined twice, from two
+vocabularies.
+
+\paragraph{The 2025 Final Report on the controversy.}
+Joshi's \emph{Final Report on the Mochizuki--Scholze--Stix controversy}
+\cite{JoshiFinalReport} sets out his mathematical findings on the central point
+of contention. The Scholze--Stix objection, in essence, was that the
+identifications used across the $\Theta$-link collapse the would-be distinct
+copies and force the key inequality to become vacuous or false; Mochizuki's
+response was that the copies are genuinely distinct and that the
+indeterminacies are exactly what preserve the comparison. Joshi's report argues,
+from the arithmetic-Teichm\"uller construction, that distinct arithmetic
+holomorphic structures \emph{do} exist and that the comparison therefore does
+not degenerate in the way the objection supposed. We state this carefully: it
+is one researcher's reasoned position, supported by an explicit independent
+construction, that bears on the disputed step --- it is \emph{not} a
+resolution accepted across the field, and the broader disagreement over
+inter-universal Teichm\"uller theory persists. The reader should treat the
+Final Report as a substantive, source-able contribution to the debate rather
+than as its conclusion.
+
+\paragraph{Anabelian context.}
+Finally, the anabelian foundations on which all of this rests have continued to
+be surveyed and reorganized. Collas's account of anabelian perspectives in
+Galois--Teichm\"uller theory \cite{Collas2026} traces the line from Nakamura's
+foundational work through the combinatorial anabelian geometry of Hoshi and
+Mochizuki, and explains how, once one is ``freed from auxiliary or
+artificially imposed containers,'' the anabelian algorithms reconstruct the
+absolute Galois group of $\mathbb{Q}$ in a purely group-theoretic, algorithmic
+way. This is the same conceptual shift --- from explicit chosen models to
+functorial, container-free reconstruction --- that underlies the
+\emph{multiradial} algorithms of IUTT, and it situates the terminology of this
+document within the wider, still-active program of anabelian reconstruction.

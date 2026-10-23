@@ -1,0 +1,88 @@
+% =====================================================================
+%  FRAGMENT: Fundamental Groups (étale and tempered)
+%  Subsection-level content only. Uses existing macros only.
+% =====================================================================
+\subsection{Fundamental Groups (\'etale and tempered)}
+\label{app:reduce-fundamental-groups}
+
+The single conceptual job of this cluster is to repackage \emph{all} of the
+arithmetic and covering geometry of the base curve into a small number of
+topological groups, so that IUTT can replace ring/scheme objects by their group
+of symmetries and then \emph{reconstruct} the rings anabelically
+(\S\ref{sec:anabelian}, \S\ref{sec:mono-anabelian}). Everything starts from the
+absolute Galois group $\GF$ (depth~1), which already encodes the algebraic
+extension theory of $F$, and from the category $\BCat{X}$ of finite \'etale
+coverings (depth~2), whose automorphisms \emph{define} the \'etale fundamental
+group. Climbing the ladder, the geometric groups $\DeltaX,\DeltaC$ (depth~3) sit
+inside the arithmetic groups $\PiX,\PiC$ (depth~4) as the kernel of the surjection
+onto $\GF$. At the bad places one cannot use the full profinite group: it is
+``too large'' to be reconstructed from purely topological data, so IUTT passes to
+the \emph{tempered} fundamental group $\Pitp{}$ and its local incarnation $\Piv$
+(depth~3--4), whose categorical avatar is the temperoid $\Bt(\Pi)$. The cluster
+therefore spans depths~1--4 and feeds directly into the $\Dstrip$- and
+$\Dstarstrip$-prime-strips of \S\ref{sec:prime-strips}, where $\Piv$ and its
+quotient $\Gv$ are the literal data of a prime-strip.
+
+\begin{longtable}{p{2.7cm} c p{3.8cm} p{5.0cm}}
+\toprule
+\textbf{Term (symbol)} & \textbf{Depth} & \textbf{Reduces to} & \textbf{Why IUTT needs it (motivation)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\GF$ (absolute Galois group) & 1 & field $\to$ separable closure; profinite inverse limit (standard) & The prototypical \'etale-like object: it stores the symmetries of all algebraic extensions of $F$ but forgets the ring structure, so recovering that structure is exactly the (mono-)anabelian problem \cite{AbsTopIII}. \\
+$\BCat{X}$ (finite \'etale coverings) & 2 & \'etale covering; category/functor (standard) & Its automorphism inverse limit \emph{defines} $\pi_1^{\text{\'et}}$; phrasing the fundamental group as a category lets IUTT work ``species''-theoretically rather than with a fixed group \cite{IUTchI}. \\
+$\DeltaX$ (geometric fund.\ group of $\XF$) & 3 & $\pi_1$ \'etale; once-punctured elliptic curve & The kernel of $\PiX\twoheadrightarrow\GF$; it carries the purely geometric covering data of the type-$(1,1)$ curve on which the $\ell$-torsion labels and theta function live \cite{IUTchI}. \\
+$\DeltaC$ (geometric fund.\ group of $\CF$) & 3 & $\pi_1$ \'etale; hyperbolic orbicurve & Same role for the $\{\pm1\}$-quotient orbicurve $\CF$; the inclusion $\DeltaX\subseteq\DeltaC$ records the $K$-core symmetry used in the $\FLstar$-/$\FLdag$-symmetries \cite{IUTchI}. \\
+$\Gv$ (decomposition group) & 3 & $\GF$; local field $\MLF$ & The local Galois group $\Gal(\Fbar_v/F_v)$, obtained as the quotient of $\Piv$ by its geometric part; it is the abstract group underlying the mono-analytic $\Dstarstrip$-prime-strip \cite{IUTchI}. \\
+$\PiX$ (arithmetic fund.\ group of $\XF$) & 4 & $\DeltaX$; $\GF$ & The full $\pi_1(\XF)$, an extension $1\to\DeltaX\to\PiX\to\GF\to1$; this single profinite group fuses geometry and arithmetic and is the global object the reconstruction algorithms act on \cite{Alien}. \\
+$\PiC$ (arithmetic fund.\ group of $\CF$) & 4 & $\DeltaC$; $\GF$ & The arithmetic $\pi_1(\CF)$; its outer action data pins down the curve up to isomorphism (anabelian rigidity), making it the canonical carrier of the initial $\Theta$-data \cite{Hoshi}. \\
+$\Pitp{}$ (tempered fund.\ group) & 3 & $\pi_1$ \'etale; tempered covering & A \emph{non}-profinite subgroup of $\pi_1$ that is small enough to be rigid for anabelian reconstruction yet large enough to see the graph of the special fibre, where the theta function is read off \cite{SemiAnbd}. \\
+$\Piv$ (local fund.\ group at $v$) & 4 & $\Pitp{}$ (bad $v$) / $\pi_1$ \'etale (good $v$); $\Vbad,\Vgood$ & The local fundamental group attached to $\Xvbar$ (tempered, $v\in\Vbad$) or $\Xvtilde$ (\'etale, $v\in\Vgood$); it is the holomorphic $\Dstrip$-prime-strip datum at $v$ \cite{IUTchI}. \\
+$\Bt(\Pi)$ (tempered base category) & 3 & tempered topological group; category/functor & The category of countable discrete sets with continuous $\Pi$-action; it makes ``tempered coverings'' into a category that can be manipulated abstractly, away from any chosen group \cite{SemiAnbd}. \\
+temperoid (notion) & 4 & $\Bt(\Pi)$; equivalence of categories & A category \emph{equivalent} to some $\Bt(\Pi)$; from it one recovers $\Pi$ up to inner automorphism category-theoretically---the prototype of the mono-anabelian recovery of group data from categorical data \cite{SemiAnbd}. \\
+\end{longtable}
+
+\paragraph{Deepest term: the arithmetic \'etale fundamental group $\PiX$ (depth 4).}
+$\PiX=\pi_1^{\text{\'et}}(\XF)$ fits into the short exact sequence
+$1\to\DeltaX\to\PiX\to\GF\to1$, so its two \emph{immediate} prerequisites are the
+geometric group $\DeltaX$ and the absolute Galois group $\GF$. It sits one layer
+above $\DeltaX$ because $\DeltaX=\pi_1^{\text{\'et}}(\XF\otimes_F\Fbar)$ is exactly
+$\PiX$ with the arithmetic ($\GF$) action stripped away; geometry is a sub-object
+of geometry-plus-arithmetic. Descending the geometric branch, $\DeltaX$ (depth~3)
+reduces to the \'etale fundamental group $\pi_1^{\text{\'et}}$ (depth~2) of a
+\emph{once-punctured elliptic curve} (a hyperbolic curve, depth~2); the \'etale
+fundamental group in turn reduces to the category $\BCat{\,\cdot\,}$ of finite
+\'etale coverings (depth~2), whose automorphism groups one takes an inverse limit
+over (Def.~\ref{sec:etale-formal}). That category bottoms out in the depth-0/1
+Wikipedia leaves \emph{finite \'etale covering}, \emph{category/functor}, and
+\emph{topological space}. Descending the arithmetic branch, $\GF=\Gal(\Fbar/F)$
+(depth~1) reduces to the depth-0 leaves \emph{field} and \emph{group} via the
+profinite inverse limit $\varprojlim\Gal(L/F)$. IUTT introduces $\PiX$ because the
+entire game is to treat this one group as a black box of symmetries from which the
+ring/scheme structure of $\XF$ can be reconstructed; that reconstructibility is the
+content of Mochizuki's anabelian theorems and the reason the theory can transport
+the curve across distinct ``universes'' \cite{Alien}.
+
+\paragraph{Deepest term: the temperoid and its tempered group (depth 4).}
+A \emph{temperoid} is, by definition, any category equivalent to $\Bt(\Pi)$ for some
+tempered topological group $\Pi$, so its immediate prerequisites are the
+construction $\Bt(\Pi)$ (depth~3) together with the notion of an equivalence of
+categories (depth~1). It sits one layer above $\Bt(\Pi)$ precisely because a
+temperoid abstracts away the group: one is handed only the category and must
+\emph{recover} $\Pi$ (up to inner automorphism) from it---the prototype of the
+mono-anabelian philosophy (\S\ref{sec:mono-anabelian}). Descending, $\Bt(\Pi)$
+(depth~3) reduces to (i) a \emph{tempered topological group} (depth~2), i.e.\ an
+inverse limit of surjections of countable discrete groups, which itself bottoms out
+in the depth-0/1 leaves \emph{group}, \emph{topological space}, and \emph{inverse
+limit}; and (ii) the depth-1 leaf \emph{category/functor} (the category of countable
+discrete continuous $\Pi$-sets). The tempered fundamental group $\Pitp{}$ (depth~3)
+is the avatar of $\Pi$ on the geometric side: a non-profinite subgroup of
+$\pi_1^{\text{\'et}}$ (depth~2) cut out by the \emph{tempered} coverings, those whose
+Galois group is an inverse limit of countable discrete groups. IUTT needs the
+temperoid because at a bad valuation the relevant covering theory is genuinely
+non-profinite (it sees the infinite dual graph of the special fibre, hence the
+$\Theta$-function), and only the tempered/temperoidal formalism is simultaneously
+rigid enough for reconstruction and rich enough to carry that geometry
+\cite{SemiAnbd}; the resulting rigidity (Thm.~\ref{thm:B}) is what makes conjugate
+synchronization possible \cite{IUTchI}.

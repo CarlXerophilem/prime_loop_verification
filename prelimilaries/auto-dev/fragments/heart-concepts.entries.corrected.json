@@ -1,0 +1,202 @@
+[
+ {
+  "term": "Frobenius-like vs. étale-like structures",
+  "symbol": "$\\cO^{\\rhd},\\qQ$ vs. $\\Gv,\\Pi^{\\mathrm{tp}}$",
+  "depth": 4,
+  "reduces_to": [
+   "monoid / Frobenioid ($\\cO^{\\rhd}$, $q$-parameter)",
+   "Galois / tempered fundamental group ($\\Gv$)",
+   "Kummer theory"
+  ],
+  "plain_def": "A dichotomy of object types: Frobenius-like (order-conscious, deformable ring/monoid data such as $\\cO^{\\rhd}$, $\\qQ$, Frobenioids) vs. étale-like (rigid group-theoretic data such as $\\Gv$ and tempered $\\pi_1$).",
+  "motivation": "It separates the 'soft' data the $\\Theta$-link deforms from the 'rigid' data that is invariant across universes; Kummer theory bridges the two, and the bridge's non-uniqueness seeds the indeterminacies.",
+  "source": "IUTchII",
+  "cluster": "heart-concepts"
+ },
+ {
+  "term": "mono-analytic vs. holomorphic structures",
+  "symbol": "$\\mono$ vs. $\\hol$",
+  "depth": 4,
+  "reduces_to": [
+   "ring / scheme vs. underlying topological-group / monoid data",
+   "(mono-)anabelian reconstruction ($\\Dstrip\\rightsquigarrow\\Dstarstrip$)",
+   "the $\\mathbb{C}\\cong\\mathbb{R}^2$ analogy"
+  ],
+  "plain_def": "Holomorphic ($\\hol$) keeps the full scheme/ring structure (arithmetic 'complex structure'); mono-analytic ($\\mono$) forgets the ring down to a bare topological monoid-with-action (arithmetic 'real-analytic').",
+  "motivation": "Only the mono-analytic data is shared across mutually alien universes, so the cross-universe comparison must be phrased in $\\mono$ terms (the coric canvas); mono-anabelian reconstruction (depth 3) is what makes the holomorphic structure recoverable from the mono-analytic side, fixing the depth at $4=1+3$.",
+  "source": "Alien",
+  "cluster": "heart-concepts"
+ },
+ {
+  "term": "cyclotomic rigidity",
+  "symbol": "$\\boldsymbol{\\mu}(\\cO_k^\\times)\\isomorph\\boldsymbol{\\mu}(\\Gal^{\\mathrm{ab}})$",
+  "depth": 3,
+  "reduces_to": [
+   "cyclotome $\\Zhat(1)$",
+   "absolute Galois group",
+   "class field theory",
+   "Kummer theory"
+  ],
+  "plain_def": "A canonical group-theoretic identification of the torsion of $\\cO_k^\\times$ with the torsion of $\\Gal(\\bar k/k)^{\\mathrm{ab}}$ (from local/global class field theory), pinning down the Tate twist $\\Zhat(1)$.",
+  "motivation": "Without it, comparing theta data across universes would suffer the full $\\Zhat^\\times$-twisting ambiguity; it reduces that to the controlled discrete symmetry (Ind1) and makes mono-anabelian reconstruction possible.",
+  "source": "IUTchII",
+  "cluster": "heart-concepts"
+ },
+ {
+  "term": "mono-anabelian reconstruction",
+  "symbol": "$\\Pi\\rightsquigarrow$ scheme",
+  "depth": 3,
+  "reduces_to": [
+   "tempered / étale fundamental group $\\pi_1$",
+   "absolute anabelian geometry",
+   "cyclotomic rigidity"
+  ],
+  "plain_def": "An algorithm ([AbsTopIII]) that rebuilds the entire scheme-theoretic structure (base field, function field, the curve) from a single abstract topological group $\\pi_1$ of a hyperbolic curve.",
+  "motivation": "It lets one Hodge theater 'glimpse inside' the conventional scheme theory of another by passing through the étale picture where all theaters share a common mono-analytic core.",
+  "source": "AbsTopIII",
+  "cluster": "heart-concepts"
+ },
+ {
+  "term": "conjugate synchronization",
+  "symbol": "(Thm.~B label-coherence)",
+  "depth": 4,
+  "reduces_to": [
+   "decomposition / inertia groups",
+   "$\\FLdag$-symmetry",
+   "tempered $\\pi_1$ (Thm. B)"
+  ],
+  "plain_def": "The matching of conjugacy classes of inertia/decomposition groups across all $\\ell$-torsion labels, compatibly with the $\\FLdag$-symmetry, so that 'the same' theta function is evaluated at each label $j$.",
+  "motivation": "This coherence across labels is exactly what makes the Gaussian collection $\\{\\qQ^{j^2}\\}$ well-defined as a single object that can be packaged and transported.",
+  "source": "IUTchII",
+  "cluster": "heart-concepts"
+ },
+ {
+  "term": "Hodge-Arakelov evaluation",
+  "symbol": "$\\Theta_v\\rightsquigarrow\\Thpilot$",
+  "depth": 4,
+  "reduces_to": [
+   "étale theta function",
+   "$\\ell$-torsion labels",
+   "conjugate synchronization",
+   "Frobenioid (packaging)"
+  ],
+  "plain_def": "The IUTT II machine that evaluates the single theta function $\\Theta_v$ at all $\\ell$-torsion translates simultaneously and packages the resulting Gaussian as a Frobenius-like object, the $\\Theta$-pilot $\\Thpilot$.",
+  "motivation": "A single function $\\Theta_v$ is not transportable across the $\\Theta$-link; the evaluation turns it into the $j^2$-dilated Gaussian, the actual data identified with $\\qQ$ across the link.",
+  "source": "IUTchII",
+  "cluster": "heart-concepts"
+ },
+ {
+  "term": "the j^2-Gaussian (where j^2 is born)",
+  "symbol": "$\\{\\qQ^{\\,j^2}\\}_{j=1}^{\\ell^{\\divideontimes}}$",
+  "depth": 4,
+  "reduces_to": [
+   "Hodge-Arakelov evaluation",
+   "Tate curve / $q$-parameter $\\qQ$",
+   "$\\ell^{\\divideontimes}$-labels"
+  ],
+  "plain_def": "The discrete Gaussian of theta values $\\Theta_v(\\qQ^{2j})\\doteq\\qQ^{\\,j^2}$ (up to units and roots of unity), whose local arithmetic degree at label $j$ is $j^2$.",
+  "motivation": "Its $j^2$ degree is dilated relative to the linear $q$-pilot ($\\propto j$); this Teichmüller dilation is the entire arithmetic content the $\\Theta$-link must transport across universes.",
+  "source": "EtTh",
+  "cluster": "heart-concepts"
+ },
+ {
+  "term": "the Frobenius picture",
+  "symbol": "$\\cdots\\thetalink{}^{n}\\HTellNF\\thetalink\\cdots$",
+  "depth": 6,
+  "reduces_to": [
+   "$\\Theta^{\\pm\\mathrm{ell}}\\NF$-Hodge theaters",
+   "$\\Theta$-link $\\thetalink$"
+  ],
+  "plain_def": "The infinite, asymmetric chain of $\\Theta$-linked Hodge theaters indexed by $n\\in\\mathbb{Z}$ (IUTT I, Cor. 3.8).",
+  "motivation": "Its directionality (no permutation swapping adjacent $n$, $n+1$) encodes that the $\\Theta$-link maps theta-data in one theater to $q$-data in the next, never the reverse.",
+  "source": "IUTchI",
+  "cluster": "heart-concepts"
+ },
+ {
+  "term": "the étale picture",
+  "symbol": "spokes on $\\Dstarstrip_{>}$",
+  "depth": 6,
+  "reduces_to": [
+   "$D$-$\\Theta^{\\pm\\mathrm{ell}}\\NF$-Hodge theaters",
+   "mono-analytic core",
+   "permutation symmetry"
+  ],
+  "plain_def": "The 'wheel' diagram in which each $D$-Hodge theater is a spoke emanating from the common mono-analytic core $\\Dstarstrip_{>}$, with arbitrary permutation symmetry among the spokes (IUTT I, Cor. 4.12, 6.10).",
+  "motivation": "Its permutation symmetry furnishes the canonical splittings of the Frobenius picture that make absolute (mono-)anabelian geometry applicable across theaters.",
+  "source": "IUTchI",
+  "cluster": "heart-concepts"
+ },
+ {
+  "term": "the mono-analytic core",
+  "symbol": "$\\Dstarstrip_{>}$",
+  "depth": 6,
+  "reduces_to": [
+   "$\\Dstarstrip$-prime-strip",
+   "full poly-isomorphism",
+   "$\\Theta$-link invariance"
+  ],
+  "plain_def": "The $\\Dstarstrip$-prime-strip regarded up to isomorphism, which is invariant (via a chain of full poly-isomorphisms) across the entire Frobenius picture (IUTT I, Cor. 4.12, 6.10).",
+  "motivation": "It is the choice-independent 'coric canvas' shared by all Hodge theaters, the common ground on which the $\\Theta$-pilot and $q$-pilot of different universes can be compared.",
+  "source": "IUTchI",
+  "cluster": "heart-concepts"
+ },
+ {
+  "term": "the log-theta-lattice",
+  "symbol": "$\\{{}^{(n,m)}\\HTellNF\\}_{(n,m)\\in\\mathbb{Z}^2}$",
+  "depth": 7,
+  "reduces_to": [
+   "Frobenius / étale pictures",
+   "log-link $\\loglink$ and log-shell",
+   "$\\Theta$-link"
+  ],
+  "plain_def": "The non-commutative $\\mathbb{Z}\\times\\mathbb{Z}$ grid of Hodge theaters whose horizontal edges are $\\Theta$-links (dilating value groups) and vertical edges are log-links (rotating additive/multiplicative dimensions).",
+  "motivation": "It is the full IUTT I-III stage and the arithmetic analogue of the canonical lifting with canonical Frobenius action of $p$-adic Teichmüller theory; its non-commutativity ($\\Theta\\circ\\log\\neq\\log\\circ\\Theta$) is essential.",
+  "source": "IUTchIII",
+  "cluster": "heart-concepts"
+ },
+ {
+  "term": "the multiradial representation",
+  "symbol": "(IUTT III, Thm. 3.11)",
+  "depth": 7,
+  "reduces_to": [
+   "log-theta-lattice",
+   "mono-analytic core (coric data)",
+   "log-shell $\\Ish$",
+   "the three indeterminacies"
+  ],
+  "plain_def": "The IUTT III Theorem 3.11 algorithm that presents the $\\Theta$-pilot inside the coric log-shell $\\Ish_v$ in a way valid for all identifications of the mono-analytic cores, up to (Ind1)-(Ind3).",
+  "motivation": "It is the parallel-transport mechanism expressing $\\Theta$-data from one radial environment in terms of the coric data simultaneously meaningful in the $q$-pilot's environment, yielding the inequality.",
+  "source": "IUTchIII",
+  "cluster": "heart-concepts"
+ },
+ {
+  "term": "the three indeterminacies (Ind1) (Ind2) (Ind3)",
+  "symbol": "(Ind1), (Ind2), (Ind3)",
+  "depth": 7,
+  "reduces_to": [
+   "multiradial representation",
+   "symmetry groups ($\\FLstar$, $\\{\\pm1\\}$)",
+   "$\\cO^\\times$-action",
+   "log-Kummer compatibility"
+  ],
+  "plain_def": "The three controlled, compact (volume-bounded) actions on the coric log-shell: (Ind1) discrete étale-like rotations by the relabeling/symmetry groups, (Ind2) $\\cO^\\times$-blurring, (Ind3) upper-semicompatible enlargement to the compact hull.",
+  "motivation": "They are the exact, quantified price of comparing mutually alien universes; each is volume-bounded, which is what lets the comparison absorb the $j^2$ inflation without becoming vacuous.",
+  "source": "IUTchIII",
+  "cluster": "heart-concepts"
+ },
+ {
+  "term": "the final inequality |log Theta| <= |log q| that yields abc",
+  "symbol": "$-|\\log q|\\le-|\\log\\Theta|\\Rightarrow abc$",
+  "depth": 7,
+  "reduces_to": [
+   "multiradial representation and (Ind1)-(Ind3)",
+   "log-volume / arithmetic degree",
+   "Frey curve",
+   "Szpiro/Vojta height bound"
+  ],
+  "plain_def": "The inequality $-|\\log q|\\le-|\\log\\Theta|$ (IUTT III, Cor. 3.12), holding because the $\\Theta$-pilot sits inside the indeterminacy-inflated $q$-pilot shell; via the log-volume computation (IUTT IV) it gives a height bound on the Frey curve that Mochizuki asserts is equivalent to $abc$.",
+  "motivation": "It is the payoff of the whole architecture: the bounded indeterminacy volume must absorb the $j^2$ dilation, turning an in-universe tautology into between-universe content claimed to be the $abc$ conjecture (a claim that remains disputed in the literature).",
+  "source": "IUTchIV",
+  "cluster": "heart-concepts"
+ }
+]

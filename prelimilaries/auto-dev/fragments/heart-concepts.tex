@@ -1,0 +1,109 @@
+% =====================================================================
+%  FRAGMENT: heart-concepts
+%  Cluster: The Technical Heart -- Dichotomies, Multiradiality, Indeterminacies
+%  Subsection-level content only. No preamble / \newcommand / \section.
+% =====================================================================
+\subsection{The Technical Heart: Dichotomies, Multiradiality and the Indeterminacies}
+\label{app:reduce-heart-concepts}
+
+This cluster is the load-bearing machinery of IUTT: the conceptual moves that let
+one compare two ``mutually alien'' arithmetic universes and extract the inequality
+$-|\log q|\le-|\log\Theta|$ that yields $abc$. The terms span depths $3$ through
+$7$. At the base sit two organizing \emph{dichotomies}---Frobenius-like vs.\
+\'etale-like and holomorphic ($\hol$) vs.\ mono-analytic ($\mono$)---together with
+the anabelian reconstruction tools (mono-anabelian reconstruction, cyclotomic
+rigidity) that bridge them. One layer up is the
+\emph{evaluation machinery} (Hodge--Arakelov evaluation, conjugate
+synchronization) that turns the \'etale theta function into the $j^2$-dilated
+Gaussian (\S\ref{sec:where-j2}). These assemble into global diagrams---the
+Frobenius and \'etale \emph{pictures} sharing a common \emph{mono-analytic
+core} (\S\ref{sec:pictures})---which stack into the two-dimensional
+\emph{log-theta-lattice} (\S\ref{sec:log-theta-lattice}). At the summit, the
+\emph{multiradial representation} reads the $\Theta$-pilot off the coric data up
+to exactly the \emph{three indeterminacies} \Ind{1}--\Ind{3}
+(\S\ref{sec:indeterminacies}), whose bounded volume is what makes the final
+inequality both true and nonvacuous (\S\ref{sec:ineq-to-abc}). Reductions follow
+the depth ladder: each row's depth is the length of the longest chain down to a
+depth-$0$ Wikipedia leaf.
+
+\begin{longtable}{p{2.7cm} c p{3.8cm} p{5.0cm}}
+\toprule
+\textbf{Term (symbol)} & \textbf{Depth} & \textbf{Reduces to} & \textbf{Why IUTT needs it (motivation)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Frobenius-like vs.\ \'etale-like & 4 & monoid/Frobenioid ($\cO^{\rhd}$, $\qQ$); Galois/tempered group $\Gv$; Kummer theory & Separates ``soft'' order-conscious ring/monoid data (deformable by the $\Theta$-link) from ``rigid'' group-theoretic data (invariant); Kummer theory is the bridge, and the bridge's non-uniqueness is the seed of the indeterminacies \cite{IUTchII}. \\[2pt]
+mono-analytic $\mono$ vs.\ holomorphic $\hol$ & 4 & ring/scheme vs.\ topological-group/monoid data; (mono-)anabelian reconstruction ($\Dstrip\!\rightsquigarrow\!\Dstarstrip$); $\mathbb{C}\cong\mathbb{R}^2$ analogy & Measures how much structure is remembered: $\hol$ keeps the full ring (arithmetic ``complex structure''), $\mono$ forgets it (arithmetic ``real-analytic''). The $\mono$ data is what is shared across universes, so the comparison must be phrased there \cite{Alien}. \\[2pt]
+Cyclotomic rigidity & 3 & cyclotome $\Zhat(1)$; absolute Galois group; (local/global) class field theory; Kummer theory & A canonical identification $\boldsymbol{\mu}(\cO_k^\times)\isomorph\boldsymbol{\mu}(\Gal(\bar k/k)^{\mathrm{ab}})$ that pins down the Tate twist group-theoretically; without it, comparing data across universes suffers the full $\Zhat^\times$-twisting ambiguity \cite{IUTchII}. \\[2pt]
+Mono-anabelian reconstruction & 3 & tempered/\'etale $\pi_1$; absolute anabelian geometry; cyclotomic rigidity & Algorithmically rebuilds the entire scheme structure (base field, function field, the curve) from a single abstract $\pi_1$, so one Hodge theater can ``glimpse inside'' another's ring theory through the shared \'etale picture \cite{AbsTopIII}. \\[2pt]
+Conjugate synchronization & 4 & decomposition/inertia groups; $\FLdag$-symmetry; tempered $\pi_1$ (Thm.~\ref{thm:B}) & Matches the conjugacy classes of inertia/decomposition groups across all $\ell$-torsion labels so that ``the same'' theta function is evaluated at each $j$; this coherence is what makes the Gaussian collection well-defined \cite{IUTchII}. \\[2pt]
+Hodge--Arakelov evaluation & 4 & \'etale theta function; $\ell$-torsion labels; conjugate synchronization; Frobenioid (packaging) & The machine that evaluates $\Theta_v$ at all $\ell$-torsion translates at once and packages the result as the $\Theta$-pilot $\Thpilot$, turning one function into the transportable Gaussian \cite{IUTchII}. \\[2pt]
+The $j^2$-Gaussian ($\{\qQ^{\,j^2}\}$) & 4 & Hodge--Arakelov evaluation; Tate curve / $q$-parameter $\qQ$; $\ell^{\divideontimes}$-labels & The theta values $\Theta_v(\qQ^{2j})\doteq\qQ^{\,j^2}$ form a discrete Gaussian whose degree is $j^2$-dilated relative to the linear $q$-pilot; this dilation is the entire arithmetic content the $\Theta$-link must transport \cite{EtTh}. \\[2pt]
+Frobenius picture & 6 & $\Theta^{\pm\mathrm{ell}}\NF$-Hodge theaters; $\Theta$-link $\thetalink$ & The infinite \emph{asymmetric} chain $\cdots\thetalink{}^{n}\HTellNF\thetalink\cdots$ of $\Theta$-linked theaters; its directionality (no swap $n\!\leftrightarrow\!n{+}1$) encodes that theta-data maps to $q$-data, never back \cite{IUTchI}. \\[2pt]
+\'Etale picture & 6 & $D$-$\Theta^{\pm\mathrm{ell}}\NF$-Hodge theaters; mono-analytic core; permutation symmetry & The ``wheel'' diagram with all theaters as spokes on the shared core; its arbitrary permutation symmetry furnishes the canonical splittings that make absolute anabelian geometry applicable \cite{IUTchI}. \\[2pt]
+Mono-analytic core ($\Dstarstrip_{>}$) & 6 & $\Dstarstrip$-prime-strip; full poly-isomorphism; $\Theta$-link invariance & The $\Dstarstrip$-prime-strip is invariant (up to iso) across the whole Frobenius picture; it is the choice-independent ``coric canvas'' on which both pilots can be compared \cite{IUTchI}. \\[2pt]
+Log-theta-lattice & 7 & Frobenius/\'etale pictures; log-link $\loglink$ \& log-shell; $\Theta$-link & The non-commutative $\mathbb{Z}\times\mathbb{Z}$ grid of theaters: horizontal $\Theta$-links dilate value groups, vertical log-links rotate additive/multiplicative dimensions; the analogue of the canonical lifting with Frobenius in $p$-adic Teichm\"uller theory \cite{IUTchIII}. \\[2pt]
+Multiradial representation & 7 & log-theta-lattice; mono-analytic core (coric data); log-shell $\Ish$; the three indeterminacies & The IUTT III Thm.\ 3.11 algorithm presenting the $\Theta$-pilot inside the coric log-shell in a way valid for \emph{all} identifications of the cores---a parallel transport of $\Theta$-data into the $q$-environment, up to \Ind{1}--\Ind{3} \cite{IUTchIII}. \\[2pt]
+The three indeterminacies \Ind{1}\,\Ind{2}\,\Ind{3} & 7 & multiradial representation; symmetry groups ($\FLstar$,$\{\pm1\}$); $\cO^\times$-action; log-Kummer compatibility & The exact, \emph{compact} (volume-bounded) price of comparing alien universes: \Ind{1} discrete \'etale-like rotations, \Ind{2} $\cO^\times$-blurring, \Ind{3} upper-semicompatible enlargement of the log-shell \cite{IUTchIII}. \\[2pt]
+Inequality $|\log\Theta|\le|\log q|$ $\Rightarrow abc$ & 7 & multiradial representation \& \Ind{1}--\Ind{3}; log-volume / arithmetic degree; Frey curve; Szpiro/Vojta height bound & The payoff: $-|\log q|\le-|\log\Theta|$ holds because the $\Theta$-pilot sits inside the indeterminacy-inflated $q$-pilot shell; the bounded inflation feeds a height bound on the Frey curve that Mochizuki's estimates assert is equivalent to $abc$ (a claim that remains disputed) \cite{IUTchIV}. \\
+\end{longtable}
+
+\paragraph{The deepest terms: from the multiradial representation to $abc$ (depth 7).}
+The four depth-$7$ terms form a single dependency spine. The
+\textbf{multiradial representation} (\S\ref{sec:multiradial}) is an algorithm, so
+its immediate prerequisites are the objects it operates on and the ambiguities it
+tolerates. It locates the $\Theta$-\textbf{pilot}---the packaged $j^2$-Gaussian of
+\S\ref{sec:where-j2}---inside the \textbf{coric log-shell} $\Ish_v$, the
+choice-independent datum carried by the \textbf{mono-analytic core}
+$\Dstarstrip_{>}$ (depth $6$). That core is itself one layer below: it is an
+invariant of the \textbf{Frobenius picture} (depth $6$), the asymmetric
+$\Theta$-link chain, which lives inside the \textbf{log-theta-lattice} (depth $7$)
+once the vertical \textbf{log-links} are added. Descending further, a Hodge
+theater (depth $5$) is built from \textbf{prime-strips} (depth $4$), which reduce
+through tempered fundamental groups and Galois/decomposition groups (depth $2$--$3$)
+to absolute Galois groups, $\mu$, and topological groups (depth $1$), and finally
+to the depth-$0$ leaves \emph{group}, \emph{field}, \emph{prime},
+$\mathbb{Z}/\ell\mathbb{Z}$. The representation is only valid up to the
+\textbf{three indeterminacies} \Ind{1}--\Ind{3} (depth $7$): \Ind{1} is the
+finite-group action of the \'etale-like relabeling symmetries ($\FLstar$- and
+$\{\pm1\}$-symmetries) on the shell; \Ind{2} is the $\cO^\times$-blurring inherited
+from the constant-multiple rigidity of the \'etale theta function; \Ind{3} is the
+log-Kummer upper-semicompatibility forcing each iterated log-shell to enlarge to
+its compact hull. Each indeterminacy is \emph{compact}, hence contributes bounded
+volume. The terminal node, the \textbf{inequality} $-|\log q|\le-|\log\Theta|$
+$\Rightarrow abc$ (depth $7$), reduces to the multiradial representation plus
+\Ind{1}--\Ind{3} (which supply the inclusion of the $\Theta$-pilot inside an
+inflated copy of the $q$-pilot shell), the \textbf{log-volume} / arithmetic degree
+that turns regions into real numbers, and---on the number-theory side---the
+\textbf{Frey curve} and the resulting Szpiro/Vojta-type height bound, all standard
+depth-$2$/$3$ inputs. The whole spine is motivated by IUTT III, Cor.\ 3.12 and the
+log-volume bookkeeping of \cite{IUTchIV}: the entire architecture exists so that
+the bounded indeterminacy volume can absorb the $j^2$ dilation without making the
+inequality vacuous.
+
+\paragraph{The base dichotomies (depth 4) and their anabelian bridge (depth 3).}
+The two foundational oppositions sit at depth $4$ but rest on a depth-$3$ bridge.
+\textbf{Frobenius-like vs.\ \'etale-like} separates two object types: a
+Frobenius-like monoid/Frobenioid ($\cO^{\rhd}$, the $q$-parameter $\qQ$) is
+order-conscious and deformable, whereas an \'etale-like group ($\Gv$, a tempered
+$\pi_1$) is rigid. Its prerequisites are precisely \emph{monoid}/\emph{Frobenioid}
+(depth $1$/$3$) and \emph{Galois}/\emph{tempered fundamental group} (depth
+$1$/$3$), plus \emph{Kummer theory} (depth $2$) as the connecting map; these
+descend to the leaves \emph{group}, \emph{ring}, $\mu$. Running parallel,
+\textbf{mono-analytic $\mono$ vs.\ holomorphic $\hol$} asks how much structure is
+remembered: $\hol$ retains the full ring/scheme, $\mono$ forgets it down to a bare
+topological monoid-with-action---the arithmetic of the $\mathbb{C}\cong\mathbb{R}^2$
+analogy (\S\ref{sec:mono-holo}), where the real plane is coric and the complex
+structure is radial. What makes either dichotomy usable is the depth-$3$
+\textbf{mono-anabelian reconstruction}: starting from a single abstract $\pi_1$
+one rebuilds the scheme theory algorithmically, which is exactly how one
+\'etale-like object is allowed to ``see'' the holomorphic structure of another.
+That reconstruction in turn depends on \textbf{cyclotomic rigidity} (depth $3$),
+the canonical $\boldsymbol{\mu}(\cO_k^\times)\isomorph\boldsymbol{\mu}(\Gal^{\mathrm{ab}})$
+coming from class field theory (\S\ref{sec:mono-anabelian}); its prerequisites are
+the cyclotome $\Zhat(1)$ (depth $2$) and the absolute Galois group (depth $1$),
+bottoming out at \emph{field}, \emph{prime}, $\Zhat$. The reference that motivates
+introducing these dichotomies at all is \cite{Alien}: they are the language in
+which Mochizuki states that the alien arithmetic holomorphic structure of one
+universe is reconstructed multiradially from the mono-analytic data of another.

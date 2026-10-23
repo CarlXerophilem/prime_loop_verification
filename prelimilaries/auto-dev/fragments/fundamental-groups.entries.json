@@ -1,0 +1,146 @@
+[
+ {
+  "term": "Absolute Galois group of F",
+  "symbol": "$\\GF$",
+  "depth": 1,
+  "reduces_to": [
+   "field",
+   "separable/algebraic closure",
+   "profinite inverse limit"
+  ],
+  "plain_def": "The profinite group $\\Gal(\\Fbar/F)=\\varprojlim\\Gal(L/F)$ over finite Galois subextensions, packaging all algebraic-extension symmetry of F into one topological group.",
+  "motivation": "The prototypical etale-like object: it remembers only the symmetries of algebraic extensions and forgets ring structure, so recovering that structure is exactly the (mono-)anabelian problem.",
+  "source": "AbsTopIII",
+  "cluster": "fundamental-groups"
+ },
+ {
+  "term": "Category of finite etale coverings",
+  "symbol": "$\\BCat{X}$",
+  "depth": 2,
+  "reduces_to": [
+   "finite etale covering",
+   "category/functor"
+  ],
+  "plain_def": "The category B(X) of finite etale coverings of X; the inverse limit of automorphism groups over its Galois objects defines the etale fundamental group.",
+  "motivation": "Phrasing the fundamental group as a category (rather than a fixed group) lets IUTT work species-/category-theoretically, which is essential for the abstract reconstruction algorithms.",
+  "source": "IUTchI",
+  "cluster": "fundamental-groups"
+ },
+ {
+  "term": "Geometric fundamental group of X_F",
+  "symbol": "$\\DeltaX$",
+  "depth": 3,
+  "reduces_to": [
+   "etale fundamental group pi_1",
+   "once-punctured elliptic curve (hyperbolic curve)"
+  ],
+  "plain_def": "Delta_X = pi_1^et(X_F otimes_F Fbar), the kernel of Pi_X ->> G_F; the purely geometric covering group of the type-(1,1) curve.",
+  "motivation": "It carries the geometric covering data of the once-punctured elliptic curve on which the ell-torsion labels and theta function are defined, with the arithmetic G_F action stripped off.",
+  "source": "IUTchI",
+  "cluster": "fundamental-groups"
+ },
+ {
+  "term": "Geometric fundamental group of C_F",
+  "symbol": "$\\DeltaC$",
+  "depth": 3,
+  "reduces_to": [
+   "etale fundamental group pi_1",
+   "hyperbolic orbicurve"
+  ],
+  "plain_def": "Delta_C = pi_1^et(C_F otimes_F Fbar), the geometric fundamental group of the {+-1}-quotient hyperbolic orbicurve C_F.",
+  "motivation": "The inclusion Delta_X subset Delta_C records the K-core symmetry of the orbicurve, which underlies the F_ell^star- and F_ell^dagger-symmetries used in the theory.",
+  "source": "IUTchI",
+  "cluster": "fundamental-groups"
+ },
+ {
+  "term": "Decomposition group at v",
+  "symbol": "$\\Gv$",
+  "depth": 3,
+  "reduces_to": [
+   "absolute Galois group",
+   "mixed-characteristic local field (MLF)"
+  ],
+  "plain_def": "G_v = Gal(Fbar_v/F_v), the local Galois (decomposition) group at v, obtained as the quotient of Pi_v by its geometric part.",
+  "motivation": "It is the abstract topological group underlying the mono-analytic D*-prime-strip at v; reducing to G_v discards holomorphic structure while keeping the local arithmetic symmetry.",
+  "source": "IUTchI",
+  "cluster": "fundamental-groups"
+ },
+ {
+  "term": "Arithmetic etale fundamental group of X_F",
+  "symbol": "$\\PiX$",
+  "depth": 4,
+  "reduces_to": [
+   "geometric fundamental group Delta_X",
+   "absolute Galois group G_F"
+  ],
+  "plain_def": "Pi_X = pi_1^et(X_F), the full arithmetic etale fundamental group fitting into 1 -> Delta_X -> Pi_X -> G_F -> 1.",
+  "motivation": "This single profinite group fuses geometry and arithmetic into one object of symmetries from which the curve's ring/scheme structure is reconstructed anabelically and transported across universes.",
+  "source": "Alien",
+  "cluster": "fundamental-groups"
+ },
+ {
+  "term": "Arithmetic etale fundamental group of C_F",
+  "symbol": "$\\PiC$",
+  "depth": 4,
+  "reduces_to": [
+   "geometric fundamental group Delta_C",
+   "absolute Galois group G_F"
+  ],
+  "plain_def": "Pi_C = pi_1^et(C_F), the arithmetic etale fundamental group of the orbicurve, an extension of G_F by Delta_C.",
+  "motivation": "Its outer Galois action pins down the curve up to isomorphism (anabelian rigidity), making Pi_C the canonical group-theoretic carrier of the initial Theta-data.",
+  "source": "Hoshi",
+  "cluster": "fundamental-groups"
+ },
+ {
+  "term": "Tempered fundamental group",
+  "symbol": "$\\Pitp{}$",
+  "depth": 3,
+  "reduces_to": [
+   "etale fundamental group pi_1",
+   "tempered covering / temperoid"
+  ],
+  "plain_def": "pi_1^tp(X), a non-profinite subgroup of pi_1^et(X) defined via tempered coverings (Galois groups that are inverse limits of countable discrete groups).",
+  "motivation": "The full profinite pi_1 is too large to reconstruct from topological data; the tempered group is the correct subgroup, rigid enough for anabelian reconstruction yet large enough to see the special-fibre graph carrying the theta function.",
+  "source": "SemiAnbd",
+  "cluster": "fundamental-groups"
+ },
+ {
+  "term": "Local fundamental group at v (tempered at bad v / etale at good v)",
+  "symbol": "$\\Piv$",
+  "depth": 4,
+  "reduces_to": [
+   "tempered fundamental group Pi^tp (bad v) / etale pi_1 (good v)",
+   "valuation sets V^bad, V^good"
+  ],
+  "plain_def": "Pi_v is the tempered fundamental group of the covering X_v-bar for v in V^bad, and the etale fundamental group of X_v-tilde for v in V^good.",
+  "motivation": "It is the holomorphic D-prime-strip datum at v; the bad/good dichotomy (which depends on V^bad/V^good) forces the tempered-vs-profinite choice that makes local theta evaluation work.",
+  "source": "IUTchI",
+  "cluster": "fundamental-groups"
+ },
+ {
+  "term": "Tempered base category",
+  "symbol": "$\\Bt$",
+  "depth": 3,
+  "reduces_to": [
+   "tempered topological group",
+   "category/functor"
+  ],
+  "plain_def": "B^temp(Pi): the category of countable discrete sets equipped with a continuous action of a tempered topological group Pi.",
+  "motivation": "It turns tempered coverings into a category that can be manipulated abstractly, independent of any chosen group, which is the categorical input to mono-anabelian reconstruction.",
+  "source": "SemiAnbd",
+  "cluster": "fundamental-groups"
+ },
+ {
+  "term": "Temperoid",
+  "symbol": "$\\Bt(\\Pi)$ (abstract)",
+  "depth": 4,
+  "reduces_to": [
+   "tempered base category B^temp(Pi)",
+   "equivalence of categories"
+  ],
+  "plain_def": "A connected temperoid is any category equivalent to B^temp(Pi) for some tempered topological group Pi; from it one recovers Pi up to inner automorphism category-theoretically.",
+  "motivation": "It is the prototype of the mono-anabelian philosophy (recovering group/scheme data from purely categorical data) and provides the rigidity at bad valuations needed for conjugate synchronization.",
+  "source": "SemiAnbd",
+  "cluster": "fundamental-groups"
+ }
+]

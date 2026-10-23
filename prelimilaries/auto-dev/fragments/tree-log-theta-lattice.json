@@ -1,0 +1,93 @@
+{
+  "name": "log-theta-lattice",
+  "sym": "$\\{{}^{(n,m)}\\mathcal{HT}\\}_{(n,m)\\in\\mathbb{Z}^2}$",
+  "depth": 7,
+  "children": [
+    {
+      "name": "full Theta-pm-ell-NF-Hodge theater (the lattice points, chained by Theta-links into the Frobenius/etale pictures)",
+      "sym": "$\\mathcal{HT}^{\\Theta\\pm\\mathrm{ell}}\\mathrm{NF}$",
+      "depth": 6,
+      "children": [
+        {
+          "name": "Theta-pm-ell-Hodge theater (additive)",
+          "sym": "$\\mathcal{HT}^{\\Theta\\pm\\mathrm{ell}}$",
+          "depth": 5,
+          "children": [
+            {
+              "name": "D-prime-strip (holomorphic base data)",
+              "sym": "$\\mathbf{D}$",
+              "depth": 4,
+              "children": [
+                {
+                  "name": "tempered fundamental group",
+                  "sym": "$\\Pi_v^{\\mathrm{tp}}$",
+                  "depth": 3,
+                  "children": [
+                    {
+                      "name": "etale fundamental group",
+                      "sym": "$\\pi_1^{\\mathrm{et}}$",
+                      "depth": 2,
+                      "children": [
+                        {
+                          "name": "etale covering",
+                          "sym": "finite etale $Y\\to X$",
+                          "depth": 1,
+                          "children": [
+                            {
+                              "name": "topological space",
+                              "sym": "topological space",
+                              "depth": 0,
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "NF-Hodge theater (multiplicative) (see table)",
+          "sym": "$\\mathcal{HT}^{\\mathrm{NF}}$",
+          "depth": 5,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "log-link (vertical edge)",
+      "sym": "$\\overset{\\log}{\\dashrightarrow}$",
+      "depth": 5,
+      "children": [
+        {
+          "name": "p-adic logarithm (see table)",
+          "sym": "$\\log_v:\\mathcal{O}_{K_v}^{\\times}\\to K_v$",
+          "depth": 2,
+          "children": []
+        },
+        {
+          "name": "F-prime-strip (see table)",
+          "sym": "$\\mathbf{F}$",
+          "depth": 4,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "log-shell (coric container)",
+      "sym": "log-shell $\\mathcal{I}_v$",
+      "depth": 5,
+      "children": [
+        {
+          "name": "mono-anabelian reconstruction (see table)",
+          "sym": "$\\Pi\\rightsquigarrow$ scheme",
+          "depth": 3,
+          "children": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Preserve scholarly PDFs without line-ending conversion.
+*.pdf binary

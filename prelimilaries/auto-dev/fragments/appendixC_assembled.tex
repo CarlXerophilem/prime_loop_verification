@@ -1,0 +1,1325 @@
+% =====================================================================
+%  APPENDIX C — THE REDUCTION TREE  (host-authored header + C.0)
+% =====================================================================
+\newpage
+\section*{Appendix C: The Reduction Tree --- Every IUTT Term Traced to Wikipedia-Basics}
+\addcontentsline{toc}{section}{Appendix C: The Reduction Tree (terminology by depth)}
+\label{sec:reduction-tree}
+
+\subsection*{C.0\quad How to read this appendix: the depth metric}
+\addcontentsline{toc}{subsection}{C.0 The depth metric}
+\label{app:reduce-c0}
+
+The single complaint every newcomer makes about Inter-universal Teichm\"uller
+Theory is lexical: the prose is a dense lattice of named objects
+(\emph{Hodge theaters}, \emph{$\Theta$-links}, \emph{log-shells},
+\emph{multiradial representations}) each of which is defined in terms of three
+or four \emph{other} named objects, so that any single definition, read cold,
+expands into an apparently bottomless regress. This appendix makes that regress
+explicit and \emph{finite}. For every piece of IUTT vocabulary we give: a
+one-line plain definition; the \textbf{reduction chain} that rewrites it in terms
+of simpler objects; a \textbf{depth} number measuring how far that chain runs; and
+the \textbf{motivation}---the problem the term was invented to solve---cited to a
+specific source. Read top-to-bottom, the appendix is a glossary; read
+bottom-to-top, it is a constructive proof that every IUTT term bottoms out in
+mathematics a strong undergraduate already owns.
+
+\begin{keyidea}
+\textbf{The depth metric.} Call a concept a \emph{depth-$0$ leaf} if it has a
+self-contained Wikipedia article that a first-year graduate student already
+understands: \emph{set, group, ring, field, prime number,
+$\mathbb{Z}/\mathbb{Q}/\mathbb{R}/\mathbb{C}$, polynomial, topological space,
+$\mathrm{GL}_2$, the finite field $\mathbb{F}_\ell$}. For any other term $T$,
+write $\mathrm{reduces\text{-}to}(T)$ for its \emph{immediate} prerequisites and set
+\[
+  \operatorname{depth}(T) \;=\; 1 + \max_{P \,\in\, \mathrm{reduces\text{-}to}(T)} \operatorname{depth}(P),
+  \qquad \operatorname{depth}(\text{leaf}) = 0 .
+\]
+Thus $\operatorname{depth}(T)$ is the length of the \emph{longest} path from $T$
+down to a Wikipedia leaf---a measure of conceptual distance, cross-checked
+against both Wikipedia article-existence and the local source tree
+(Mochizuki's papers, Hoshi's survey). The construction enforces one
+\textbf{ordering invariant}: \emph{no term is used before every prerequisite of
+strictly smaller depth has been introduced.} The exposition is therefore a
+topological sort of the reduction tree, and Figure~\ref{fig:depth-ladder} is that
+sort, drawn here as a stack of strata with the deepest objects at the top.
+\end{keyidea}
+
+\begin{center}
+\begin{tikzpicture}[
+  >=stealth,
+  band/.style={draw, rounded corners, align=left, font=\scriptsize,
+               text width=11.4cm, minimum height=9mm, inner sep=4pt},
+  lab/.style={font=\bfseries\footnotesize, anchor=east},
+  up/.style={->, thick, gray!55, shorten >=1pt}
+]
+  \node[band, fill=red!24,     line width=1pt] (d8) {\textbf{Essential logical structure}: the logical \textsc{and} ($\wedge$) / \textsc{or} ($\vee$) relation organizing the $\Theta$-link \cite{EssLgc}};
+  \node[band, fill=red!12, below=2.2mm of d8, line width=1pt] (d7) {\textbf{$\Theta$-link} $\bullet$ \textbf{multiradial representation} $\bullet$ \textbf{three indeterminacies} (Ind1/Ind2/Ind3) $\bullet$ \textbf{log-theta-lattice} $\bullet$ the inequality $|\log\Theta|\le|\log q|\Rightarrow abc$};
+  \node[band, fill=orange!14, below=2.2mm of d7] (d6) {the Frobenius picture / \'etale picture $\bullet$ the mono-analytic core $\bullet$ $V^{\mathrm{bad}}$, the distinguished cusp $\varepsilon$};
+  \node[band, fill=orange!8,  below=2.2mm of d6] (d5) {\textbf{Hodge theaters} ($\Theta$, $\Theta^{\pm\mathrm{ell}}$, NF) $\bullet$ $\Theta$-pilot \& $q$-pilot $\bullet$ \textbf{log-shell} $\bullet$ log-link};
+  \node[band, fill=yellow!18, below=2.2mm of d5] (d4) {\textbf{Prime-strips} ($\mathbf{D},\mathbf{D}^{\divideontimes},\mathbf{F},\mathbf{F}^{\divideontimes}$) $\bullet$ Frobenius-like vs.\ \'etale-like $\bullet$ mono-analytic vs.\ holomorphic $\bullet$ Hodge--Arakelov evaluation $\bullet$ the $j^2$-Gaussian $\bullet$ conjugate synchronization $\bullet$ $\ell$-torsion labels};
+  \node[band, fill=green!14,  below=2.2mm of d4] (d3) {\textbf{Tempered $\pi_1$} $\bullet$ (mono-)anabelian reconstruction $\bullet$ cyclotomic rigidity $\bullet$ \'etale theta function $\bullet$ \textbf{Frobenioid} $\bullet$ poly-morphism \& capsule $\bullet$ field of moduli / $K$-core $\bullet$ $V^{\mathrm{bad}}/V^{\mathrm{good}}$};
+  \node[band, fill=teal!14,   below=2.2mm of d3] (d2) {\textbf{Cyclotome} $\widehat{\mathbb{Z}}(1)$ $\bullet$ local field (MLF/CAF) $\bullet$ \'etale $\pi_1$ $\bullet$ decomposition/inertia $\bullet$ Kummer theory $\bullet$ $H^1$ Galois cohomology $\bullet$ $q$-parameter (Tate curve) $\bullet$ hyperbolic orbicurve};
+  \node[band, fill=blue!12,   below=2.2mm of d2] (d1) {$\widehat{\mathbb{Z}}$ $\bullet$ $p$-adic field $\bullet$ valuation $\bullet$ absolute Galois group $\bullet$ roots of unity $\boldsymbol{\mu}$ $\bullet$ category \& functor $\bullet$ monoid $\bullet$ elliptic curve $\bullet$ cusp $\bullet$ \'etale covering};
+  \node[band, fill=black!6,   below=2.2mm of d1] (d0) {\textbf{Depth-0 (Wikipedia leaves):} set $\bullet$ group $\bullet$ ring $\bullet$ field $\bullet$ prime $\bullet$ $\mathbb{Z},\mathbb{Q},\mathbb{R},\mathbb{C}$ $\bullet$ polynomial $\bullet$ topological space $\bullet$ $\mathrm{GL}_2$ $\bullet$ $\mathbb{F}_\ell$};
+
+  \foreach \a/\b in {d8/d7, d7/d6, d6/d5, d5/d4, d4/d3, d3/d2, d2/d1, d1/d0}
+    \draw[up] (\a.west) to[bend right=55] (\b.west);
+
+  \node[lab, left=5mm of d8] {8};
+  \node[lab, left=5mm of d7] {7};
+  \node[lab, left=5mm of d6] {6};
+  \node[lab, left=5mm of d5] {5};
+  \node[lab, left=5mm of d4] {4};
+  \node[lab, left=5mm of d3] {3};
+  \node[lab, left=5mm of d2] {2};
+  \node[lab, left=5mm of d1] {1};
+  \node[lab, left=5mm of d0] {0};
+\end{tikzpicture}
+\captionof{figure}{The reduction tree as a schematic of its principal strata,
+deepest at top. Each named IUTT object is rewritten in terms of objects in lower
+strata; following any term downward terminates, in a bounded number of steps, at
+the depth-$0$ Wikipedia leaves (bottom band). The band numbers are the
+\emph{coarse} calibration scale; the per-cluster tables and the master index
+(\S\ref{app:reduce-master}) assign each term its \emph{exact} immediate
+prerequisites and depth, which range from $0$ to $8$ and may refine a term's
+position relative to the band shown here.}
+\label{fig:depth-ladder}
+\end{center}
+
+\noindent\textbf{How to read a cluster entry.} Each subsection below treats one
+family of terms. Its table has four columns---\emph{Term}, \emph{Depth},
+\emph{Reduces to} (the immediate prerequisites, not the whole chain), and
+\emph{Why IUTT needs it} (the motivation, cited). The master index in
+\S\ref{app:reduce-master} re-sorts every term by depth so the global
+topological order is visible at a glance.
+
+\subsection*{C.1\quad Fields and Numbers}
+\addcontentsline{toc}{subsection}{C.1\quad Fields and Numbers}
+\label{app:reduce-fields-numbers}
+
+The single conceptual job of this cluster is to fix the \emph{arithmetic stage}
+on which the entire theory is played out: a tower of number fields
+$\mathbb{Q} \subseteq \Fmod \subseteq F \subseteq K$ together with their
+local completions, the auxiliary ``Teichm\"uller prime'' $\ell$ and the finite
+fields and index sets it generates, and the one profinite object---the
+cyclotome $\Zhat(1)$---on which every later rigidity isomorphism rests
+(\S\ref{sec:cyclotome-prereq}, \S\ref{sec:field-chain}). The terms span depths
+$0$ (the leaf $\Fl$) through $4$ (the maximal solvable extension $\Fsol$ and the
+local field $K_v$). Each layer is built only from objects a strong undergraduate
+already owns---fields, primes, $\mathbb{Z}/n\mathbb{Z}$, $\GL_2(\Fl)$---so the
+cluster is the natural place to begin reading the reduction tree. The
+non-canonical isomorphisms between the realizations of $\Zhat(1)$ are, in
+miniature, the central difficulty the whole of IUTT confronts \cite{Hoshi}.
+
+\begin{longtable}{p{2.7cm} c p{3.8cm} p{5.0cm}}
+\toprule
+\textbf{Term (symbol)} & \textbf{Depth} & \textbf{Reduces to} & \textbf{Why IUTT needs it (motivation)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\Fl$ (field with $\ell$ elements) & 0 & --- (Wikipedia leaf) & The coefficient field for the $\ell$-torsion representation $\GF \to \GL_2(\Fl)$; everything labelled by $\ell$-torsion lives here (standard). \\
+$F$ (number field) & 1 & field; $\mathbb{Q}$; finite extension & The field of definition of the elliptic curve $E_F$; the theory works over a general $\NF$ (assumed to contain $\sqrt{-1}$) rather than just $\mathbb{Q}$ \cite{IUTchI}. \\
+$\ell$ (Teichm\"uller prime) & 1 & prime & A single auxiliary prime $\geq 5$ whose $\ell$-torsion supplies the ``coordinate system'' (labels, symmetries) for the construction \cite{IUTchI}. \\
+$\mathbb{P}$ (set of primes) & 1 & prime; set & Indexes the residue characteristics over which the local theory and the $abc$-type product run (standard). \\
+$\Zhat$ (profinite $\mathbb{Z}$) & 1 & $\mathbb{Z}/n\mathbb{Z}$; inverse limit & The receptacle for all Galois/\'etale data; $\Zhat=\varprojlim \mathbb{Z}/n\mathbb{Z}$ is the coefficient ring of profinite fundamental groups (standard). \\
+$\Fbar$ (algebraic closure) & 2 & $F$; algebraic closure & Fixed once and for all so that Galois groups $\GF=\Gal(\Fbar/F)$ and all torsion points have a common ambient field \cite{IUTchI}. \\
+$F_v$ (local field) & 2 & $F$; valuation; completion & The completion of $F$ at $v$; for $v$ nonarch.\ it is a mixed-characteristic local field ($\MLF$), the local stage for theta and log-shells \cite{Hoshi}. \\
+$\lstar=\tfrac{\ell-1}{2}$ & 2 & $\ell$; integer arithmetic & The order of $\FLstar$; counts the nontrivial ``multiplicative'' $\ell$-torsion labels $\{1,\dots,\lstar\}$ \cite{IUTchI}. \\
+$\ldag=\tfrac{\ell+1}{2}$ & 2 & $\ell$; integer arithmetic & The order of $\FLdag$; counts the ``additive''/$\pm$ labels used by the $\Theta^{\pm\mathrm{ell}}$-symmetry \cite{IUTchI}. \\
+$\Zhat(1)$ (cyclotome) & 2 & $\Zhat$; roots of unity $\boldsymbol{\mu}$; Tate twist & The fundamental building block on which every rigidity isomorphism is built; its three non-canonical realizations model IUTT's central difficulty \cite{Hoshi}. \\
+$\Fmod$ (field of moduli) & 3 & number field; $j$-invariant; Galois descent & The minimal field $\mathbb{Q}(j(E_F))$ over which the moduli of $E_F$ live; the Vojta/Szpiro inequality is formulated here so the bound is canonical \cite{IUTchI}. \\
+$K$ ($\ell$-torsion field) & 3 & $F$; elliptic curve $\ell$-torsion; $\GL_2(\Fl)$ & $K=F(E_F[\ell])$, the large Galois extension ($[K:F]\sim\ell^3$) giving the bookkeeping capacity for $\ell$-labels in Hodge theaters \cite{IUTchI}. \\
+$\FLstar=\Fl^{\times}/\{\pm1\}$ & 3 & $\Fl$; unit group; $\lstar$ & The index group for the \emph{multiplicative} ($\Theta^{\times}$) symmetry permuting $\ell$-torsion labels at the level of $K$ \cite{IUTchI}. \\
+$\FLdag=\Fl/\{\pm1\}$ & 3 & $\Fl$; quotient by $\pm1$; $\ldag$ & The index \emph{set} for the \emph{additive} ($\Theta^{\pm\mathrm{ell}}$) symmetry; a quotient set, not a field \cite{IUTchI}. \\
+$p_v$ (residue char.) & 3 & $F_v$; residue field; prime & The residue characteristic at $v$; separates the nonarch.\ primes (where bad reduction and theta live) by their local arithmetic \cite{Hoshi}. \\
+$\Fsol$ (max.\ solvable ext.) & 4 & $\Fmod$; $\Fbar$; solvable Galois extension & The maximal solvable extension of $\Fmod$ in $\Fbar$; isolates the ``solvable core'' reconstructible by absolute (mono-)anabelian geometry \cite{AbsTopIII}. \\
+$K_v$ (local field over $K$) & 4 & $K$; valuation; completion & The completion of $K$ at $v$; the actual local stage at which prime-strips, $\Pi_v$ and the local theta are assembled \cite{IUTchI}. \\
+\end{longtable}
+
+\paragraph{Deepest term I: $\Fsol$ (maximal solvable extension), depth 4.}
+The maximal solvable extension $\Fsol \subseteq \Fbar$ of $\Fmod$ sits one layer
+above three prerequisites. Its base is the \emph{field of moduli} $\Fmod$
+(depth 3): $\Fsol$ is an extension \emph{of $\Fmod$}, so it cannot be understood
+before $\Fmod$ is. The ambient field is the fixed algebraic closure $\Fbar$
+(depth 2), inside which ``maximal solvable'' is taken. The defining adjective is
+\emph{solvable Galois extension}, which reduces to the notion of a finite Galois
+group together with the solvability of its composition series---both depth-1
+facts resting on the depth-0 leaves \emph{group} and \emph{field}. Following the
+chain down: $\Fsol \to \Fmod \to$ number field $\to$ field/$\mathbb{Q}$
+(leaves), while in parallel $\Fmod \to j$-invariant $\to$ elliptic curve $\to$
+field (leaves), and solvability $\to$ group (leaf). The longest of these chains
+has length $4$, fixing $\mathrm{depth}(\Fsol)=4$. IUTT introduces $\Fsol$
+because absolute mono-anabelian reconstruction recovers exactly the solvable
+quotient of the arithmetic fundamental group; the solvable closure is the
+precise field-theoretic shadow of what the Galois group alone can ``see''
+\cite{AbsTopIII}.
+
+\paragraph{Deepest term II: $K_v$ (completion of $K$ at $v$), depth 4.}
+The local field $K_v$ is the completion of $K$ at a valuation $v$. Its immediate
+prerequisites are $K$ (depth 3)---one must first build the $\ell$-torsion field
+$K=F(E_F[\ell])$, whose own chain runs $K \to F$/elliptic-curve $\ell$-torsion
+$\to \GL_2(\Fl)$/field (leaves)---together with the depth-1 notions
+\emph{valuation} and \emph{completion} (the metric-completion of $K$ for the
+$v$-adic absolute value, exactly as $F_v$ completes $F$, cf.\
+\S\ref{sec:local-fields-prereq}). The longest chain therefore passes through $K$
+and has length $4$. The theory needs $K_v$, rather than the smaller $F_v$,
+because the prime-strips, the tempered fundamental group $\Pi_v$ of the local
+covering, and the local theta function are all assembled over the $\ell$-torsion
+field's completions, where the required $\ell$-torsion structure is rational
+\cite{IUTchI}.
+
+\subsection*{C.2\quad Curves and Orbicurves}
+\addcontentsline{toc}{subsection}{C.2\quad Curves and Orbicurves}
+\label{app:reduce-curves}
+
+The geometric input to inter-universal Teichm\"uller theory is not a bare
+elliptic curve but a carefully engineered tower of curves, punctured curves,
+orbicurves and their degree-$\ell$ coverings. Their single conceptual job is
+to convert the Diophantine content of the Szpiro/$abc$ inequality into a
+\emph{rigid anabelian geometry} that an arithmetic fundamental group can see:
+the elliptic curve $\EF$ supplies the $q$-parameters whose degrees the
+$\Theta$-link will compare, the puncture and the $\{\pm1\}$-quotient strip away
+the irrelevant automorphisms, the $\ell$-torsion field $K$ and the rank-$1$
+quotient $Q$ install the combinatorial $\Fl$-labels, and the coverings
+$\Xvbar,\Xvtilde,\XKh,\CKh$ together with the distinguished cusp
+$\underline{\varepsilon}$ pin down exactly where the \'etale theta function is
+to be evaluated (\S\ref{sec:initial-theta}, \S\ref{sec:theta-fn}). The cluster
+spans depths $1$ (the elliptic curve, a Wikipedia leaf) through $7$ (the
+distinguished cusp, which presupposes the entire covering tower).
+
+\begin{longtable}{p{2.7cm} c p{3.8cm} p{5.0cm}}
+\toprule
+\textbf{Term (symbol)} & \textbf{Depth} & \textbf{Reduces to} & \textbf{Why IUTT needs it (motivation)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\EF$ (elliptic curve) & 1 & elliptic curve (standard); number field $F$; group law on a cubic & The arithmetic object whose Szpiro inequality $abc$ would bound; its $q$-parameters at bad primes carry the degree data the $\Theta$-link manipulates \cite{IUTchI}. \\
+$\XF$ (once-punctured elliptic curve) & 2 & $\EF$; deleting the origin $O$ (a cusp) & Removing $O$ makes $\XF=\EF\setminus\{O\}$ a \emph{hyperbolic} curve of type $(1,1)$, so its tempered/\'etale $\pi_1$ is anabelian-rigid enough to reconstruct the geometry group-theoretically \cite{IUTchI}. \\
+$\CF$ (hyperbolic orbicurve) & 3 & $\XF$; stack-theoretic quotient by $\{\pm1\}$ & The involution $[-1]$ is the only nontrivial automorphism of $\XF$; passing to the orbicurve $\CF=[\XF/\{\pm1\}]$ removes that ambiguity so the construction is canonical \cite{IUTchI}. \\
+$\XK$ & 3 & $\XF$; base-change to $K=F(\EF[\ell])$ & Base-changing to the $\ell$-torsion field $K$ trivialises the Galois action on $\EF[\ell]$, exposing the $\Fl$-structure needed for the $\ell$-labels \cite{IUTchI}. \\
+$Q$ (rank-$1$ quotient of $E_K[\ell]$) & 3 & $\EF[\ell]\cong\Fl^{\oplus2}$; quotient $\cong\mathbb{Z}/\ell\mathbb{Z}$; $\GL_2(\Fl)$-action & A choice of rank-one quotient $\EF[\ell]\twoheadrightarrow Q$ singles out one ``direction'' of $\ell$-torsion, which determines the degree-$\ell$ coverings and the distinguished cusp \cite{IUTchI}. \\
+$\CK$ ($K$-core) & 4 & $\CF$; base-change to $K$; $K$-core condition \cite{CanLift} & The $K$-core hypothesis guarantees $\CK$ has no further descent, giving the maximal anabelian rigidity required by the reconstruction algorithms of \cite{AbsTopIII}. \\
+$\Xvtilde$ (covering at good $v$) & 4 & $\XK$; degree-$\ell$ \'etale covering from $Q$; good reduction & At $v\in\Vgood$ there is no theta function, so the local covering is the finite \'etale degree-$\ell$ cover cut out directly by the rank-one quotient $Q$ \cite{IUTchI}. \\
+$\Xvbar$ (covering at bad $v$) & 4 & \'etale theta fn \cite{EtTh}; tempered $\pi_1$; $q$-parameter / Tate curve & At $v\in\Vbad$ the theta function exists; extracting its $\ell$-th root yields the tempered covering $\Xvbar$ on which $\thetasym$ is single-valued \cite{EtTh}. \\
+$\XKh$ (degree-$\ell$ \'etale covering) & 5 & $\XK$; $Q$; local coverings $\Xvbar$ (bad), $\Xvtilde$ (good) & The global degree-$\ell$ cover of type $(1,\ell\text{-tors})$, determined by $Q$ over $\XK$ and compatible with the local coverings $\Xvbar,\Xvtilde$ that it interpolates across all $v$ \cite{IUTchI}. \\
+$\CKh$ (degree-$\ell$ \'etale covering) & 6 & $\CK$; $\XKh$; $Q$; cusps $\leftrightarrow\FLstar$-orbits & The orbicurve cover whose cusps are identified with $\FLstar$-orbits of $\EF[\ell]\setminus\{O\}$; this identification is what assigns the $\ell$-labels to cusps \cite{IUTchI}. \\
+$\underline{\varepsilon}$ (the cusp) & 7 & $\CKh$ and its cusps; canonical generator of $Q$ & The distinguished cusp picking out the canonical generator (up to $\pm1$) of $Q$; it is the point about which the $\Theta$-link is organised at each bad prime \cite{IUTchI}. \\
+\end{longtable}
+
+\paragraph{The distinguished cusp $\underline{\varepsilon}$ (depth 7).}
+This is the deepest term in the cluster, and its reduction chain threads through
+almost every other curve here. Immediately below $\underline\varepsilon$ sits
+$\CKh$ (depth 6): $\underline\varepsilon$ is by definition a cusp \emph{of} the
+covering orbicurve $\CKh$, distinguished among all cusps by corresponding, under
+the natural bijection between cusps of $\CKh$ and $\FLstar$-orbits of
+$\EF[\ell]\setminus\{O\}$, to the canonical generator (up to $\pm1$) of the
+rank-one quotient $Q$ (\S\ref{sec:initial-theta}, component (f)). Thus its two
+immediate prerequisites are $\CKh$ and $Q$. One layer down, $\CKh$ (depth 6)
+reduces to the $K$-core $\CK$ (depth 4) and to the once-punctured cover $\XKh$
+(depth 5), because $\CKh$ is the degree-$\ell$ \'etale covering of $\CK$ whose
+cusp combinatorics is read off from $\XKh$. The global cover $\XKh$ (depth 5) is
+determined by $\XK$ (depth 3) and the rank-one quotient $Q$ (depth 3), but it is
+required to be compatible with the prescribed \emph{local} coverings $\Xvbar$
+(bad, depth 4) and $\Xvtilde$ (good, depth 4) that it interpolates; taking the
+longest of these prerequisites gives $\XKh$ depth $1+4=5$. Continuing down, the
+bad-prime cover $\Xvbar$ (depth 4) reduces to the \'etale theta function
+(depth 3), the tempered $\pi_1$ (depth 3) and the $q$-parameter (depth 2), while
+$\XK$ reduces to $\XF$ (depth 2) by base-change to $K=F(\EF[\ell])$, and $Q$
+reduces to the $\ell$-torsion module $\EF[\ell]\cong\Fl^{\oplus2}$ with its
+$\GL_2(\Fl)$-action. Then $\XF$ reduces to the elliptic curve $\EF$ (depth 1) by
+deleting the origin, and $\EF$ reduces to the depth-$0$ Wikipedia leaves
+``elliptic curve'', ``number field'', and ``group''. The chain
+$\underline\varepsilon\to\CKh\to\XKh\to\Xvbar\to(\text{\'etale theta fn})\to
+\cdots\to(\text{leaf})$ has length $7$, fixing the depth. IUTT introduces $\underline\varepsilon$ because the
+evaluation of the \'etale theta function, and hence the whole $\Theta$-link, must
+be anchored at one geometrically canonical point determined purely by the
+$\ell$-torsion combinatorics \cite{IUTchI,EtTh}.
+
+\paragraph{The bad-prime covering $\Xvbar$ (depth 4).}
+At a valuation $v\in\Vbad$ the elliptic curve $\EF\times_FK_v$ is a Tate curve
+$\overline K_v^{\times}/q_v^{\mathbb{Z}}$ with Tate parameter $q_v$
+(\S\ref{sec:elliptic-data}), and the \'etale theta function $\thetasym$ of
+\cite{EtTh} lives on a tempered covering. The covering $\Xvbar=\underline X_v$ is
+obtained by extracting an $\ell$-th root of $\thetasym$, which is a degree-$\ell$
+\emph{tempered} (not merely finite \'etale) covering --- hence its three
+immediate prerequisites are the \'etale theta function (ladder depth 3), the
+tempered fundamental group $\Pitp{v}$ (depth 3), and the $q$-parameter / Tate
+curve structure (depth 2). The tempered $\pi_1$ in turn reduces to ordinary
+\'etale $\pi_1$ plus the discrete (non-profinite) covers detected by the dual
+graph of the N\'eron polygon; the $q$-parameter reduces to the valuation theory
+of the local field $K_v$. Taking the longest of these chains down to a
+depth-$0$ leaf gives depth $4$. The point of $\Xvbar$ is that it is the unique
+local geometry on which the theta function is single-valued, so that its values
+$\Theta_v(\underline q_v^{\,j})$ at the $\ell$-torsion translates can be read off
+and packaged into the $\Theta$-pilot object \cite{EtTh,IUTchI}.
+
+\subsection*{C.3\quad Valuations and the Set $\underline{V}$}
+\addcontentsline{toc}{subsection}{C.3\quad Valuations and the Set $\underline{V}$}
+\label{app:reduce-valuations}
+
+Every later structure in IUTT is \emph{local-at-a-valuation} before it is
+glued globally: prime-strips, Hodge theaters, and the $\Theta$-link are all
+assembled valuation-by-valuation and only afterwards bundled across a global
+index set. The terms in this cluster build that index set. Starting from the
+depth-1 notion of a \emph{valuation} of a number field, they organise the
+places of $K$ and of the field of moduli $\Fmod$ into the precise bookkeeping
+device --- a chosen section $\underline{V}$ of $V(K)\twoheadrightarrow\Vmod$,
+filtered into archimedean/nonarchimedean and good/bad-reduction strata ---
+that the initial $\Theta$-data of \S\ref{sec:initial-theta} requires. The
+cluster therefore spans depth~$2$ (the raw set $V(F)$) up to depth~$7$ (the
+stratum $\Vgood=\underline{V}\setminus\Vbad$, the complement of the depth-$6$
+bad locus $\Vbad$; these two strata decide, valuation-by-valuation, whether a
+\emph{tempered} or a plain \'etale fundamental group is used; see
+Fig.~\ref{fig:V-filtration}). The single conceptual job is: \emph{turn the
+abstract curve $E_F$ into a finite-information combinatorial address book of
+local arithmetic data}.
+
+\begin{longtable}{p{2.7cm} c p{3.8cm} p{5.0cm}}
+\toprule
+\textbf{Term (symbol)} & \textbf{Depth} & \textbf{Reduces to} & \textbf{Why IUTT needs it (motivation)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$V(F)$ (all valuations) & 2 & number field $F$; valuation (place) (standard) & The set of all places of $F$, the universe from which every later local datum is drawn; without naming all places one cannot separate the archimedean analytic places from the $p$-adic ones \cite{IUTchI}. \\
+$\Vnon$ (nonarchimedean) & 3 & $V(F)$; nonarchimedean absolute value / $p$-adic completion (standard) & Isolates the $p$-adic places, where local fields are $\MLF$s carrying Tate curves and tempered fundamental groups; this is where the $q$-parameters and the $\Theta$-link actually live \cite{IUTchI}. \\
+$\Varc$ (archimedean) & 3 & $V(F)$; archimedean absolute value / $\CAF$ (standard) & Isolates the complex archimedean places; these contribute the ``angular''/$\log$-volume data on the analytic side and must be tracked separately because no scheme-theoretic completion exists there \cite{IUTchI}. \\
+$\Vmod$ (places of $\Fmod$) & 4 & $V({-})$ on a field; field of moduli $\Fmod$ & The canonical, minimal index set: working over the places of $\Fmod$ rather than of $K$ makes the global construction independent of the arbitrary auxiliary field $K$ \cite{IUTchI}. \\
+$\Vmod^{\mathrm{bad}}$ (selected bad places) & 5 & $\Vmod$; bad multiplicative reduction / Tate curve $q_v$ & The \emph{nonempty} chosen set of odd-residue-characteristic places of $\Fmod$ where $E_F$ is a Tate curve; selecting a subset (not all bad places) is where the $\Theta$-link is switched on, and nonemptiness gives the theory ``teeth'' (Warning~\ref{warn:Vbad-nonempty}) \cite{IUTchI}. \\
+$\underline{V}$ (section onto $\Vmod$) & 5 & $V(K)$; $\Vmod$; section of a surjection of valuation sets & A chosen set of representatives, one place of $K$ above each place of $\Fmod$, i.e.\ a splitting of $V(K)\twoheadrightarrow\Vmod$; it pins down \emph{which} local copy of each datum the global bookkeeping uses \cite{IUTchI}. \\
+$\Vbad$ (bad places of $\underline{V}$) & 6 & $\underline{V}$; $\Vmod^{\mathrm{bad}}$; fibre product $\Vmod^{\mathrm{bad}}\!\times_{\Vmod}\!\underline{V}$ & The pullback of $\Vmod^{\mathrm{bad}}$ along $\underline{V}\!\isomorph\!\Vmod$; at these places one uses \emph{tempered} fundamental groups and the $\ell$-th root of the theta function $\Xvbar$, the source of the $\Theta$-pilot \cite{IUTchI}. \\
+$\Vgood$ (good places of $\underline{V}$) & 7 & $\underline{V}$; $\Vbad$ (complement) & The complement $\underline{V}\setminus\Vbad$; at these places ordinary \'etale coverings $\Xvtilde$ of degree $\ell$ suffice, so the heavy tempered/theta machinery is confined to $\Vbad$ \cite{IUTchI}. \\
+\end{longtable}
+
+\paragraph{Deepest terms: $\Vbad$ (depth 6) and $\Vgood$ (depth 7).}
+These two strata partition the global index set $\underline{V}$ and sit at the
+top of the cluster because each one is a \emph{derived} set built on top of the
+section $\underline{V}$ and the selected bad locus $\Vmod^{\mathrm{bad}}$.
+
+\emph{Building $\Vbad$ (depth 6).} The immediate prerequisites of $\Vbad$ are
+(i) the section $\underline{V}$ (depth 5) and (ii) the selected bad locus
+$\Vmod^{\mathrm{bad}}$ (depth 5), combined by the fibre product
+$\Vbad=\Vmod^{\mathrm{bad}}\times_{\Vmod}\underline{V}\subseteq\underline{V}$,
+so $\Vbad$ has depth $1+\max(5,5)=6$.
+
+\emph{Building $\Vgood$ (depth 7).} Per the initial $\Theta$-data of
+\S\ref{sec:initial-theta}, $\Vgood$ is defined as the set-theoretic complement
+$\underline{V}\setminus\Vbad$ \emph{against $\Vbad$ itself}. Its immediate
+prerequisites are therefore $\underline{V}$ (depth 5) and $\Vbad$ (depth 6) ---
+the subtracted set $\Vbad$ is a genuine depth-6 object that must be constructed
+first --- so $\Vgood$ has depth $1+\max(5,6)=7$. Although the two strata
+partition $\underline{V}$, $\Vgood$ is thus one layer \emph{deeper} than $\Vbad$
+rather than a peer of it: the asymmetry simply records that $\Vbad$ is the
+primary selected object and $\Vgood$ is what is left over.
+
+\emph{Two layers down.} The section $\underline{V}$ (depth 5) reduces to
+$\Vmod=V(\Fmod)$ (depth 4) together with the depth-0 notion of a section of a
+surjection of sets; and $\Vmod^{\mathrm{bad}}$ (depth 5) reduces to $\Vmod$
+(depth 4) together with the depth-2 notion of \emph{bad multiplicative
+reduction}, i.e.\ that $E_F\times_F K_v$ is a Tate curve
+$\overline{K}_v^{\times}/q_v^{\mathbb{Z}}$ with Tate parameter
+$q_v$ (\S\ref{sec:initial-theta}).
+
+\emph{Three layers down.} $\Vmod=V(\Fmod)$ (depth 4) reduces to the field of
+moduli $\Fmod$ (depth 3) and the depth-1 ``set of all valuations'' operation
+$V({-})$. Field of moduli reduces in turn through number field
+(depth 1) and Galois descent (depth 2) down to the depth-0 Wikipedia leaf
+\emph{field}; the parallel branch through \emph{valuation} (depth 1) bottoms
+out at the depth-0 leaves \emph{field} and \emph{absolute value/ordering}, and
+the bad-reduction branch bottoms out at the depth-0 leaf \emph{elliptic curve
+over a local field}. Thus every chain terminates at a self-contained,
+undergraduate-level Wikipedia concept.
+
+The reason IUTT introduces this $\Vbad/\Vgood$ filtration at all is that the
+two halves demand genuinely different local geometry: at $\Vbad$ the curve is a
+Tate curve, so one has a $q$-parameter and the \'etale theta function and must
+use a \emph{tempered} fundamental group to see the theta-covering $\Xvbar$;
+at $\Vgood$ no $q$-parameter exists and an ordinary finite \'etale covering
+$\Xvtilde$ of degree $\ell$ suffices. Confining the theta machinery to the
+nonempty selected locus $\Vbad$ is exactly what makes the $\Theta$-link, and
+ultimately the inequality leading to $abc$, nonvacuous
+(\S\ref{sec:initial-theta}, Warning~\ref{warn:Vbad-nonempty}) \cite{IUTchI}.
+
+\subsection*{C.4\quad Fundamental Groups (\'etale and tempered)}
+\addcontentsline{toc}{subsection}{C.4\quad Fundamental Groups (\'etale and tempered)}
+\label{app:reduce-fundamental-groups}
+
+The single conceptual job of this cluster is to repackage \emph{all} of the
+arithmetic and covering geometry of the base curve into a small number of
+topological groups, so that IUTT can replace ring/scheme objects by their group
+of symmetries and then \emph{reconstruct} the rings anabelically
+(\S\ref{sec:anabelian}, \S\ref{sec:mono-anabelian}). Everything starts from the
+absolute Galois group $\GF$ (depth~1), which already encodes the algebraic
+extension theory of $F$, and from the category $\BCat{X}$ of finite \'etale
+coverings (depth~2), whose automorphisms \emph{define} the \'etale fundamental
+group. Climbing the ladder, the geometric groups $\DeltaX,\DeltaC$ (depth~3) sit
+inside the arithmetic groups $\PiX,\PiC$ (depth~4) as the kernel of the surjection
+onto $\GF$. At the bad places one cannot use the full profinite group: it is
+``too large'' to be reconstructed from purely topological data, so IUTT passes to
+the \emph{tempered} fundamental group $\Pitp{}$ and its local incarnation $\Piv$
+(depth~3--4), whose categorical avatar is the temperoid $\Bt(\Pi)$. The cluster
+therefore spans depths~1--4 and feeds directly into the $\Dstrip$- and
+$\Dstarstrip$-prime-strips of \S\ref{sec:prime-strips}, where $\Piv$ and its
+quotient $\Gv$ are the literal data of a prime-strip.
+
+\begin{longtable}{p{2.7cm} c p{3.8cm} p{5.0cm}}
+\toprule
+\textbf{Term (symbol)} & \textbf{Depth} & \textbf{Reduces to} & \textbf{Why IUTT needs it (motivation)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\GF$ (absolute Galois group) & 1 & field $\to$ separable closure; profinite inverse limit (standard) & The prototypical \'etale-like object: it stores the symmetries of all algebraic extensions of $F$ but forgets the ring structure, so recovering that structure is exactly the (mono-)anabelian problem \cite{AbsTopIII}. \\
+$\BCat{X}$ (finite \'etale coverings) & 2 & \'etale covering; category/functor (standard) & Its automorphism inverse limit \emph{defines} $\pi_1^{\text{\'et}}$; phrasing the fundamental group as a category lets IUTT work ``species''-theoretically rather than with a fixed group \cite{IUTchI}. \\
+$\DeltaX$ (geometric fund.\ group of $\XF$) & 3 & $\pi_1$ \'etale; once-punctured elliptic curve & The kernel of $\PiX\twoheadrightarrow\GF$; it carries the purely geometric covering data of the type-$(1,1)$ curve on which the $\ell$-torsion labels and theta function live \cite{IUTchI}. \\
+$\DeltaC$ (geometric fund.\ group of $\CF$) & 3 & $\pi_1$ \'etale; hyperbolic orbicurve & Same role for the $\{\pm1\}$-quotient orbicurve $\CF$; the inclusion $\DeltaX\subseteq\DeltaC$ records the $K$-core symmetry used in the $\FLstar$-/$\FLdag$-symmetries \cite{IUTchI}. \\
+$\Gv$ (decomposition group) & 3 & $\GF$; local field $\MLF$ & The local Galois group $\Gal(\Fbar_v/F_v)$, obtained as the quotient of $\Piv$ by its geometric part; it is the abstract group underlying the mono-analytic $\Dstarstrip$-prime-strip \cite{IUTchI}. \\
+$\PiX$ (arithmetic fund.\ group of $\XF$) & 4 & $\DeltaX$; $\GF$ & The full $\pi_1(\XF)$, an extension $1\to\DeltaX\to\PiX\to\GF\to1$; this single profinite group fuses geometry and arithmetic and is the global object the reconstruction algorithms act on \cite{Alien}. \\
+$\PiC$ (arithmetic fund.\ group of $\CF$) & 4 & $\DeltaC$; $\GF$ & The arithmetic $\pi_1(\CF)$; its outer action data pins down the curve up to isomorphism (anabelian rigidity), making it the canonical carrier of the initial $\Theta$-data \cite{Hoshi}. \\
+$\Pitp{}$ (tempered fund.\ group) & 3 & $\pi_1$ \'etale; tempered covering & A \emph{non}-profinite subgroup of $\pi_1$ that is small enough to be rigid for anabelian reconstruction yet large enough to see the graph of the special fibre, where the theta function is read off \cite{SemiAnbd}. \\
+$\Piv$ (local fund.\ group at $v$) & 4 & $\Pitp{}$ (bad $v$) / $\pi_1$ \'etale (good $v$); $\Vbad,\Vgood$ & The local fundamental group attached to $\Xvbar$ (tempered, $v\in\Vbad$) or $\Xvtilde$ (\'etale, $v\in\Vgood$); it is the holomorphic $\Dstrip$-prime-strip datum at $v$ \cite{IUTchI}. \\
+$\Bt(\Pi)$ (tempered base category) & 3 & tempered topological group; category/functor & The category of countable discrete sets with continuous $\Pi$-action; it makes ``tempered coverings'' into a category that can be manipulated abstractly, away from any chosen group \cite{SemiAnbd}. \\
+temperoid (notion) & 4 & $\Bt(\Pi)$; equivalence of categories & A category \emph{equivalent} to some $\Bt(\Pi)$; from it one recovers $\Pi$ up to inner automorphism category-theoretically---the prototype of the mono-anabelian recovery of group data from categorical data \cite{SemiAnbd}. \\
+\end{longtable}
+
+\paragraph{Deepest term: the arithmetic \'etale fundamental group $\PiX$ (depth 4).}
+$\PiX=\pi_1^{\text{\'et}}(\XF)$ fits into the short exact sequence
+$1\to\DeltaX\to\PiX\to\GF\to1$, so its two \emph{immediate} prerequisites are the
+geometric group $\DeltaX$ and the absolute Galois group $\GF$. It sits one layer
+above $\DeltaX$ because $\DeltaX=\pi_1^{\text{\'et}}(\XF\otimes_F\Fbar)$ is exactly
+$\PiX$ with the arithmetic ($\GF$) action stripped away; geometry is a sub-object
+of geometry-plus-arithmetic. Descending the geometric branch, $\DeltaX$ (depth~3)
+reduces to the \'etale fundamental group $\pi_1^{\text{\'et}}$ (depth~2) of a
+\emph{once-punctured elliptic curve} (a hyperbolic curve, depth~2); the \'etale
+fundamental group in turn reduces to the category $\BCat{\,\cdot\,}$ of finite
+\'etale coverings (depth~2), whose automorphism groups one takes an inverse limit
+over (Def.~\ref{sec:etale-formal}). That category bottoms out in the depth-0/1
+Wikipedia leaves \emph{finite \'etale covering}, \emph{category/functor}, and
+\emph{topological space}. Descending the arithmetic branch, $\GF=\Gal(\Fbar/F)$
+(depth~1) reduces to the depth-0 leaves \emph{field} and \emph{group} via the
+profinite inverse limit $\varprojlim\Gal(L/F)$. IUTT introduces $\PiX$ because the
+entire game is to treat this one group as a black box of symmetries from which the
+ring/scheme structure of $\XF$ can be reconstructed; that reconstructibility is the
+content of Mochizuki's anabelian theorems and the reason the theory can transport
+the curve across distinct ``universes'' \cite{Alien}.
+
+\paragraph{Deepest term: the temperoid and its tempered group (depth 4).}
+A \emph{temperoid} is, by definition, any category equivalent to $\Bt(\Pi)$ for some
+tempered topological group $\Pi$, so its immediate prerequisites are the
+construction $\Bt(\Pi)$ (depth~3) together with the notion of an equivalence of
+categories (depth~1). It sits one layer above $\Bt(\Pi)$ precisely because a
+temperoid abstracts away the group: one is handed only the category and must
+\emph{recover} $\Pi$ (up to inner automorphism) from it---the prototype of the
+mono-anabelian philosophy (\S\ref{sec:mono-anabelian}). Descending, $\Bt(\Pi)$
+(depth~3) reduces to (i) a \emph{tempered topological group} (depth~2), i.e.\ an
+inverse limit of surjections of countable discrete groups, which itself bottoms out
+in the depth-0/1 leaves \emph{group}, \emph{topological space}, and \emph{inverse
+limit}; and (ii) the depth-1 leaf \emph{category/functor} (the category of countable
+discrete continuous $\Pi$-sets). The tempered fundamental group $\Pitp{}$ (depth~3)
+is the avatar of $\Pi$ on the geometric side: a non-profinite subgroup of
+$\pi_1^{\text{\'et}}$ (depth~2) cut out by the \emph{tempered} coverings, those whose
+Galois group is an inverse limit of countable discrete groups. IUTT needs the
+temperoid because at a bad valuation the relevant covering theory is genuinely
+non-profinite (it sees the infinite dual graph of the special fibre, hence the
+$\Theta$-function), and only the tempered/temperoidal formalism is simultaneously
+rigid enough for reconstruction and rich enough to carry that geometry
+\cite{SemiAnbd}; the resulting rigidity (Thm.~\ref{thm:B}) is what makes conjugate
+synchronization possible \cite{IUTchI}.
+
+\subsection*{C.5\quad Monoids, Roots of Unity and the Theta Function}
+\addcontentsline{toc}{subsection}{C.5\quad Monoids, Roots of Unity and the Theta Function}
+\label{app:reduce-monoids-theta}
+
+This cluster traces the chain that turns a local arithmetic ring into the
+multiplicative bookkeeping device on which the $\Theta$-link runs. The
+conceptual job is uniform: IUTT must compare two ``sizes'' (arithmetic degrees)
+across distinct ring structures, and to do so it strips the ring
+$\cO_{\Fbar_v}$ down to \emph{multiplicative} data---first the monoid
+$\cOrt$ of nonzero elements, then its unit group $\cOtimes$, then the torsion
+$\cOmu$ that one quotients away to obtain the ``vectorial'' monoids
+$\vec{O}^{\times}$, $\vec{O}^{\rhd}$. Onto this skeleton one grafts the
+Tate parameter (through its $2\ell$-th root $\qQ$) and the theta function
+$\thetasym$, whose values at $\ell$-torsion realize the $j^{2}$-Gaussian that
+\S\ref{sec:theta-fn} and \S\ref{sec:theta-link} must transport. The depths span
+$1$ (the ring $\cO_{\Fbar_v}$, a local-field staple) to $6$ (the
+$\Gv$-monoid $\vec{O}^{\times}\cdot\qQ^{\mathbb{N}}$ that models the
+$\Fstarstrip$-prime-strip of \S\ref{sec:initial-theta}); the étale theta
+function $\thetasym$ sits at depth $4$, one layer above the depth-$3$ tempered
+$\pi_1$ it is reconstructed from, and its $\ell$-th root $\thetavec$ at depth
+$5$ alongside $\qQ$.
+
+\begin{longtable}{p{2.7cm} c p{3.8cm} p{5.0cm}}
+\toprule
+\textbf{Term (symbol)} & \textbf{Depth} & \textbf{Reduces to} & \textbf{Why IUTT needs it (motivation)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\cO_{\Fbar_v}$ (ring of integers) & 1 & ring (standard); valuation/completion $\to$ local field & The local arithmetic ring at $v$: it is the substrate carrying both additive (ring) and multiplicative structure that the whole theory later decouples \cite{IUTchI}. \\
+$\cOrt$ (mult.\ monoid of nonzero elts) & 2 & $\cO_{\Fbar_v}$; monoid (standard) & Forgetting addition leaves the multiplicative monoid $\cO\setminus\{0\}$; this ``Frobenius-like'' monoid is what the $\Fstrip$-prime-strip records, isolating the data the $\Theta$-link manipulates \cite{IUTchI}. \\
+$\cOtimes$ (units) & 2 & $\cO_{\Fbar_v}$; group of units (standard) & The unit group carries the $\Gv$-action with no degree; separating units from the value group is the first step in measuring arithmetic degree cleanly \cite{IUTchI}. \\
+$\cOmu$ (roots of unity) & 3 & $\cOtimes$; $\boldsymbol{\mu}$ (standard) & The torsion subgroup of $\cOtimes$; it is exactly the ambiguity (``up to a root of unity'') that the mono-analytic formalism is built to tolerate, so it must be named and quotiented \cite{EtTh}. \\
+$\boldsymbol{\mu}_{2\ell}(\cO_{\Fbar_v})$ & 4 & $\cOmu$; prime $\ell$ (standard) & The finite cyclic piece of order $2\ell$ inside which the choice of a $2\ell$-th root of $q_v$ is pinned down; the ``$2\ell$'' matches $\ell$-torsion labels and the sign in $\thetasym$ \cite{IUTchII}. \\
+$\qQ$ ($2\ell$-th root of $q$-param) & 5 & $q$-parameter / Tate curve; $\boldsymbol{\mu}_{2\ell}(\cO_{\Fbar_v})$ & The $2\ell$-th root $\underline q_v^{\,2\ell}=q_v$ of the Tate parameter; this technical refinement makes the theta values $\underline q_v^{\,j^2}$ and the $\ell$-torsion labels compatible \cite{IUTchII}. \\
+$\vec{O}^{\times}$ (units mod $\boldsymbol{\mu}$) & 4 & $\cOtimes$; $\cOmu$ & $\cOtimes/\boldsymbol{\mu}$: the unit group with root-of-unity indeterminacy divided out, giving a ``vectorial'' (torsion-free) target where degrees add unambiguously \cite{IUTchII}. \\
+$\vec{O}^{\rhd}$ (nonzero mod $\boldsymbol{\mu}$) & 4 & $\cOrt$; $\cOmu$ & $\cOrt/\boldsymbol{\mu}$: the full nonzero monoid modulo roots of unity; it packages value-group plus units after the same torsion quotient, ready to receive $\qQ^{\mathbb{N}}$ \cite{IUTchII}. \\
+$\vec{O}^{\times}\cdot\qQ^{\mathbb{N}}$ (the monoid) & 6 & $\vec{O}^{\times}$; $\qQ$; $\Gv$-action & The $\Gv$-monoid that \emph{is} the model of the $\Fstarstrip$-prime-strip: units (mod $\boldsymbol{\mu}$) together with the nonnegative powers of $\qQ$, i.e.\ the carrier of both pilot objects \cite{IUTchI}. \\
+$\thetasym$ (theta function) & 4 & $q$-parameter / Tate curve; tempered $\pi_1$ & The (\'etale) theta function on the Tate curve; its quadratic exponent $n^2$ makes it the arithmetic ``Gaussian'' whose dilation the $\Theta$-link incarnates \cite{EtTh}. \\
+$\thetavec$ ($\ell$-th root of $\thetasym$) & 5 & $\thetasym$; $\boldsymbol{\mu}_{2\ell}(\cO_{\Fbar_v})$ & A chosen $\ell$-th root of the theta function, rigidified by cyclotomic data; it is the function actually evaluated at $\ell$-torsion to produce the $j^2$-Gaussian of theta values \cite{EtTh}. \\
+\end{longtable}
+
+\paragraph{The deepest term: the monoid $\vec{O}^{\times}\cdot\qQ^{\mathbb{N}}$ (depth 6).}
+This $\Gv$-monoid is the concrete content of the $\Fstarstrip$-prime-strip
+(\S\ref{sec:initial-theta}; Notation Dictionary, \S\ref{sec:notation}). Its two
+immediate prerequisites sit one layer below for complementary reasons. First,
+$\vec{O}^{\times}$ (depth $4$) supplies the ``unit'' direction: it is
+$\cOtimes/\boldsymbol{\mu}$, the units of the local ring with all roots of unity
+divided out, so that the residual group is torsion-free and arithmetic degrees
+behave additively. Following \emph{that} chain down, $\vec{O}^{\times}$ reduces
+to $\cOtimes$ (units, depth $2$) and $\cOmu$ (roots of unity, depth $3$); $\cOmu$
+reduces to $\cOtimes$ and to the depth-$0$ notion $\boldsymbol{\mu}$ of roots of
+unity; $\cOtimes$ reduces to the ring $\cO_{\Fbar_v}$ (depth $1$), which in turn
+rests on the depth-$0$ leaves \emph{ring}, \emph{valuation} and \emph{field}.
+Second, $\qQ$ (depth $5$) supplies the ``value-group'' direction: it is a
+$2\ell$-th root of the Tate parameter $q_v$, hence reduces to the
+\emph{$q$-parameter/Tate curve} (depth $2$ on the ladder) and to
+$\boldsymbol{\mu}_{2\ell}(\cO_{\Fbar_v})$ (depth $4$), which fixes the root up to
+$2\ell$-torsion; $\boldsymbol{\mu}_{2\ell}$ in turn reduces to $\cOmu$ (depth $3$)
+and the prime $\ell$ (depth $0$). The monoid sits strictly above both
+prerequisites because it adds the third datum, the continuous $\Gv$-action, that
+welds units and powers of $\qQ$ into a single object on which the $\Theta$-link
+can act. IUTT introduces precisely this monoid because it is the smallest
+structure simultaneously holding the $q$-pilot data (powers of $\qQ$) and the
+unit indeterminacies that the multiradial algorithm must tolerate \cite{IUTchI}.
+
+\paragraph{The $2\ell$-th root $\qQ$ of the $q$-parameter (depth 5).}
+The Tate parameter $q_v\in K_v^{\times}$ (depth $2$) records the bad
+multiplicative reduction of $E_F$ at $v$ via $E_F(\overline K_v)\cong
+\overline K_v^{\times}/q_v^{\mathbb{Z}}$. IUTT does not work with $q_v$ directly
+but with a $2\ell$-th root $\qQ=\underline q_v$ satisfying
+$\underline q_v^{\,2\ell}=q_v$ (\S\ref{sec:theta-fn}). This forces the second
+prerequisite $\boldsymbol{\mu}_{2\ell}(\cO_{\Fbar_v})$ (depth $4$): the root is
+defined only up to a $2\ell$-th root of unity, so the choice lives in a
+$\boldsymbol{\mu}_{2\ell}$-torsor. The refinement is not cosmetic---it is exactly
+what makes the leading-order theta values $\Theta_v(\underline q_v^{\,2j})\doteq
+\underline q_v^{\,j^2}$ land as honest powers of $\qQ$ indexed by the labels
+$j\in\mathbb{F}_\ell^{\divideontimes}$, producing the discrete Gaussian
+$\{\underline q_v^{\,1},\underline q_v^{\,4},\dots,\underline q_v^{\,(\ell^{\divideontimes})^2}\}$
+whose degree gap over the bare $q$-pilot is the dilation the whole architecture
+must absorb \cite{IUTchII}.
+
+\subsection*{C.6\quad Categories, Poly-Morphisms, Capsules and Frobenioids}
+\addcontentsline{toc}{subsection}{C.6\quad Categories, Poly-Morphisms, Capsules and Frobenioids}
+\label{app:reduce-categories-polymorph}
+
+The terms in this cluster all answer one question: \emph{how does IUTT relate
+objects living in genuinely different copies of arithmetic, without smuggling in
+an arbitrary identification?} Ordinary category theory hands us a single
+$\Hom$-set; IUTT instead works with \emph{collections} of morphisms
+(poly-morphisms), \emph{finite bundles} of objects (capsules), and
+category-theoretic packages of arithmetic degree data (Frobenioids). The cluster
+spans depth $2$ (an isomorph is barely more than the notion of isomorphism) up to
+depth $6$ (a capsule-full poly-morphism, which simultaneously stacks the
+``all isomorphisms'' idea over a finite indexing). These devices are exactly what
+make the $\Theta$-link of \S\ref{sec:theta-link} and the prime-strips of
+\S\ref{sec:prime-strips} well defined without a privileged basepoint; the
+Frobenioids of \S\ref{sec:frobenioids} are the Frobenius-like carriers of the
+arithmetic that deforms across that link.
+
+\begin{longtable}{p{2.7cm} c p{3.8cm} p{5.0cm}}
+\toprule
+\textbf{Term (symbol)} & \textbf{Depth} & \textbf{Reduces to} & \textbf{Why IUTT needs it (motivation)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Isomorph ($\isomorph$) & 2 & isomorphism in a category; category/functor $\to$ object, morphism (standard) & A bare ``isomorphic copy'' of an object, with no chosen identification; IUTT manipulates many isomorphs of the same structure so that no copy is privileged \cite{IUTchI}. \\
+Poly-morphism ($A \polyiso B$) & 3 & $\Hom(A,B)$ as a set in a category; subset of a $\Hom$-set & A \emph{subset} of $\Hom(A,B)$ rather than one morphism (members are arbitrary morphisms, not necessarily isomorphisms); lets the theory carry a whole family of comparison maps at once instead of choosing one \cite{IUTchI}. \\
+Poly-isomorphism & 4 & poly-morphism; isomorph & A poly-morphism all of whose members are isomorphisms; the natural object when two structures are abstractly isomorphic but not canonically identified \cite{IUTchI}. \\
+Full poly-isomorphism & 5 & poly-isomorphism; $\Aut$ as a torsor on the iso-set & The poly-isomorphism of \emph{all} isomorphisms $A \isomorph B$; encodes precisely the indeterminacy across different set-theoretic universes, so $\Theta$-link statements become choice-independent \cite{IUTchI}. \\
+Capsule ($\{A_j\}_{j\in J}$) & 2 & objects of a category; finite index set $J$ (standard) & A finite collection of objects with a bookkeeping index set; tracks the many labelled copies ($\ell$-torsion labels, prime-strips) that IUTT keeps distinct \cite{IUTchI}. \\
+Morphism of capsules & 3 & capsule; injection $\iota:J\hookrightarrow K$; per-index morphism & An injection of index sets plus a morphism on each indexed object; the right notion of map between labelled bundles, allowing relabelling and inclusion \cite{IUTchI}. \\
+Capsule-full poly-morphism & 6 & morphism of capsules; full poly-isomorphism & A fixed injection $\iota$ together with \emph{all} families of componentwise isomorphisms; the capsule-level analogue of the full poly-isomorphism, used to glue Hodge-theater data choice-freely \cite{IUTchI}. \\
+Frobenioid ($\Fstrip$) & 3 & monoid; Galois category $\BCat{G}$; arithmetic (Arakelov) degree $\adeg$ & A monoid of arithmetic degrees fibred over a Galois ``base'' category $\Dstrip$; the Frobenius-like object that carries $q$-parameters and theta values \cite{FrdI}. \\
+Tempered Frobenioid & 4 & Frobenioid; tempered fund.\ group $\Pitp{v}$; tempered coverings of $\Xvbar$ & A Frobenioid whose base category is tempered coverings of $\Xvbar$ at $v\in\Vbad$; the only ``essential'' type, since the theta function $\thetasym$ lives there \cite{EtTh}. \\
+Global realified Frobenioid ($\Fstarstrip\bolddot$) & 4 & Frobenioid; product formula; realification ($\mathbb{R}$-degrees) & The global Frobenioid bundling all local data, with degree groups extended to $\mathbb{R}$; provides the log-volumes compared across the $\Theta$-link \cite{FrdII}. \\
+\end{longtable}
+
+\paragraph{Capsule-full poly-morphism (depth 6) --- the deepest term.}
+This term sits at the top of the cluster because it superimposes the two hardest
+ideas below it. Its immediate prerequisites are the \textbf{morphism of capsules}
+(depth $3$) and the \textbf{full poly-isomorphism} (depth $5$); since
+$6 = 1 + \max(3,5)$ the invariant depth$(T) > \max_P$ depth$(P)$ holds. Unwinding
+one layer at a time: a \emph{full poly-isomorphism} (depth $5$) is the set of
+\emph{all} isomorphisms $A \isomorph A'$, which refines a \emph{poly-isomorphism}
+(depth $4$, a poly-morphism whose members happen to be isos --- here the notion
+of an \emph{isomorph}, depth $2$, enters), which refines a
+\emph{poly-morphism} (depth $3$, a chosen subset of $\Hom(A,A')$ whose members
+are arbitrary morphisms). That chain bottoms out at the depth-$0$ Wikipedia leaves
+\emph{category}, \emph{morphism} and \emph{set}. The other prerequisite, a
+\emph{morphism of capsules} (depth $3$), reduces to a \emph{capsule} (depth $2$, a
+finite collection $\{A_j\}_{j\in J}$ of objects) together with an
+\emph{injection of finite index sets} (depth $0$) and a per-index morphism. The
+capsule-full poly-morphism then fixes one injection $\iota:J\hookrightarrow K$ and
+takes \emph{all} families $\{A_j \isomorph A'_{\iota(j)}\}_{j\in J}$ of
+componentwise isomorphisms at once. IUTT needs exactly this object because the
+$\ell$-torsion labels and prime-strips it indexes must be re-identified across
+distinct Hodge theaters without ever choosing a single identification --- the same
+``avoid arbitrary choice'' imperative that motivates the full poly-isomorphism,
+now carried out uniformly over a finite capsule \cite{IUTchI}.
+
+\paragraph{Tempered Frobenioid (depth 4) --- where the theta function lives.}
+A \textbf{Frobenioid} (depth $3$) is, concretely, a category of metrized line
+bundles / Arakelov divisors fibred over a Galois base category $\Dstrip$: its
+immediate prerequisites are a \emph{monoid} (depth $1$, the divisor / degree data),
+a \emph{Galois category} $\BCat{G}$ (depth $2$, the étale-like localization data),
+and the \emph{arithmetic (Arakelov) degree} $\adeg$ (depth $2$, the
+$\mathbb{R}$-valued invariant the Frobenius exponent multiplies). These in turn
+reduce to the depth-$0$ leaves \emph{monoid}, \emph{group}, \emph{ring} and
+\emph{field}. A \textbf{tempered Frobenioid} (depth $4$) is one extra layer up: it
+replaces the finite-\'etale base by the base category of \emph{tempered} coverings
+of $\Xvbar$, so its new prerequisite is the \emph{tempered fundamental group}
+$\Pitp{v}$ (depth $3$), itself built on $\pi_1^{\mathrm{et}}$ and the
+profinite/discrete-amalgam structure of tempered groups. This is the unique
+``essential and nontrivial'' Frobenioid type in IUTT precisely because the
+Frobenioid-theoretic theta function $\thetasym$ and its $\ell$-th root
+$\thetavec$ can only be realized inside it, at the bad primes $v\in\Vbad$
+\cite{EtTh}; the number-field, $p$-adic and archimedean Frobenioids are
+comparatively elementary \cite{FrdI,FrdII}.
+
+\subsection*{C.7\quad Prime-Strips}
+\addcontentsline{toc}{subsection}{C.7\quad Prime-Strips}
+\label{app:reduce-prime-strips}
+
+A prime-strip is the local bookkeeping unit of inter-universal Teichm\"uller
+theory: a collection of data indexed by a chosen set of valuations
+$\underline{V}$ of the number field, one ``strip'' of data per ``prime.'' The
+single conceptual job that binds this cluster is to package the arithmetic of
+$\Spec(K)\to\Spec(\Fmod)$ \emph{valuation-by-valuation}, so that the global
+$\Theta$-link of \S\ref{sec:theta-link} can be expressed as a poly-isomorphism of
+such strips and the inequality of \S\ref{sec:ineq-to-abc} can be assembled
+locally \cite{IUTchI}. Every term here sits at \textbf{depth $4$--$5$}: the four
+core strips $\Dstrip,\Dstarstrip,\Fstrip,\Fstarstrip$ reduce to depth-$3$ machinery
+(tempered $\pi_1$, the Frobenioid, the \'etale theta function, the
+holomorphic/mono-analytic dichotomy), while the specialized $\Fstarstrip$-variants
+and the global $\Fmodstrip,\Fthtstrip$ strips reduce one further layer to the core
+strips themselves. The depth-$4$ calibration of the strips matches the depth ladder
+entry ``prime-strips D/D$^{\divideontimes}$/F/F$^{\divideontimes}$.''
+
+\begin{longtable}{p{2.7cm} c p{3.8cm} p{5.0cm}}
+\toprule
+\textbf{Term (symbol)} & \textbf{Depth} & \textbf{Reduces to} & \textbf{Why IUTT needs it (motivation)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\Dstrip$ (hol.\ base) & 4 & tempered $\pi_1$ ($\Piv$); Galois category $\Bt(\Piv)^0$; selected vals.\ $\underline{V}$ & The base-level building block: it remembers the full tempered/\'etale covering structure at each prime, i.e.\ the \emph{arithmetic holomorphic} (ring-theoretic) base data needed to reconstruct local geometry \cite{IUTchI}. \\
+$\Dstarstrip$ (mono-an.\ base) & 4 & decomposition group $\Gv$; Galois category $\Bt(\Gv)$; mono-anabelian reconstruction & The mono-analytic shadow of $\Dstrip$: built directly from the abstract topological group $\Gv$ (forgetting ring structure), so that base data can be \emph{shared} across the $\Theta$-link, where holomorphic structure is not preserved \cite{IUTchI}. \\
+$\Fstrip$ (hol.\ Frobenioid) & 4 & Frobenioid; monoid $\cO_{\Fbar_v}^{\rhd}$ with $\Gv$-action; tempered $\pi_1$ ($\Piv$) & Adds the order-conscious multiplicative monoid carrying arithmetic-degree data over the base strip; this is the \emph{Frobenius-like} (value-bearing) layer the $\Theta$-pilot and $q$-pilot are built from \cite{IUTchI}. \\
+$\Fstarstrip$ (mono-an.\ Frobenioid) & 4 & Frobenioid; decomposition group $\Gv$; $\vec{O}^{\times}$; $q$-parameter $\qQ$ & The mono-analytic monoid model $\Gv\curvearrowright\vec{O}^{\times}\!\cdot\qQ^{\mathbb{N}}$ (the mono-analytic counterpart of $\Fstrip$); it carries unit and $q$-power data in a form that survives the $\Theta$-link, making it the standard vehicle for pilot objects \cite{IUTchI}. \\
+$\Fstriptimes$ & 5 & $\Fstarstrip$ (restrict to units); $\vec{O}^{\times}$ & The unit-group portion $\Gv\curvearrowright\vec{O}^{\times}$ alone; isolating units lets the log-link / Kummer theory act on the ``rotating'' part without disturbing the value-group part \cite{IUTchII}. \\
+$\Fstriprhd$ & 5 & $\Fstarstrip$; $\vec{O}^{\rhd}$ (mod roots of unity) & The nonzero-elements monoid $\Gv\curvearrowright\vec{O}^{\rhd}$ mod $\boldsymbol{\mu}$; the multiplicative-monoid variant needed when degree (valuation) data, not just units, must be tracked \cite{IUTchII}. \\
+$\Fstripvectimes$ & 5 & $\Fstarstrip$; $\vec{O}^{\times}$; $\qQ$ & The variant $\Gv\curvearrowright\vec{O}^{\times}\!\cdot\qQ^{\mathbb{N}}$ (units \emph{with} $q$-powers) used in the multiradial decomposition of \cite{IUTchII}, \S4.9. \\
+$\Fstripvec$ & 5 & $\Fstarstrip$; $q$-parameter $\qQ$ & The pure $q$-data variant $\Gv\curvearrowright\qQ^{\mathbb{N}}$, isolating the value-group/$\Theta$-value portion so the multiradial representation of \cite{IUTchIII} can transport it. \\
+$\Fstripdiv$ & 5 & $\Fstarstrip$; $\boldsymbol{\mu}_{2\ell}$; $\qQ$ & The variant $\Gv\curvearrowright\boldsymbol{\mu}_{2\ell}\!\cdot\qQ^{\mathbb{N}}$ retaining the $2\ell$-th roots of unity together with $q$-powers, used in the splitting/processing of \cite{IUTchIII}, \S2.4. \\
+$\Fmodstrip$ ($F_{\mathrm{mod}}$-strip) & 5 & $\Fstarstrip$; field of moduli $\Fmod$; global realified Frobenioid & The \emph{global} strip tied to $\Fmod$ (adding a global realified Frobenioid, the IUTT Arakelov degree): it glues the local strips by the product formula so degrees compare globally \cite{IUTchI}. \\
+$\Fthtstrip$ ($F_{\mathrm{tht}}$-strip) & 5 & $\Fstarstrip$; \'etale theta function $\thetasym$; theta-value monoid & The $\Theta$-side strip carrying the theta-value monoid; it is the source object of the $\Theta$-link, opposite the $q$-side strip, and is itself the strip from which the $\Theta$-pilot is built \cite{IUTchII}. \\
+$\Fstarstrip\bolddot$ (variants) & 5 & $\Fstarstrip$; global realified Frobenioid; $\adeg$ & Any $\Fstarstrip$-strip with a global realified Frobenioid appended, equipping the local monoid data with $\mathbb{R}$-valued arithmetic degrees linked by the product formula \cite{IUTchIII}. \\
+$\ell$-torsion labels & 4 & $\FLdag$- / $\FLstar$-symmetry; cusps of $\XK,\CK$; $\Fl$ & The labeling scheme that organizes strips inside a Hodge theater by $\ell$-torsion points, so the additive (geometric) and multiplicative (arithmetic) indexings can be glued \cite{IUTchI}. \\
+hol.\ vs mono-an.\ base data & 4 & (mono-)anabelian reconstruction; abstract topological group $\Gv$; forgetting ring/scheme structure (mono-analyticization) & The distinction between ring-theoretic ($\hol$) and group-theoretic ($\mono$) data; mono-analyticization is what permits objects on opposite sides of the $\Theta$-link to be compared at all \cite{Alien}. \\
+\end{longtable}
+
+\paragraph{The deepest terms: the $\Fstarstrip$-variants ($\Fstriptimes,\Fstripvec,\Fstripdiv$).}
+These specialized strips are depth $5$ because they reduce \emph{to the
+$\Fstarstrip$-prime-strip itself} (depth $4$) by selecting a sub-monoid of its model
+$\Gv\curvearrowright\vec{O}^{\times}\!\cdot\qQ^{\mathbb{N}}$. The immediate prerequisite,
+$\Fstarstrip$, sits one layer below because a variant is literally a piece of it:
+$\Fstriptimes$ keeps only the unit group $\vec{O}^{\times}$, $\Fstripvec$ keeps only
+the value powers $\qQ^{\mathbb{N}}$, and $\Fstripdiv$ keeps the $2\ell$-torsion
+$\boldsymbol{\mu}_{2\ell}$ with the value powers. Following the chain down: the four
+core strips $\Dstrip,\Dstarstrip,\Fstrip,\Fstarstrip$ form a single depth-$4$ layer
+(the ladder bundles them together), each reducing to the depth-$3$ machinery directly
+below it. Thus $\Fstarstrip$ (4) reduces to the notion of a \emph{Frobenioid} (3), the
+decomposition group $\Gv$ (2), the units $\vec{O}^{\times}$, and the $q$-parameter $\qQ$
+(2); $\Fstrip$ (4) reduces to a \emph{Frobenioid} (3), the multiplicative monoid
+$\cO_{\Fbar_v}^{\rhd}$ with $\Gv$-action, and the \emph{tempered fundamental group}
+$\Piv$ (3); and $\Dstrip$ (4) reduces to $\Piv$ (3) and the associated Galois category
+$\Bt(\Piv)^0$. (The relations $\Fstrip\!\rightsquigarrow\!\Fstarstrip$ and
+$\Dstrip\!\rightsquigarrow\!\Dstarstrip$ are mono-analyticizations \emph{within} this
+depth-$4$ layer, not strict prerequisites that would raise the depth.) From there the
+chain reaches depth-$2$ leaves (tempered $\pi_1$
+unwinds through \'etale $\pi_1$, decomposition/inertia, local fields) and finally the
+depth-$0$ Wikipedia leaves: \emph{group}, \emph{monoid}, \emph{field}, \emph{prime},
+$\Fl$, $\mathbb{Z}/n\mathbb{Z}$, and \emph{topological space}. The theory introduces
+these variants because the multiradial algorithms of \cite{IUTchII}, \S4.9 and
+\cite{IUTchIII}, \S2.4 must transport the unit part, the value part, and the
+torsion part \emph{separately}: only by splitting the full monoid into these
+sub-strips can the $\Theta$-link be made compatible with the three indeterminacies.
+
+\paragraph{$\Dstarstrip$ and holomorphic-vs-mono-analytic base data.}
+The $\Dstarstrip$-strip (depth $4$) is the mono-analytic counterpart of $\Dstrip$,
+sitting in the same depth-$4$ layer. Rather than being built \emph{on top of}
+$\Dstrip$, it is constructed directly from the abstract topological group $\Gv$
+(depth $2$): $\Dstarstrip_v$ is the Galois category $\Bt(\Gv)$ of finite continuous
+$\Gv$-sets. The passage $\Dstrip\!\rightsquigarrow\!\Dstarstrip$ is the
+\emph{mono-analyticization}, which discards the ring/scheme (holomorphic, $\hol$)
+structure and keeps only $\Gv$ (the mono-analytic, $\mono$, datum); this is a relation
+within the depth-$4$ layer, not a strict prerequisite. The depth-$4$ calibration comes
+instead from (mono-)anabelian reconstruction (3) --- the fact that
+a group like $\Piv$ or $\Gv$ already determines the geometry it came from. That
+reconstruction reduces through cyclotomic rigidity and tempered/\'etale $\pi_1$
+(depth $3$/$2$) down to the depth-$0$ leaves \emph{group}, \emph{field}, and
+\emph{topological space}. IUTT needs the $\hol$/$\mono$ split because the
+$\Theta$-link does \emph{not} preserve ring structure; only mono-analytic data
+($\Dstarstrip$, $\Fstarstrip$) can serve as the shared ``coric'' coordinate system
+across the link, which is the central design principle described in \cite{Alien}.
+
+\subsection*{C.8\quad Hodge Theaters, the $\Theta$-Link and the Log-Link}
+\addcontentsline{toc}{subsection}{C.8\quad Hodge Theaters, the $\Theta$-Link and the Log-Link}
+\label{app:reduce-hodge-theaters-links}
+
+This cluster sits at the structural summit of the construction: a
+\emph{Hodge theater} is the self-contained ``miniature model of scheme
+theory'' that bundles, at one arithmetic holomorphic structure, every
+datum needed to run the comparison---the local and global Frobenioids,
+the $\FLdag$- and $\FLstar$-symmetry bookkeeping, and the two
+\emph{pilot} objects ($\qpilot$, $\Thpilot$) that measure degeneration
+and theta-dilation. The two \emph{links} are the only morphisms allowed
+to leave a theater: the \emph{$\Theta$-link} glues the theta-side of one
+theater to the $q$-side of the next (a non-ring-theoretic
+identification, hence ``inter-universal''), and the \emph{log-link}
+rotates additive into multiplicative data, producing the \emph{coric}
+\emph{log-shell} in which the final inequality is measured
+(\S\ref{sec:hodge-theaters}, \S\ref{sec:theta-link},
+\S\ref{sec:log-theta-lattice}). Every term here reduces to the
+prime-strip / Frobenioid layer (depth~4) of \S\ref{sec:prime-strips},
+so the cluster spans depths~5--8: the individual theaters, pilots,
+log-link and log-shell sit at depth~5; the fully glued
+$\HTellNF$ at depth~6; the $\Theta$-link, which relates two such
+theaters, at depth~7; and the AND/OR \emph{logical} characterization of
+that link---the crux of the Scholze--Stix dispute---one level higher
+still.
+
+\begin{longtable}{p{2.7cm} c p{3.8cm} p{5.0cm}}
+\toprule
+\textbf{Term (symbol)} & \textbf{Depth} & \textbf{Reduces to} & \textbf{Why IUTT needs it (motivation)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\Theta$-Hodge theater ($\HTTheta$) & 5 & $\Fstrip$-prime-strips ($\to$ Frobenioid, prime-strip; depth 4); $\Fmod$-Frobenioid; $\Vbad/\Vgood$ split & The first package of local split Frobenioids $\{\Fstrip_v\}$ plus a global number-field Frobenioid; it is the minimal container in which the theta function and $q$-parameters can both be expressed Frobenius-theoretically \cite{IUTchI}. \\
+$\Theta^{\pm\mathrm{ell}}$-Hodge theater ($\mathcal{HT}^{\Theta\pm\mathrm{ell}}$) & 5 & $\Dstrip$-prime-strips (depth 4); $\FLdag$ additive symmetry / $\ell$-torsion labels (depth 4); $\BCat{\XK}^0$ & Bookkeeping device for the \emph{additive} $\FLdag$-symmetry: it assigns a $\Dstrip$-prime-strip to each label $-\lstar,\dots,0,\dots,\lstar$, realizing the geometry of $\ell$-torsion needed for Hodge--Arakelov evaluation \cite{IUTchI}. \\
+$\NF$-Hodge theater ($\mathcal{HT}^{\mathrm{NF}}$) & 5 & $\Dstrip$-prime-strips (depth 4); $\FLstar$ multiplicative symmetry (depth 4); $\BCat{\CK}^0$ & Bookkeeping device for the \emph{multiplicative} $\FLstar$-symmetry on labels $1,\dots,\lstar$; it is what lets the global number-field structure descend compatibly to each $\ell$-torsion label \cite{IUTchI}. \\
+full $\Theta^{\pm\mathrm{ell}}\NF$-Hodge theater ($\HTellNF$) & 6 & $\Theta^{\pm\mathrm{ell}}$-HT (depth 5); $\NF$-HT (depth 5); gluing $0=\pm\varepsilon\leftrightarrow j$ & The single ``universe'' obtained by gluing the additive and multiplicative theaters along the label identification; it holds \emph{all} data at one holomorphic structure and is the object the links act on \cite{IUTchI}. \\
+$q$-pilot ($\qpilot$) & 5 & $q$-parameter/Tate curve (depth 2); $\Fstarstrip$-prime-strip / global realified Frobenioid (depth 4) & Encodes the Tate parameters $\{\qQ\}_{v\in\Vbad}$ as a Frobenius-like object; it is the ``$49$'' of the $49$-and-$7$ analogy and the source/codomain reference whose log-volume is $-|\log q|$ \cite{IUTchI}. \\
+$\Theta$-pilot ($\Thpilot$) & 5 & \'etale theta function (depth 3); Hodge--Arakelov evaluation / $j^2$-Gaussian (depth 4); $\Fstarstrip$-prime-strip (depth 4) & Encodes the theta values $\{\Theta_v(\qQ^{\,j})\}_{j=1}^{\lstar}$; its arithmetic degree is $\sim j^2$ times the $q$-pilot's, and its log-volume $-|\log\Theta|$ is the left side of the spine inequality \cite{IUTchI}. \\
+the $\Theta$-link ($\thetalink$) & 7 & $\HTellNF$ (depth 6); $\Thpilot,\qpilot$ (depth 5); full poly-isomorphism (depth 3); mutually alien copies & The full poly-isomorphism $\Fthtstrip\rightrightarrows\Fmodstrip'$ identifying $\thetavec_v\leftrightarrow\qQ'$; it glues distinct theaters \emph{outside} ring theory, the move whose log-volume yields $abc$ \cite{IUTchI}. \\
+the log-link ($\loglink$) & 5 & $p$-adic logarithm (depth 2); $\Fstrip$-prime-strips (depth 4); rotation of additive/multiplicative dimensions & Applies $\log_v$ at every $v$ to turn unit (additive) data into value-group (multiplicative) data; the arithmetic analogue of Frobenius, and the vertical arrow of the log-theta-lattice \cite{IUTchIII}. \\
+the log-shell ($\Ish_v$) & 5 & $p$-adic logarithm of units (depth 2); mono-analytic vs.\ holomorphic (depth 4); mono-anabelian reconstruction (depth 3) & The compact $\cO_{K_v}$-module $\tfrac{1}{2p}\log_v(\cO_{K_v}^{\times})$; being mono-anabelianly reconstructible it is \emph{coric}---``the same'' container in every theater, the IUTT analogue of $\mathbb{Z}$ \cite{IUTchIII}. \\
+logical AND/OR structure of the $\Theta$-link ($\AND$ vs.\ $\ORr$) & 8 & the $\Theta$-link (depth 7); mutually alien copies; propositional logic ($\AND,\ORr$; standard) & The link asserts $\thetavec_v\cong\qQ$ \emph{and} preserves unit data simultaneously ($\AND$), not alternatively ($\ORr$); whether collapsing this $\AND$ to $\ORr$ is faithful is the entire Scholze--Stix dispute \cite{EssLgc}. \\
+\end{longtable}
+
+\paragraph{The $\Theta$-link (depth 7).}
+The $\Theta$-link is the deepest \emph{morphism} of the cluster. Its
+immediate prerequisite is the fully glued $\HTellNF$ (depth~6), because
+the link is a relation \emph{between two} such theaters, $\HTellNF
+\thetalink \HTellNF'$, built from the same initial $\Theta$-data. One
+layer down, $\HTellNF$ is itself glued from a $\Theta^{\pm\mathrm{ell}}$-
+and an $\NF$-Hodge theater (depth~5) by identifying the
+$0=\pm\varepsilon$ label of the additive side with a chosen
+$j\in\FLstar$ on the multiplicative side; each of those theaters in turn
+assembles $\Dstrip$- and $\Fstrip$-prime-strips (depth~4) carrying
+Frobenioids (depth~3) over tempered/\'etale base categories. The other
+immediate prerequisites are the two \emph{pilots} (depth~5): concretely
+the link is the \emph{full poly-isomorphism} (depth~3, a collection of
+\emph{all} isomorphisms) of $\Fstarstrip$-prime-strips
+$\Fthtstrip\rightrightarrows\Fmodstrip'$, where $\Fthtstrip$ is built
+from the $\Theta$-pilot (the theta function, additive/geometric data)
+and $\Fmodstrip'$ from the $q$-pilot (the Tate parameters,
+multiplicative/arithmetic data). Following these chains down reaches the
+depth-2 leaves---the Tate $q$-parameter (depth 2, from elliptic curve and
+$p$-adic field at depth 1) and the \'etale theta function (depth 3, from
+theta/Kummer theory)---and ultimately the depth-0 Wikipedia leaves group,
+field, prime, and the elliptic curve. The reason IUTT introduces the link
+at all is that the identification $\thetavec_v\leftrightarrow\qQ$ is
+\emph{incompatible} with the additive part of the ring structures on
+either side: no scheme morphism can effect it, so the only objects living
+simultaneously on both sides are topological groups and monoids---``the''
+inter-universal step \cite{IUTchI,Alien}.
+
+\paragraph{The AND/OR structure of the $\Theta$-link (depth 8).}
+One level above the link sits its \emph{logical} characterization, which
+is why the cluster tops out at depth~8. The point is not new mathematics
+but a precise reading of the link: it is a \textbf{logical AND}
+($\AND$)---it simultaneously asserts the value-group identification
+$\thetavec_v\cong\qQ$ \emph{and} the preservation of the unit-group data,
+on \emph{mutually alien copies} that are isomorphic as abstract structures
+yet must be kept logically distinct (like two photographs of one object in
+different coordinate systems). Its immediate prerequisite is therefore the
+$\Theta$-link itself (depth~7), together with the notion of mutually alien
+copies and bare propositional logic ($\AND,\ORr$; standard, depth~0).
+The motivation for isolating this layer is entirely foundational: the
+Scholze--Stix critique \cite{SS2018} amounts to a simplification that
+collapses the $\AND$ into an \textbf{OR} ($\ORr$)---treating the two sides
+as interchangeable rather than simultaneously asserted---and Mochizuki's
+reply \cite{EssLgc} is that this collapse is \emph{not} faithful to the
+definition. The entire dispute about IUTT's internal consistency lives at
+this depth, above all the scheme-theoretic and Frobenioid-theoretic
+machinery that the link is built from.
+
+\subsection*{C.9\quad The Technical Heart: Dichotomies, Multiradiality and the Indeterminacies}
+\addcontentsline{toc}{subsection}{C.9\quad The Technical Heart: Dichotomies, Multiradiality and the Indeterminacies}
+\label{app:reduce-heart-concepts}
+
+This cluster is the load-bearing machinery of IUTT: the conceptual moves that let
+one compare two ``mutually alien'' arithmetic universes and extract the inequality
+$-|\log q|\le-|\log\Theta|$ that yields $abc$. The terms span depths $3$ through
+$7$. At the base sit two organizing \emph{dichotomies}---Frobenius-like vs.\
+\'etale-like and holomorphic ($\hol$) vs.\ mono-analytic ($\mono$)---together with
+the anabelian reconstruction tools (mono-anabelian reconstruction, cyclotomic
+rigidity) that bridge them. One layer up is the
+\emph{evaluation machinery} (Hodge--Arakelov evaluation, conjugate
+synchronization) that turns the \'etale theta function into the $j^2$-dilated
+Gaussian (\S\ref{sec:where-j2}). These assemble into global diagrams---the
+Frobenius and \'etale \emph{pictures} sharing a common \emph{mono-analytic
+core} (\S\ref{sec:pictures})---which stack into the two-dimensional
+\emph{log-theta-lattice} (\S\ref{sec:log-theta-lattice}). At the summit, the
+\emph{multiradial representation} reads the $\Theta$-pilot off the coric data up
+to exactly the \emph{three indeterminacies} \Ind{1}--\Ind{3}
+(\S\ref{sec:indeterminacies}), whose bounded volume is what makes the final
+inequality both true and nonvacuous (\S\ref{sec:ineq-to-abc}). Reductions follow
+the depth ladder: each row's depth is the length of the longest chain down to a
+depth-$0$ Wikipedia leaf.
+
+\begin{longtable}{p{2.7cm} c p{3.8cm} p{5.0cm}}
+\toprule
+\textbf{Term (symbol)} & \textbf{Depth} & \textbf{Reduces to} & \textbf{Why IUTT needs it (motivation)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Frobenius-like vs.\ \'etale-like & 4 & monoid/Frobenioid ($\cO^{\rhd}$, $\qQ$); Galois/tempered group $\Gv$; Kummer theory & Separates ``soft'' order-conscious ring/monoid data (deformable by the $\Theta$-link) from ``rigid'' group-theoretic data (invariant); Kummer theory is the bridge, and the bridge's non-uniqueness is the seed of the indeterminacies \cite{IUTchII}. \\[2pt]
+mono-analytic $\mono$ vs.\ holomorphic $\hol$ & 4 & ring/scheme vs.\ topological-group/monoid data; (mono-)anabelian reconstruction ($\Dstrip\!\rightsquigarrow\!\Dstarstrip$); $\mathbb{C}\cong\mathbb{R}^2$ analogy & Measures how much structure is remembered: $\hol$ keeps the full ring (arithmetic ``complex structure''), $\mono$ forgets it (arithmetic ``real-analytic''). The $\mono$ data is what is shared across universes, so the comparison must be phrased there \cite{Alien}. \\[2pt]
+Cyclotomic rigidity & 3 & cyclotome $\Zhat(1)$; absolute Galois group; (local/global) class field theory; Kummer theory & A canonical identification $\boldsymbol{\mu}(\cO_k^\times)\isomorph\boldsymbol{\mu}(\Gal(\bar k/k)^{\mathrm{ab}})$ that pins down the Tate twist group-theoretically; without it, comparing data across universes suffers the full $\Zhat^\times$-twisting ambiguity \cite{IUTchII}. \\[2pt]
+Mono-anabelian reconstruction & 3 & tempered/\'etale $\pi_1$; absolute anabelian geometry; cyclotomic rigidity & Algorithmically rebuilds the entire scheme structure (base field, function field, the curve) from a single abstract $\pi_1$, so one Hodge theater can ``glimpse inside'' another's ring theory through the shared \'etale picture \cite{AbsTopIII}. \\[2pt]
+Conjugate synchronization & 4 & decomposition/inertia groups; $\FLdag$-symmetry; tempered $\pi_1$ (Thm.~\ref{thm:B}) & Matches the conjugacy classes of inertia/decomposition groups across all $\ell$-torsion labels so that ``the same'' theta function is evaluated at each $j$; this coherence is what makes the Gaussian collection well-defined \cite{IUTchII}. \\[2pt]
+Hodge--Arakelov evaluation & 4 & \'etale theta function; $\ell$-torsion labels; conjugate synchronization; Frobenioid (packaging) & The machine that evaluates $\Theta_v$ at all $\ell$-torsion translates at once and packages the result as the $\Theta$-pilot $\Thpilot$, turning one function into the transportable Gaussian \cite{IUTchII}. \\[2pt]
+The $j^2$-Gaussian ($\{\qQ^{\,j^2}\}$) & 4 & Hodge--Arakelov evaluation; Tate curve / $q$-parameter $\qQ$; $\ell^{\divideontimes}$-labels & The theta values $\Theta_v(\qQ^{2j})\doteq\qQ^{\,j^2}$ form a discrete Gaussian whose degree is $j^2$-dilated relative to the linear $q$-pilot; this dilation is the entire arithmetic content the $\Theta$-link must transport \cite{EtTh}. \\[2pt]
+Frobenius picture & 6 & $\Theta^{\pm\mathrm{ell}}\NF$-Hodge theaters; $\Theta$-link $\thetalink$ & The infinite \emph{asymmetric} chain $\cdots\thetalink{}^{n}\HTellNF\thetalink\cdots$ of $\Theta$-linked theaters; its directionality (no swap $n\!\leftrightarrow\!n{+}1$) encodes that theta-data maps to $q$-data, never back \cite{IUTchI}. \\[2pt]
+\'Etale picture & 6 & $D$-$\Theta^{\pm\mathrm{ell}}\NF$-Hodge theaters; mono-analytic core; permutation symmetry & The ``wheel'' diagram with all theaters as spokes on the shared core; its arbitrary permutation symmetry furnishes the canonical splittings that make absolute anabelian geometry applicable \cite{IUTchI}. \\[2pt]
+Mono-analytic core ($\Dstarstrip_{>}$) & 6 & $\Dstarstrip$-prime-strip; full poly-isomorphism; $\Theta$-link invariance & The $\Dstarstrip$-prime-strip is invariant (up to iso) across the whole Frobenius picture; it is the choice-independent ``coric canvas'' on which both pilots can be compared \cite{IUTchI}. \\[2pt]
+Log-theta-lattice & 7 & Frobenius/\'etale pictures; log-link $\loglink$ \& log-shell; $\Theta$-link & The non-commutative $\mathbb{Z}\times\mathbb{Z}$ grid of theaters: horizontal $\Theta$-links dilate value groups, vertical log-links rotate additive/multiplicative dimensions; the analogue of the canonical lifting with Frobenius in $p$-adic Teichm\"uller theory \cite{IUTchIII}. \\[2pt]
+Multiradial representation & 7 & log-theta-lattice; mono-analytic core (coric data); log-shell $\Ish$; the three indeterminacies & The IUTT III Thm.\ 3.11 algorithm presenting the $\Theta$-pilot inside the coric log-shell in a way valid for \emph{all} identifications of the cores---a parallel transport of $\Theta$-data into the $q$-environment, up to \Ind{1}--\Ind{3} \cite{IUTchIII}. \\[2pt]
+The three indeterminacies \Ind{1}\,\Ind{2}\,\Ind{3} & 7 & multiradial representation; symmetry groups ($\FLstar$,$\{\pm1\}$); $\cO^\times$-action; log-Kummer compatibility & The exact, \emph{compact} (volume-bounded) price of comparing alien universes: \Ind{1} discrete \'etale-like rotations, \Ind{2} $\cO^\times$-blurring, \Ind{3} upper-semicompatible enlargement of the log-shell \cite{IUTchIII}. \\[2pt]
+Inequality $|\log\Theta|\le|\log q|$ $\Rightarrow abc$ & 7 & multiradial representation \& \Ind{1}--\Ind{3}; log-volume / arithmetic degree; Frey curve; Szpiro/Vojta height bound & The payoff: $-|\log q|\le-|\log\Theta|$ holds because the $\Theta$-pilot sits inside the indeterminacy-inflated $q$-pilot shell; the bounded inflation feeds a height bound on the Frey curve that Mochizuki's estimates assert is equivalent to $abc$ (a claim that remains disputed) \cite{IUTchIV}. \\
+\end{longtable}
+
+\paragraph{The deepest terms: from the multiradial representation to $abc$ (depth 7).}
+The four depth-$7$ terms form a single dependency spine. The
+\textbf{multiradial representation} (\S\ref{sec:multiradial}) is an algorithm, so
+its immediate prerequisites are the objects it operates on and the ambiguities it
+tolerates. It locates the $\Theta$-\textbf{pilot}---the packaged $j^2$-Gaussian of
+\S\ref{sec:where-j2}---inside the \textbf{coric log-shell} $\Ish_v$, the
+choice-independent datum carried by the \textbf{mono-analytic core}
+$\Dstarstrip_{>}$ (depth $6$). That core is itself one layer below: it is an
+invariant of the \textbf{Frobenius picture} (depth $6$), the asymmetric
+$\Theta$-link chain, which lives inside the \textbf{log-theta-lattice} (depth $7$)
+once the vertical \textbf{log-links} are added. Descending further, a Hodge
+theater (depth $5$) is built from \textbf{prime-strips} (depth $4$), which reduce
+through tempered fundamental groups and Galois/decomposition groups (depth $2$--$3$)
+to absolute Galois groups, $\mu$, and topological groups (depth $1$), and finally
+to the depth-$0$ leaves \emph{group}, \emph{field}, \emph{prime},
+$\mathbb{Z}/\ell\mathbb{Z}$. The representation is only valid up to the
+\textbf{three indeterminacies} \Ind{1}--\Ind{3} (depth $7$): \Ind{1} is the
+finite-group action of the \'etale-like relabeling symmetries ($\FLstar$- and
+$\{\pm1\}$-symmetries) on the shell; \Ind{2} is the $\cO^\times$-blurring inherited
+from the constant-multiple rigidity of the \'etale theta function; \Ind{3} is the
+log-Kummer upper-semicompatibility forcing each iterated log-shell to enlarge to
+its compact hull. Each indeterminacy is \emph{compact}, hence contributes bounded
+volume. The terminal node, the \textbf{inequality} $-|\log q|\le-|\log\Theta|$
+$\Rightarrow abc$ (depth $7$), reduces to the multiradial representation plus
+\Ind{1}--\Ind{3} (which supply the inclusion of the $\Theta$-pilot inside an
+inflated copy of the $q$-pilot shell), the \textbf{log-volume} / arithmetic degree
+that turns regions into real numbers, and---on the number-theory side---the
+\textbf{Frey curve} and the resulting Szpiro/Vojta-type height bound, all standard
+depth-$2$/$3$ inputs. The whole spine is motivated by IUTT III, Cor.\ 3.12 and the
+log-volume bookkeeping of \cite{IUTchIV}: the entire architecture exists so that
+the bounded indeterminacy volume can absorb the $j^2$ dilation without making the
+inequality vacuous.
+
+\paragraph{The base dichotomies (depth 4) and their anabelian bridge (depth 3).}
+The two foundational oppositions sit at depth $4$ but rest on a depth-$3$ bridge.
+\textbf{Frobenius-like vs.\ \'etale-like} separates two object types: a
+Frobenius-like monoid/Frobenioid ($\cO^{\rhd}$, the $q$-parameter $\qQ$) is
+order-conscious and deformable, whereas an \'etale-like group ($\Gv$, a tempered
+$\pi_1$) is rigid. Its prerequisites are precisely \emph{monoid}/\emph{Frobenioid}
+(depth $1$/$3$) and \emph{Galois}/\emph{tempered fundamental group} (depth
+$1$/$3$), plus \emph{Kummer theory} (depth $2$) as the connecting map; these
+descend to the leaves \emph{group}, \emph{ring}, $\mu$. Running parallel,
+\textbf{mono-analytic $\mono$ vs.\ holomorphic $\hol$} asks how much structure is
+remembered: $\hol$ retains the full ring/scheme, $\mono$ forgets it down to a bare
+topological monoid-with-action---the arithmetic of the $\mathbb{C}\cong\mathbb{R}^2$
+analogy (\S\ref{sec:mono-holo}), where the real plane is coric and the complex
+structure is radial. What makes either dichotomy usable is the depth-$3$
+\textbf{mono-anabelian reconstruction}: starting from a single abstract $\pi_1$
+one rebuilds the scheme theory algorithmically, which is exactly how one
+\'etale-like object is allowed to ``see'' the holomorphic structure of another.
+That reconstruction in turn depends on \textbf{cyclotomic rigidity} (depth $3$),
+the canonical $\boldsymbol{\mu}(\cO_k^\times)\isomorph\boldsymbol{\mu}(\Gal^{\mathrm{ab}})$
+coming from class field theory (\S\ref{sec:mono-anabelian}); its prerequisites are
+the cyclotome $\Zhat(1)$ (depth $2$) and the absolute Galois group (depth $1$),
+bottoming out at \emph{field}, \emph{prime}, $\Zhat$. The reference that motivates
+introducing these dichotomies at all is \cite{Alien}: they are the language in
+which Mochizuki states that the alien arithmetic holomorphic structure of one
+universe is reconstructed multiradially from the mono-analytic data of another.
+
+\subsection*{C.10\quad Master index: every term, sorted by depth}
+\addcontentsline{toc}{subsection}{C.10\quad Master index (by depth)}
+\label{app:reduce-master}
+
+The 106 reduced terms below are re-sorted by depth, then by cluster, exhibiting the global topological order of Figure~\ref{fig:depth-ladder}: every term's prerequisites appear strictly above it. ``Reduces to'' lists the \emph{immediate} prerequisites; ``Src'' is the reference that motivates the term (``(std)'' = standard/Wikipedia-level).
+
+\begin{center}\footnotesize
+\begin{longtable}{c p{4.3cm} p{5.9cm} c}
+\toprule
+\textbf{D} & \textbf{Term} & \textbf{Reduces to (immediate)} & \textbf{Src} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+0 & $\Fl$ & \emph{(leaf)} & (std) \\
+1 & F & field, Q (rationals), finite field extension & \cite{IUTchI} \\
+1 & $\mathbb{P}$ & prime number, set & (std) \\
+1 & $\Zhat$ & Z/nZ, inverse limit & (std) \\
+1 & $\ell$ & prime number & \cite{IUTchI} \\
+1 & $E_F$ & elliptic curve (standard), number field F, group law on a cubic & \cite{IUTchI} \\
+1 & $\GF$ & field, separable/algebraic closure, profinite inverse limit & \cite{AbsTopIII} \\
+1 & $\cO_{\Fbar_v}$ & ring (standard), valuation / completion (local field) & \cite{IUTchI} \\
+2 & $F_v$ & F (number field), valuation, completion & \cite{Hoshi} \\
+2 & $\Fbar$ & F (number field), algebraic closure & \cite{IUTchI} \\
+2 & $\Zhat(1)$ & Zhat (profinite completion), roots of unity mu, Tate twist & \cite{Hoshi} \\
+2 & $\ldag$ & ell (the prime), integer arithmetic & \cite{IUTchI} \\
+2 & $\lstar$ & ell (the prime), integer arithmetic & \cite{IUTchI} \\
+2 & $X_F$ & E\_F, deleting the origin O (a cusp) & \cite{IUTchI} \\
+2 & $V(F)$ & number field F, valuation / place of a field & \cite{IUTchI} \\
+2 & $\BCat{X}$ & finite etale covering, category/functor & \cite{IUTchI} \\
+2 & $\cOrt$ & \$\textbackslash{}cO\_\{\textbackslash{}Fbar\_v\}\$ (ring of integers), monoid (standard) & \cite{IUTchI} \\
+2 & $\cOtimes$ & \$\textbackslash{}cO\_\{\textbackslash{}Fbar\_v\}\$ (ring of integers), group of units (standard) & \cite{IUTchI} \\
+2 & $\{A_j\}_{j\in J}$ & objects of a category, finite index set J & \cite{IUTchI} \\
+2 & $\isomorph$ & isomorphism in a category, category/functor, object and morphism & \cite{IUTchI} \\
+3 & $\FLdag$ & F\_ell (field with l elements), quotient by +-1, ell-dagger (its size) & \cite{IUTchI} \\
+3 & $\FLstar$ & F\_ell (field with l elements), unit group F\_l\textasciicircum{}x, ell-star (its order) & \cite{IUTchI} \\
+3 & $\Fmod$ & number field, j-invariant, Galois descent / field of moduli & \cite{IUTchI} \\
+3 & K & F (number field), elliptic curve l-torsion, GL\_2(F\_l) & \cite{IUTchI} \\
+3 & $p_v$ & F\_v (local field), residue field, prime & \cite{Hoshi} \\
+3 & $X_K$ & X\_F, base-change to K = F(E\_F[ell]) & \cite{IUTchI} \\
+3 & $C_F$ & X\_F, stack-theoretic quotient by \{+-1\} & \cite{IUTchI} \\
+3 & Q & E\_F[ell] = F\_ell\textasciicircum{}2, quotient onto Z/ellZ, GL\_2(F\_ell)-action & \cite{IUTchI} \\
+3 & $\Varc$ & V(F), archimedean absolute value / complex archimedean field (CAF) & \cite{IUTchI} \\
+3 & $\Vnon$ & V(F), nonarchimedean absolute value / p-adic completion & \cite{IUTchI} \\
+3 & $\Gv$ & absolute Galois group, mixed-characteristic local field (MLF) & \cite{IUTchI} \\
+3 & $\DeltaC$ & etale fundamental group pi\_1, hyperbolic orbicurve & \cite{IUTchI} \\
+3 & $\DeltaX$ & etale fundamental group pi\_1, once-punctured elliptic curve (hyperbolic curve) & \cite{IUTchI} \\
+3 & $\Bt$ & tempered topological group, category/functor & \cite{SemiAnbd} \\
+3 & $\Pitp{}$ & etale fundamental group pi\_1, tempered covering & \cite{SemiAnbd} \\
+3 & $\cOmu$ & \$\textbackslash{}cOtimes\$ (units), roots of unity mu (standard) & \cite{EtTh} \\
+3 & $\Fstrip$ & monoid, Galois category B(G), arithmetic (Arakelov) degree & \cite{FrdI} \\
+3 & $\{A_j\}_{j\in J} \to \{A'_k\}_{k\in K}$ & capsule, injection iota: J hookrightarrow K, per-index morphism A\_j -> A'\_\{iota(j)\} & \cite{IUTchI} \\
+3 & $A \polyiso B$ & Hom(A,B) as a set in a category, subset of a Hom-set & \cite{IUTchI} \\
+3 & $\boldsymbol{\mu}(\cO_k^\times)\isomorph\boldsymbol{\mu}(\Gal^{\mathrm{ab}})$ & cyclotome \$\textbackslash{}Zhat(1)\$, absolute Galois group, class field theory, Kummer theory & \cite{IUTchII} \\
+3 & $\Pi\rightsquigarrow$ scheme & tempered / étale fundamental group \$\textbackslash{}pi\_1\$, absolute anabelian geometry, cyclotomic rigidity & \cite{AbsTopIII} \\
+4 & $\Fsol$ & Fmod (field of moduli), Fbar (algebraic closure), solvable Galois extension & \cite{AbsTopIII} \\
+4 & $K_v$ & K (l-torsion field), valuation, completion & \cite{IUTchI} \\
+4 & $C_K$ & C\_F, base-change to K, K-core condition & \cite{CanLift} \\
+4 & $Xbar_v$ & etale theta function, tempered fundamental group, q-parameter / Tate curve & \cite{EtTh} \\
+4 & $Xtilde_v$ & X\_K, degree-ell etale covering from Q, good reduction & \cite{IUTchI} \\
+4 & $\Vmod$ & field of moduli F\_mod, the V(-) all-valuations operation on a field & \cite{IUTchI} \\
+4 & $\PiC$ & geometric fundamental group Delta\_C, absolute Galois group G\_F & \cite{Hoshi} \\
+4 & $\PiX$ & geometric fundamental group Delta\_X, absolute Galois group G\_F & \cite{Alien} \\
+4 & $\Piv$ & tempered fundamental group Pi\textasciicircum{}tp (bad v) / etale pi\_1 (good v), valuation sets V\textasciicircum{}bad, V\textasciicircum{}good & \cite{IUTchI} \\
+4 & $\Bt(\Pi)$ (abstract) & tempered base category B\textasciicircum{}temp(Pi), equivalence of categories & \cite{SemiAnbd} \\
+4 & $\thetasym$ & q-parameter / Tate curve, tempered fundamental group & \cite{EtTh} \\
+4 & $\boldsymbol{\mu}_{2\ell}(\cO_{\Fbar_v})$ & \$\textbackslash{}cOmu\$ (roots of unity), prime \$\textbackslash{}ell\$ (standard) & \cite{IUTchII} \\
+4 & $\vec{O}^{\rhd}$ & \$\textbackslash{}cOrt\$ (nonzero multiplicative monoid), \$\textbackslash{}cOmu\$ (roots of unity) & \cite{IUTchII} \\
+4 & $\vec{O}^{\times}$ & \$\textbackslash{}cOtimes\$ (units), \$\textbackslash{}cOmu\$ (roots of unity) & \cite{IUTchII} \\
+4 & $\Fstarstrip\bolddot$ & Frobenioid, product formula (gluing local data), realification (R-valued degree groups) & \cite{FrdII} \\
+4 & $A \polyiso B$ & poly-morphism (A => B), isomorph & \cite{IUTchI} \\
+4 & $\Fstrip_v$ & Frobenioid, tempered fundamental group Pi\_v\textasciicircum{}\{tp\}, tempered coverings of X\_v at bad v & \cite{EtTh} \\
+4 & $\Dstarstrip$ & decomposition group G\_v, Galois category B(G\_v), mono-anabelian reconstruction & \cite{IUTchI} \\
+4 & $\Dstrip$ & tempered fundamental group (Pi\_v), Galois category B\textasciicircum{}temp(Pi\_v)\textasciicircum{}0, selected valuation set underline-V & \cite{IUTchI} \\
+4 & $\Fstarstrip$ & Frobenioid, decomposition group G\_v, units mod roots of unity vec-O\textasciicircum{}times, q-parameter q\_v & \cite{IUTchI} \\
+4 & $\Fstrip$ & Frobenioid, monoid O\_Fbar\_v\textasciicircum{}rhd with G\_v-action, tempered fundamental group (Pi\_v) & \cite{IUTchI} \\
+4 & $\ell$-torsion labels ($\FLdag$/$\FLstar$) & F\_l-dag (additive) symmetry, F\_l-star (multiplicative) symmetry, cusps of X\_K and C\_K, F\_l & \cite{IUTchI} \\
+4 & $\hol$ vs $\mono$ & (mono-)anabelian reconstruction, abstract topological group G\_v, forgetting ring/scheme structure (mono-analyticization operation) & \cite{Alien} \\
+4 & $\cO^{\rhd},\qQ$ vs. $\Gv,\Pi^{\mathrm{tp}}$ & monoid / Frobenioid (\$\textbackslash{}cO\textasciicircum{}\{\textbackslash{}rhd\}\$, \$q\$-parameter), Galois / tempered fundamental group (\$\textbackslash{}Gv\$), Kummer theory & \cite{IUTchII} \\
+4 & $\Theta_v\rightsquigarrow\Thpilot$ & étale theta function, \$\textbackslash{}ell\$-torsion labels, conjugate synchronization, Frobenioid (packaging) & \cite{IUTchII} \\
+4 & (Thm.\textasciitilde{}B label-coherence) & decomposition / inertia groups, \$\textbackslash{}FLdag\$-symmetry, tempered \$\textbackslash{}pi\_1\$ (Thm. B) & \cite{IUTchII} \\
+4 & $\mono$ vs. $\hol$ & ring / scheme vs. underlying topological-group / monoid data, (mono-)anabelian reconstruction (\$\textbackslash{}Dstrip\textbackslash{}rightsquigarrow\textbackslash{}Dstarstrip\$), the \$\textbackslash{}mathbb\{C\}\textbackslash{}cong\textbackslash{}mathbb\{R\}\textasciicircum{}2\$ analogy & \cite{Alien} \\
+4 & $\{\qQ^{\,j^2}\}_{j=1}^{\ell^{\divideontimes}}$ & Hodge-Arakelov evaluation, Tate curve / \$q\$-parameter \$\textbackslash{}qQ\$, \$\textbackslash{}ell\textasciicircum{}\{\textbackslash{}divideontimes\}\$-labels & \cite{EtTh} \\
+5 & $Xhat_K$ & X\_K, Q, covering at bad v (Xbar\_v), covering at good v (Xtilde\_v) & \cite{IUTchI} \\
+5 & $\Vmod^{\mathrm{bad}}$ & V\_mod, bad multiplicative reduction / Tate curve q-parameter & \cite{IUTchI} \\
+5 & $\underline{V}$ & V(K), V\_mod, section of a surjection of valuation sets & \cite{IUTchI} \\
+5 & $\qQ$ & q-parameter / Tate curve, \$\textbackslash{}boldsymbol\{\textbackslash{}mu\}\_\{2\textbackslash{}ell\}(\textbackslash{}cO\_\{\textbackslash{}Fbar\_v\})\$ & \cite{IUTchII} \\
+5 & $\thetavec$ & \$\textbackslash{}thetasym\$ (theta function), \$\textbackslash{}boldsymbol\{\textbackslash{}mu\}\_\{2\textbackslash{}ell\}(\textbackslash{}cO\_\{\textbackslash{}Fbar\_v\})\$ & \cite{EtTh} \\
+5 & $A \polyiso B$ & poly-isomorphism, Aut acting as a torsor on the set of isomorphisms & \cite{IUTchI} \\
+5 & $\Fstripdiv$ & F*-prime-strip, mu\_2l (2l-th roots of unity), q-parameter q\_v & \cite{IUTchIII} \\
+5 & $\Fstriprhd$ & F*-prime-strip, vec-O\textasciicircum{}rhd (nonzero elements mod roots of unity) & \cite{IUTchII} \\
+5 & $\Fstriptimes$ & F*-prime-strip (restrict to units), vec-O\textasciicircum{}times & \cite{IUTchII} \\
+5 & $\Fstripvec$ & F*-prime-strip, q-parameter q\_v & \cite{IUTchIII} \\
+5 & $\Fstripvectimes$ & F*-prime-strip, vec-O\textasciicircum{}times, q-parameter q\_v & \cite{IUTchII} \\
+5 & $\Fstarstrip\bolddot$ & F*-prime-strip, global realified Frobenioid & \cite{IUTchI} \\
+5 & $\Fmodstrip$ & F*-prime-strip, field of moduli F\_mod, global realified Frobenioid & \cite{IUTchI} \\
+5 & $\Fthtstrip$ & F*-prime-strip, etale theta function Theta, theta-value monoid & \cite{IUTchII} \\
+5 & $\mathcal{HT}^{\mathrm{NF}}$ & D-prime-strip, F\_ell\textasciicircum{}divideontimes multiplicative symmetry, B(C\_K)\textasciicircum{}0 base category & \cite{IUTchI} \\
+5 & $\HTTheta$ & F-prime-strip, Frobenioid, field of moduli F\_mod, V\textasciicircum{}bad/V\textasciicircum{}good split & \cite{IUTchI} \\
+5 & $\Thpilot$ & etale theta function, Hodge-Arakelov evaluation / j\textasciicircum{}2-Gaussian, F\textasciicircum{}divideontimes-prime-strip & \cite{IUTchI} \\
+5 & $\mathcal{HT}^{\Theta\pm\mathrm{ell}}$ & D-prime-strip, F\_ell\textasciicircum{}dagger additive symmetry / ell-torsion labels, B(X\_K)\textasciicircum{}0 base category & \cite{IUTchI} \\
+5 & $\qpilot$ & q-parameter / Tate curve, F\textasciicircum{}divideontimes-prime-strip / global realified Frobenioid & \cite{IUTchI} \\
+5 & $\loglink$ & p-adic logarithm, F-prime-strip, rotation of additive/multiplicative dimensions & \cite{IUTchIII} \\
+5 & $\Ish_v$ & p-adic logarithm of units, mono-analytic vs holomorphic, mono-anabelian reconstruction & \cite{IUTchIII} \\
+6 & $Chat_K$ & C\_K, Xhat\_K, Q, cusps identified with F\_ell\textasciicircum{}star-orbits & \cite{IUTchI} \\
+6 & $\Vbad$ & underline V, V\_mod\textasciicircum{}bad, fibre product V\_mod\textasciicircum{}bad x\_\{V\_mod\} underline V & \cite{IUTchI} \\
+6 & $\vec{O}^{\times}\cdot\qQ^{\mathbb{N}}$ & \$\textbackslash{}vec\{O\}\textasciicircum{}\{\textbackslash{}times\}\$ (units mod roots of unity), \$\textbackslash{}qQ\$ (2ell-th root of q), \$\textbackslash{}Gv\$-action & \cite{IUTchI} \\
+6 & $\{A_j\}_{j\in J} \polyiso \{A'_k\}_{k\in K}$ & morphism of capsules, full poly-isomorphism & \cite{IUTchI} \\
+6 & $\HTellNF$ & Theta\textasciicircum{}\{+-ell\}-Hodge theater, NF-Hodge theater, gluing 0 = +-epsilon <-> j & \cite{IUTchI} \\
+6 & $\cdots\thetalink{}^{n}\HTellNF\thetalink\cdots$ & \$\textbackslash{}Theta\textasciicircum{}\{\textbackslash{}pm\textbackslash{}mathrm\{ell\}\}\textbackslash{}NF\$-Hodge theaters, \$\textbackslash{}Theta\$-link \$\textbackslash{}thetalink\$ & \cite{IUTchI} \\
+6 & $\Dstarstrip_{>}$ & \$\textbackslash{}Dstarstrip\$-prime-strip, full poly-isomorphism, \$\textbackslash{}Theta\$-link invariance & \cite{IUTchI} \\
+6 & spokes on $\Dstarstrip_{>}$ & \$D\$-\$\textbackslash{}Theta\textasciicircum{}\{\textbackslash{}pm\textbackslash{}mathrm\{ell\}\}\textbackslash{}NF\$-Hodge theaters, mono-analytic core, permutation symmetry & \cite{IUTchI} \\
+7 & epsilon & Chat\_K and its cusps, canonical generator of Q & \cite{IUTchI} \\
+7 & $\Vgood$ & underline V, V\textasciicircum{}bad (set complement) & \cite{IUTchI} \\
+7 & $\thetalink$ & full Theta\textasciicircum{}\{+-ell\}NF-Hodge theater, Theta-pilot, q-pilot, full poly-isomorphism, mutually alien copies & \cite{IUTchI} \\
+7 & $-|\log q|\le-|\log\Theta|\Rightarrow abc$ & multiradial representation and (Ind1)-(Ind3), log-volume / arithmetic degree, Frey curve, Szpiro/Vojta height bound & \cite{IUTchIV} \\
+7 & $\{{}^{(n,m)}\HTellNF\}_{(n,m)\in\mathbb{Z}^2}$ & Frobenius / étale pictures, log-link \$\textbackslash{}loglink\$ and log-shell, \$\textbackslash{}Theta\$-link & \cite{IUTchIII} \\
+7 & (IUTT III, Thm. 3.11) & log-theta-lattice, mono-analytic core (coric data), log-shell \$\textbackslash{}Ish\$, the three indeterminacies & \cite{IUTchIII} \\
+7 & (Ind1), (Ind2), (Ind3) & multiradial representation, symmetry groups (\$\textbackslash{}FLstar\$, \$\textbackslash{}\{\textbackslash{}pm1\textbackslash{}\}\$), \$\textbackslash{}cO\textasciicircum{}\textbackslash{}times\$-action, log-Kummer compatibility & \cite{IUTchIII} \\
+8 & $\AND \text{ vs.\ } \ORr$ & the Theta-link, mutually alien copies, propositional logic (AND, OR) & \cite{EssLgc} \\
+\end{longtable}\end{center}
+
+\subsection*{C.11\quad Recent developments (2021--2026): independent work that re-grounds the terminology}
+\addcontentsline{toc}{subsection}{C.11\quad Recent developments (2021--2026): independent work that re-grounds the terminology}
+\label{app:reduce-recent}
+
+The terminology assembled in this document --- $\Theta$-link, log-theta-lattice,
+Hodge theater, multiradiality, the various indeterminacies --- did not stop
+evolving after Mochizuki's four papers. Between 2021 and 2026 a body of
+\emph{independent} work appeared that reconstructs the same objects from a
+different starting point, and in doing so it gives the reader a second,
+externally anchored vocabulary for nearly every term used above. The most
+sustained such effort is Kirti Joshi's program of \emph{Arithmetic
+Teichm\"uller Spaces}. We summarize it here in plain prose, tie each piece to
+the IUTT object it is meant to model, and then record what the most recent
+report (2025) concludes about the Scholze--Stix dispute. We are deliberately
+neutral: this work is offered by its author as a parallel and as a vindication
+of Mochizuki's claims, but the status of inter-universal Teichm\"uller theory
+and of the $abc$ inequality remains contested in parts of the community, and
+nothing below should be read as a community consensus that the matter is
+settled.
+
+\paragraph{Arithmetic holomorphic structures.}
+The conceptual seed of the program is the observation that a number field, or a
+$p$-adic field, should be treated like a Riemann surface that can carry many
+inequivalent ``holomorphic structures.'' In \cite{JoshiATS1} Joshi proves a
+Berkovich-analytic analogue of the classical fact that there exist many
+non-isomorphic Riemann surfaces of a fixed topological type, and on the basis
+of this he defines, for a geometrically connected smooth quasi-projective
+variety $X/E$ over a $p$-adic field $E$, a category he calls the
+\emph{Arithmetic Teichm\"uller Space} of $X/E$, together with its global
+(adelic) counterpart over a number field. The points of this space are
+\emph{arithmetic holomorphic structures}. This is the independent counterpart
+of the IUTT picture in which one deforms the ring/field structure while holding
+fixed a more rigid underlying datum --- precisely the move the present document
+describes when it separates a ring into its multiplicative (Frobenius-like) and
+additive (\'etale-like) ``combinatorial dimensions.'' The author is explicit
+that the construction is inspired by, and directly related to, Mochizuki's
+ideas while resting on a different set of techniques.
+
+\paragraph{Untilts and labeled isomorphs of fundamental groups.}
+The technical engine that makes ``many holomorphic structures'' precise is
+developed in \cite{JoshiUntilts}. There Joshi exhibits, for $X/E$ as above,
+many isomorphs of the tempered (hence also the \'etale) fundamental group of
+$X/E$ that are \emph{labeled by distinct arithmetic holomorphic structures} ---
+exactly as isomorphs of the fundamental group of a Riemann surface $\Sigma$ can
+be labeled by the other Riemann surfaces $\Sigma'$ sitting in the Teichm\"uller
+space of $\Sigma$. The labels are produced using \emph{untilts}: starting from
+a perfectoid/tilt datum one recovers many different characteristic-zero
+``untilts,'' and each untilt pins down an arithmetic holomorphic structure on
+the same underlying topological group. This is the independent model of the
+IUTT device of \emph{mutually alien copies} of a fundamental group, and it
+directly addresses the question --- raised by Scholze and Stix --- of whether
+genuinely distinct arithmetic holomorphic structures exist at all: here they
+are constructed, indexed, and distinguished. In the language of this document,
+the labeled isomorphs are what allow the two columns of the
+\emph{log-theta-lattice} to be regarded as carrying \emph{different} ring
+structures while remaining \'etale-theoretically comparable.
+
+\paragraph{Dismantling and regrowing the ring.}
+The algebraic mechanism behind ``vary the additive structure, keep the
+multiplicative structure'' is isolated in the earlier paper \cite{JoshiRing}.
+Its main theorem associates to a multiplicative monoid $M$ a universal
+one-dimensional formal group law carrying an $M$-action; when $M$ is the
+multiplicative monoid $\mathcal{O}_K$ of the integers of a $p$-adic field, the
+additive structures compatible with that fixed multiplication are interpolated
+into a single universal algebraic family (Lubin--Tate formal groups appear as
+special fibers). The same construction applies to the multiplicative monoid of
+the tilt $R^\flat$ of a perfectoid ring $R$ and interpolates the additive
+structures of its various untilts, yielding a number-field analogue of
+Fontaine's ring $A_{\mathrm{inf}}$. This is the precise sense in which
+Mochizuki's anabelian slogan --- two $p$-adic fields with isomorphic absolute
+Galois groups have isomorphic multiplicative monoids but possibly
+non-isomorphic ring structures --- is \emph{algebraized}: the ring is
+dismantled into a rigid monoid plus a deformable additive law, and then regrown
+along a universal family. Read against the present document, this is the
+rigorous backbone of the Frobenius-like/\'etale-like dichotomy and of the claim
+that the \emph{log-link} can shift the additive structure without disturbing
+the multiplicative data that the $\Theta$-link transports.
+
+\paragraph{The $\Theta$-link, indeterminacies, and a local Corollary 3.12.}
+In \cite{JoshiATS2} the program reaches the heart of the IUTT machinery. Joshi
+shows that the Tate parameter of a Tate elliptic curve can be viewed as a
+\emph{function} on the arithmetic Teichm\"uller space, constructs his own
+versions of Mochizuki's $\Theta_{\mathrm{gau}}$-links (the family of such links
+is named ``Mochizuki's Ansatz''), and proves the \emph{valuation-scaling}
+property that those links satisfy --- the independent analogue of the
+$\Theta$-link's effect of rescaling $q$-parameters to theta values. From this
+he builds a theta-values set comparable to Mochizuki's and proves
+\emph{Theorem~9.2.1}, a local (fixed $p$-adic field) prototype of Mochizuki's
+Corollary~3.12. For completeness the same paper gives intrinsic existence
+proofs of Mochizuki's \emph{log-links} and of the \emph{log-Kummer
+indeterminacy} inside this framework. This matters for the present exposition
+because Corollary~3.12 --- the multiradial comparison that bounds the
+$\Theta$-pilot against the $q$-pilot up to specified indeterminacies --- is the
+single inequality on which the $abc$ application hinges, and here a local form
+of it is obtained by independent means, with the indeterminacies appearing as
+honest ambiguities of the comparison rather than as imposed conventions.
+
+\paragraph{The ``Rosetta Stone'' and the multiradial comparison.}
+The third installment \cite{JoshiATS3} supplies what its author calls a
+\emph{Rosetta Stone}: an explicit dictionary for reading Mochizuki's theory and
+the theory of arithmetic Teichm\"uller spaces in parallel. On the IUTT side of
+the dictionary sit the Hodge theaters, the prime-strips, the Frobenioids, and
+the gluings between them; on the arithmetic-Teichm\"uller side sit the
+categories of arithmetic holomorphic structures and the morphisms between them.
+Joshi argues that Mochizuki's gluing of Hodge theaters and of Frobenioids along
+prime-strips is \emph{naturally provided} by the mere existence of the
+arithmetic Teichm\"uller space, and on this basis states a proof of
+Mochizuki's Corollary~3.12 (including, in a later section, the geometric case).
+For the reader of this document the Rosetta Stone is the most useful artifact
+in the whole program: it is an item-by-item map between the terminology
+catalogued here --- \emph{Hodge theater}, \emph{prime-strip},
+\emph{multiradial} comparison, \emph{indeterminacy} --- and a second framework
+in which those same items are constructed from Berkovich and perfectoid
+geometry.
+
+\paragraph{The route to the $abc$ inequality.}
+The fourth installment \cite{JoshiATS4} carries the comparison to its
+arithmetic payoff: using Mochizuki's rubric, Joshi states that the theory of
+arithmetic Teichm\"uller spaces yields a proof of the $abc$-conjecture in the
+form asserted by Mochizuki. We report this as the stated conclusion of that
+work and not as an endorsed fact: the $abc$ inequality via inter-universal
+methods remains disputed, and an independent re-derivation, however carefully
+constructed, does not by itself constitute community acceptance. What it does
+provide --- and what is genuinely useful for grounding the present
+terminology --- is a second, self-contained path from the same
+$\Theta$-link/log-theta-lattice apparatus to the same target inequality, so
+that each link in the chain (theta values, valuation scaling, the
+multiradial bound, the log-volume estimate) can be examined twice, from two
+vocabularies.
+
+\paragraph{The 2025 Final Report on the controversy.}
+Joshi's \emph{Final Report on the Mochizuki--Scholze--Stix controversy}
+\cite{JoshiFinalReport} sets out his mathematical findings on the central point
+of contention. The Scholze--Stix objection, in essence, was that the
+identifications used across the $\Theta$-link collapse the would-be distinct
+copies and force the key inequality to become vacuous or false; Mochizuki's
+response was that the copies are genuinely distinct and that the
+indeterminacies are exactly what preserve the comparison. Joshi's report argues,
+from the arithmetic-Teichm\"uller construction, that distinct arithmetic
+holomorphic structures \emph{do} exist and that the comparison therefore does
+not degenerate in the way the objection supposed. We state this carefully: it
+is one researcher's reasoned position, supported by an explicit independent
+construction, that bears on the disputed step --- it is \emph{not} a
+resolution accepted across the field, and the broader disagreement over
+inter-universal Teichm\"uller theory persists. The reader should treat the
+Final Report as a substantive, source-able contribution to the debate rather
+than as its conclusion.
+
+\paragraph{Anabelian context.}
+Finally, the anabelian foundations on which all of this rests have continued to
+be surveyed and reorganized. Collas's account of anabelian perspectives in
+Galois--Teichm\"uller theory \cite{Collas2026} traces the line from Nakamura's
+foundational work through the combinatorial anabelian geometry of Hoshi and
+Mochizuki, and explains how, once one is ``freed from auxiliary or
+artificially imposed containers,'' the anabelian algorithms reconstruct the
+absolute Galois group of $\mathbb{Q}$ in a purely group-theoretic, algorithmic
+way. This is the same conceptual shift --- from explicit chosen models to
+functorial, container-free reconstruction --- that underlies the
+\emph{multiradial} algorithms of IUTT, and it situates the terminology of this
+document within the wider, still-active program of anabelian reconstruction.
+
+\providecommand{\HT}{\mathcal{HT}}
+\subsection*{C.12\quad Worked reductions: the deepest objects drawn as trees}
+\addcontentsline{toc}{subsection}{C.12\quad Worked reductions (the deepest objects)}
+\label{app:reduce-worked}
+
+The four objects that sit at the top of the reduction tree (Figure~\ref{fig:depth-ladder})---the $\Theta$-link, the log-theta-lattice, the multiradial representation, and the three indeterminacies---are exactly the ones a newcomer finds most forbidding. Here each is drawn as an explicit reduction tree: the object is the leftmost node, every arrow points to an \emph{immediate} prerequisite, and following the arrows rightward terminates, in finitely many steps, at depth-$0$ Wikipedia leaves. The badge $[d{=}n]$ on each node is its depth; the longest root-to-leaf path is the chain that fixes the object's depth. Minor branches whose own reduction is tabulated above are stopped early and marked ``(see table).''
+
+\paragraph{The $\Theta$-link.} The $\Theta$-link is the central, genuinely \emph{inter-universal} move of IUTT: a full poly-isomorphism of $\Fstarstrip$-prime-strips between two $\Theta^{\pm\mathrm{ell}}\NF$-Hodge theaters that identifies the theta-values $\thetavec$ of the domain with the $q$-parameters $\qQ$ of the codomain (\S\ref{sec:theta-link}). Because this identification is incompatible with the \emph{additive} structure of the two ring-theoretic sides, it can be realized by no scheme morphism---which is exactly why an anabelian glue is needed. Its depth $7$ is fixed by the longest reduction path, which runs through the Hodge-theater branch rather than the pilot objects: $\Theta$-link\,$(7)\to\HTellNF$\,$(6)\to\Theta^{\pm\mathrm{ell}}$-HT\,$(5)\to\Dstrip$-prime-strip\,$(4)\to$ tempered $\pi_1$\,$(3)\to$ once-punctured elliptic curve $\XF$\,$(2)\to$ elliptic curve $\EF$\,$(1)\to$ field\,$(0)$---a chain of length $7$. Its motivation is the height bound itself: the log-volume comparison $-|\log q|\le-|\log\Theta|$ across this link is what carries the $j^2$ Teichm\"uller dilation between universes and yields $abc$.
+
+\begin{figure}[h!]\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\scriptsize, draw, rounded corners, inner sep=2.2pt, anchor=west}, edge/.style={draw, -{Stealth[length=4pt]}, gray!65}]
+  \node[fill=red!12] (n0) at (0.0mm,0.0mm) {$\Theta$-link $\HT \overset{\Theta}{\dashrightarrow} \HT'$\,{\tiny[$d{=}7$]}};
+  \node[fill=orange!14] (n1) at (33.0mm,-6.6mm) {$\mathcal{HT}^{\Theta\pm\mathrm{ell}}\mathrm{NF}$\,{\tiny[$d{=}6$]}};
+  \node[fill=orange!8] (n2) at (66.0mm,-13.2mm) {$\mathcal{HT}^{\Theta\pm\mathrm{ell}}$\,{\tiny[$d{=}5$]}};
+  \node[fill=yellow!18] (n3) at (99.0mm,-19.8mm) {$\mathbf{D}$-prime-strip\,{\tiny[$d{=}4$]}};
+  \node[fill=green!14] (n4) at (132.0mm,-26.4mm) {$\pi_1^{\mathrm{tp}}$\,{\tiny[$d{=}3$]}};
+  \node[fill=teal!14] (n5) at (165.0mm,-33.0mm) {$X_F = E_F \setminus \{O\}$\,{\tiny[$d{=}2$]}};
+  \node[fill=blue!12] (n6) at (198.0mm,-39.6mm) {$E_F$\,{\tiny[$d{=}1$]}};
+  \node[fill=black!6] (n7) at (231.0mm,-46.2mm) {field\,{\tiny[$d{=}0$]}};
+  \node[fill=orange!8] (n8) at (66.0mm,-52.8mm) {$\mathcal{HT}^{\mathrm{NF}}$ (see table)\,{\tiny[$d{=}5$]}};
+  \node[fill=orange!8] (n9) at (33.0mm,-59.4mm) {$\underline{\underline{\Theta}}$\,{\tiny[$d{=}5$]}};
+  \node[fill=yellow!18] (n10) at (66.0mm,-66.0mm) {$\{\underline q_v^{\,j^2}\}$ (see table)\,{\tiny[$d{=}4$]}};
+  \node[fill=yellow!18] (n11) at (66.0mm,-72.6mm) {$\vec{\boldsymbol{\Theta}}_v$ (see table)\,{\tiny[$d{=}4$]}};
+  \node[fill=orange!8] (n12) at (33.0mm,-79.2mm) {$\underline{\underline{q}}$\,{\tiny[$d{=}5$]}};
+  \node[fill=yellow!18] (n13) at (66.0mm,-85.8mm) {$\mathbf{F}^{\divideontimes}$ (see table)\,{\tiny[$d{=}4$]}};
+  \node[fill=orange!8] (n14) at (33.0mm,-92.4mm) {full poly-iso $\rightrightarrows$ (see table)\,{\tiny[$d{=}5$]}};
+  \node[fill=yellow!18] (n15) at (33.0mm,-99.0mm) {mutually alien copies (see table)\,{\tiny[$d{=}4$]}};
+  \draw[edge] (n0.south) |- (n1.west);
+  \draw[edge] (n1.south) |- (n2.west);
+  \draw[edge] (n2.south) |- (n3.west);
+  \draw[edge] (n3.south) |- (n4.west);
+  \draw[edge] (n4.south) |- (n5.west);
+  \draw[edge] (n5.south) |- (n6.west);
+  \draw[edge] (n6.south) |- (n7.west);
+  \draw[edge] (n1.south) |- (n8.west);
+  \draw[edge] (n0.south) |- (n9.west);
+  \draw[edge] (n9.south) |- (n10.west);
+  \draw[edge] (n9.south) |- (n11.west);
+  \draw[edge] (n0.south) |- (n12.west);
+  \draw[edge] (n12.south) |- (n13.west);
+  \draw[edge] (n0.south) |- (n14.west);
+  \draw[edge] (n0.south) |- (n15.west);
+\end{tikzpicture}}
+\caption{Reduction tree for The $\Theta$-link. Leftmost node is the object; arrows point to immediate prerequisites; rightmost nodes are depth-$0$ leaves. (16 nodes.)}
+\label{fig:tree-theta-link}
+\end{figure}
+
+\paragraph{The log-theta-lattice.} The log-theta-lattice is the non-commutative $\mathbb{Z}\times\mathbb{Z}$ grid of Hodge theaters whose horizontal edges are $\Theta$-links (dilating value groups) and whose vertical edges are log-links (rotating the additive and multiplicative dimensions through the $p$-adic logarithm) (\S\ref{sec:log-theta-lattice}). Its non-commutativity, $\Theta\circ\log\neq\log\circ\Theta$, is precisely what endows the coric log-shell $\Ish$ with information-bearing rigidity; the whole grid is the arithmetic analogue of the canonical lifting and its canonical Frobenius action in $p$-adic Teichm\"uller theory. The depth-fixing path is log-theta-lattice\,$(7)\to\HTellNF$\,$(6)\to\Theta^{\pm\mathrm{ell}}$-HT\,$(5)\to\Dstrip$-prime-strip\,$(4)\to$ tempered $\pi_1$\,$(3)\to$ \'etale $\pi_1$\,$(2)\to$ \'etale covering\,$(1)\to$ topological space\,$(0)$. It is introduced because the comparison behind $abc$ needs a \emph{two-dimensional} arena in which the universe-deforming $\Theta$-dilation can be measured against the fixed coric container produced by iterating the log-link---something no one-dimensional Frobenius chain can supply.
+
+\begin{figure}[h!]\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\scriptsize, draw, rounded corners, inner sep=2.2pt, anchor=west}, edge/.style={draw, -{Stealth[length=4pt]}, gray!65}]
+  \node[fill=red!12] (n0) at (0.0mm,0.0mm) {$\{{}^{(n,m)}\mathcal{HT}\}_{(n,m)\in\mathbb{Z}^2}$\,{\tiny[$d{=}7$]}};
+  \node[fill=orange!14] (n1) at (33.0mm,-6.6mm) {$\mathcal{HT}^{\Theta\pm\mathrm{ell}}\mathrm{NF}$\,{\tiny[$d{=}6$]}};
+  \node[fill=orange!8] (n2) at (66.0mm,-13.2mm) {$\mathcal{HT}^{\Theta\pm\mathrm{ell}}$\,{\tiny[$d{=}5$]}};
+  \node[fill=yellow!18] (n3) at (99.0mm,-19.8mm) {$\mathbf{D}$\,{\tiny[$d{=}4$]}};
+  \node[fill=green!14] (n4) at (132.0mm,-26.4mm) {$\Pi_v^{\mathrm{tp}}$\,{\tiny[$d{=}3$]}};
+  \node[fill=teal!14] (n5) at (165.0mm,-33.0mm) {$\pi_1^{\mathrm{et}}$\,{\tiny[$d{=}2$]}};
+  \node[fill=blue!12] (n6) at (198.0mm,-39.6mm) {finite etale $Y\to X$\,{\tiny[$d{=}1$]}};
+  \node[fill=black!6] (n7) at (231.0mm,-46.2mm) {topological space\,{\tiny[$d{=}0$]}};
+  \node[fill=orange!8] (n8) at (66.0mm,-52.8mm) {$\mathcal{HT}^{\mathrm{NF}}$\,{\tiny[$d{=}5$]}};
+  \node[fill=orange!8] (n9) at (33.0mm,-59.4mm) {$\overset{\log}{\dashrightarrow}$\,{\tiny[$d{=}5$]}};
+  \node[fill=teal!14] (n10) at (66.0mm,-66.0mm) {$\log_v:\mathcal{O}_{K_v}^{\times}\to K_v$\,{\tiny[$d{=}2$]}};
+  \node[fill=yellow!18] (n11) at (66.0mm,-72.6mm) {$\mathbf{F}$\,{\tiny[$d{=}4$]}};
+  \node[fill=orange!8] (n12) at (33.0mm,-79.2mm) {log-shell $\mathcal{I}_v$\,{\tiny[$d{=}5$]}};
+  \node[fill=green!14] (n13) at (66.0mm,-85.8mm) {$\Pi\rightsquigarrow$ scheme\,{\tiny[$d{=}3$]}};
+  \draw[edge] (n0.south) |- (n1.west);
+  \draw[edge] (n1.south) |- (n2.west);
+  \draw[edge] (n2.south) |- (n3.west);
+  \draw[edge] (n3.south) |- (n4.west);
+  \draw[edge] (n4.south) |- (n5.west);
+  \draw[edge] (n5.south) |- (n6.west);
+  \draw[edge] (n6.south) |- (n7.west);
+  \draw[edge] (n1.south) |- (n8.west);
+  \draw[edge] (n0.south) |- (n9.west);
+  \draw[edge] (n9.south) |- (n10.west);
+  \draw[edge] (n9.south) |- (n11.west);
+  \draw[edge] (n0.south) |- (n12.west);
+  \draw[edge] (n12.south) |- (n13.west);
+\end{tikzpicture}}
+\caption{Reduction tree for The log-theta-lattice. Leftmost node is the object; arrows point to immediate prerequisites; rightmost nodes are depth-$0$ leaves. (14 nodes.)}
+\label{fig:tree-logtheta}
+\end{figure}
+
+\paragraph{The multiradial representation.} The multiradial representation (IUTT III, Theorem~3.11) is the parallel-transport mechanism that re-expresses the $j^2$-dilated $\Theta$-pilot of the $(0,0)$-theater inside the choice-independent coric log-shell, in a form simultaneously valid for \emph{every} identification of the mono-analytic cores (\S\ref{sec:indeterminacies}). The chain fixing its depth descends through that coric base: multiradial\,$(7)\to$ mono-analytic core $\Dstarstrip$\,$(6)\to$ full poly-isomorphism\,$(5)\to$ poly-isomorphism\,$(4)\to$ poly-morphism\,$(3)\to$ isomorph\,$(2)\to$ category/functor\,$(1)\to$ set\,$(0)$. Its two genuine co-apex dependencies---the log-theta-lattice and the three indeterminacies, both depth $7$---are mutually circular with it at the very top of the ladder, so in the tree each is entered through its strictly lower depth-$6$ gateway, preserving the strict depth-decrease. It exists so the dilated $\Theta$-pilot can be compared with the $q$-pilot up to three controlled, volume-bounded indeterminacies---the comparison whose log-volume gives $-|\log q|\le-|\log\Theta|$ and hence $abc$.
+
+\begin{figure}[h!]\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\scriptsize, draw, rounded corners, inner sep=2.2pt, anchor=west}, edge/.style={draw, -{Stealth[length=4pt]}, gray!65}]
+  \node[fill=red!12] (n0) at (0.0mm,0.0mm) {multiradial rep. (IUTT III, Thm. 3.11)\,{\tiny[$d{=}7$]}};
+  \node[fill=orange!14] (n1) at (33.0mm,-6.6mm) {$\mathbf{D}^{\divideontimes}_{>}$\,{\tiny[$d{=}6$]}};
+  \node[fill=orange!8] (n2) at (66.0mm,-13.2mm) {$A\rightrightarrows B$ (all isos)\,{\tiny[$d{=}5$]}};
+  \node[fill=yellow!18] (n3) at (99.0mm,-19.8mm) {$A\rightrightarrows B$\,{\tiny[$d{=}4$]}};
+  \node[fill=green!14] (n4) at (132.0mm,-26.4mm) {$A\to B$ as a set of maps\,{\tiny[$d{=}3$]}};
+  \node[fill=teal!14] (n5) at (165.0mm,-33.0mm) {isomorph\,{\tiny[$d{=}2$]}};
+  \node[fill=blue!12] (n6) at (198.0mm,-39.6mm) {$\mathrm{Hom}(A,B)$\,{\tiny[$d{=}1$]}};
+  \node[fill=black!6] (n7) at (231.0mm,-46.2mm) {set\,{\tiny[$d{=}0$]}};
+  \node[fill=yellow!18] (n8) at (66.0mm,-52.8mm) {$\mathbf{D}^{\divideontimes}$\,{\tiny[$d{=}4$]}};
+  \node[fill=orange!8] (n9) at (33.0mm,-59.4mm) {log-shell $\mathcal{I}_v$\,{\tiny[$d{=}5$]}};
+  \node[fill=teal!14] (n10) at (66.0mm,-66.0mm) {$\log_v:\mathcal{O}_{K_v}^{\times}\to K_v$\,{\tiny[$d{=}2$]}};
+  \node[fill=green!14] (n11) at (66.0mm,-72.6mm) {$\Pi\rightsquigarrow$ scheme\,{\tiny[$d{=}3$]}};
+  \node[fill=orange!8] (n12) at (33.0mm,-79.2mm) {$\underline{\underline{\Theta}}$ (see table)\,{\tiny[$d{=}5$]}};
+  \node[fill=orange!14] (n13) at (33.0mm,-85.8mm) {$\mathcal{O}^{\times}\curvearrowright\mathcal{I}_v$\,{\tiny[$d{=}6$]}};
+  \node[fill=orange!14] (n14) at (33.0mm,-92.4mm) {$\cdots\overset{\Theta}{\dashrightarrow}\mathcal{HT}\overset{\Theta}{\dashrightarrow}\cdots$\,{\tiny[$d{=}6$]}};
+  \draw[edge] (n0.south) |- (n1.west);
+  \draw[edge] (n1.south) |- (n2.west);
+  \draw[edge] (n2.south) |- (n3.west);
+  \draw[edge] (n3.south) |- (n4.west);
+  \draw[edge] (n4.south) |- (n5.west);
+  \draw[edge] (n5.south) |- (n6.west);
+  \draw[edge] (n6.south) |- (n7.west);
+  \draw[edge] (n1.south) |- (n8.west);
+  \draw[edge] (n0.south) |- (n9.west);
+  \draw[edge] (n9.south) |- (n10.west);
+  \draw[edge] (n9.south) |- (n11.west);
+  \draw[edge] (n0.south) |- (n12.west);
+  \draw[edge] (n0.south) |- (n13.west);
+  \draw[edge] (n0.south) |- (n14.west);
+\end{tikzpicture}}
+\caption{Reduction tree for The multiradial representation. Leftmost node is the object; arrows point to immediate prerequisites; rightmost nodes are depth-$0$ leaves. (15 nodes.)}
+\label{fig:tree-multiradial}
+\end{figure}
+
+\paragraph{The three indeterminacies.} The three indeterminacies $\Ind{1}$, $\Ind{2}$, $\Ind{3}$ are the controlled, compact actions on the coric log-shell that the multiradial representation is built to tolerate (\S\ref{sec:indeterminacies}): $\Ind{1}$ the discrete \'etale-like rotations carried by the label and symmetry groups ($\FLstar$, $\{\pm1\}$, $\Aut(\Gv)$); $\Ind{2}$ the $\cOtimes$-blurring acting on the log-shell $\Ish$; and $\Ind{3}$ the log-Kummer upper-semi-compatibility that enlarges to the compact hull through the log-link. Structurally they are pinned to the depth-$6$ mono-analytic core---the choice-independent canvas on which they act---giving the depth-fixing path indeterminacies\,$(7)\to$ mono-analytic core\,$(6)\to$ full poly-isomorphism\,$(5)\to$ poly-isomorphism\,$(4)\to$ poly-morphism\,$(3)\to$ isomorph\,$(2)\to$ category/functor\,$(1)\to$ set\,$(0)$. They are introduced as the exact, quantified \emph{price} of comparing mutually alien arithmetic universes: each is volume-bounded, which is what lets the comparison absorb the $j^2$ inflation of the $\Theta$-pilot without becoming vacuous, and so yields the inequality behind $abc$.
+
+\begin{figure}[h!]\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\scriptsize, draw, rounded corners, inner sep=2.2pt, anchor=west}, edge/.style={draw, -{Stealth[length=4pt]}, gray!65}]
+  \node[fill=red!12] (n0) at (0.0mm,0.0mm) {$(\mathrm{Ind1}),(\mathrm{Ind2}),(\mathrm{Ind3})$\,{\tiny[$d{=}7$]}};
+  \node[fill=orange!14] (n1) at (33.0mm,-6.6mm) {$\mathbf{D}^{\divideontimes}_{>}$\,{\tiny[$d{=}6$]}};
+  \node[fill=orange!8] (n2) at (66.0mm,-13.2mm) {$A\rightrightarrows B$ (all isos)\,{\tiny[$d{=}5$]}};
+  \node[fill=yellow!18] (n3) at (99.0mm,-19.8mm) {$A\rightrightarrows B$\,{\tiny[$d{=}4$]}};
+  \node[fill=green!14] (n4) at (132.0mm,-26.4mm) {$A\to B$ as a set of maps\,{\tiny[$d{=}3$]}};
+  \node[fill=teal!14] (n5) at (165.0mm,-33.0mm) {isomorph\,{\tiny[$d{=}2$]}};
+  \node[fill=blue!12] (n6) at (198.0mm,-39.6mm) {$\mathrm{Hom}(A,B)$\,{\tiny[$d{=}1$]}};
+  \node[fill=black!6] (n7) at (231.0mm,-46.2mm) {set\,{\tiny[$d{=}0$]}};
+  \node[fill=yellow!18] (n8) at (66.0mm,-52.8mm) {$\mathbf{D}^{\divideontimes}$\,{\tiny[$d{=}4$]}};
+  \node[fill=yellow!18] (n9) at (33.0mm,-59.4mm) {$\mathbb{F}_{\ell}^{\divideontimes},\,\{\pm1\},\,\mathrm{Aut}(G_v)$\,{\tiny[$d{=}4$]}};
+  \node[fill=green!14] (n10) at (66.0mm,-66.0mm) {$\mathbb{F}_{\ell}^{\divideontimes}$\,{\tiny[$d{=}3$]}};
+  \node[fill=orange!14] (n11) at (33.0mm,-72.6mm) {$\mathcal{O}^{\times}\curvearrowright\mathcal{I}_v$\,{\tiny[$d{=}6$]}};
+  \node[fill=orange!8] (n12) at (66.0mm,-79.2mm) {log-shell $\mathcal{I}_v$\,{\tiny[$d{=}5$]}};
+  \node[fill=teal!14] (n13) at (99.0mm,-85.8mm) {$\mathcal{O}^{\times}$\,{\tiny[$d{=}2$]}};
+  \node[fill=orange!14] (n14) at (33.0mm,-92.4mm) {log-link $\overset{\log}{\dashrightarrow}$ vs. Kummer\,{\tiny[$d{=}6$]}};
+  \node[fill=orange!8] (n15) at (66.0mm,-99.0mm) {$\overset{\log}{\dashrightarrow}$\,{\tiny[$d{=}5$]}};
+  \draw[edge] (n0.south) |- (n1.west);
+  \draw[edge] (n1.south) |- (n2.west);
+  \draw[edge] (n2.south) |- (n3.west);
+  \draw[edge] (n3.south) |- (n4.west);
+  \draw[edge] (n4.south) |- (n5.west);
+  \draw[edge] (n5.south) |- (n6.west);
+  \draw[edge] (n6.south) |- (n7.west);
+  \draw[edge] (n1.south) |- (n8.west);
+  \draw[edge] (n0.south) |- (n9.west);
+  \draw[edge] (n9.south) |- (n10.west);
+  \draw[edge] (n0.south) |- (n11.west);
+  \draw[edge] (n11.south) |- (n12.west);
+  \draw[edge] (n12.south) |- (n13.west);
+  \draw[edge] (n0.south) |- (n14.west);
+  \draw[edge] (n14.south) |- (n15.west);
+\end{tikzpicture}}
+\caption{Reduction tree for The three indeterminacies. Leftmost node is the object; arrows point to immediate prerequisites; rightmost nodes are depth-$0$ leaves. (16 nodes.)}
+\label{fig:tree-ind}
+\end{figure}

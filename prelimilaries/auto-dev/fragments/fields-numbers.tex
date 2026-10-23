@@ -1,0 +1,78 @@
+% =====================================================================
+%  FRAGMENT: fields-numbers  --  "Fields and Numbers"
+%  Subsection-level content only. No preamble, no \newcommand.
+% =====================================================================
+\subsection{Fields and Numbers}
+\label{app:reduce-fields-numbers}
+
+The single conceptual job of this cluster is to fix the \emph{arithmetic stage}
+on which the entire theory is played out: a tower of number fields
+$\mathbb{Q} \subseteq \Fmod \subseteq F \subseteq K$ together with their
+local completions, the auxiliary ``Teichm\"uller prime'' $\ell$ and the finite
+fields and index sets it generates, and the one profinite object---the
+cyclotome $\Zhat(1)$---on which every later rigidity isomorphism rests
+(\S\ref{sec:cyclotome-prereq}, \S\ref{sec:field-chain}). The terms span depths
+$0$ (the leaf $\Fl$) through $4$ (the maximal solvable extension $\Fsol$ and the
+local field $K_v$). Each layer is built only from objects a strong undergraduate
+already owns---fields, primes, $\mathbb{Z}/n\mathbb{Z}$, $\GL_2(\Fl)$---so the
+cluster is the natural place to begin reading the reduction tree. The
+non-canonical isomorphisms between the realizations of $\Zhat(1)$ are, in
+miniature, the central difficulty the whole of IUTT confronts \cite{Hoshi}.
+
+\begin{longtable}{p{2.7cm} c p{3.8cm} p{5.0cm}}
+\toprule
+\textbf{Term (symbol)} & \textbf{Depth} & \textbf{Reduces to} & \textbf{Why IUTT needs it (motivation)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\Fl$ (field with $\ell$ elements) & 0 & --- (Wikipedia leaf) & The coefficient field for the $\ell$-torsion representation $\GF \to \GL_2(\Fl)$; everything labelled by $\ell$-torsion lives here (standard). \\
+$F$ (number field) & 1 & field; $\mathbb{Q}$; finite extension & The field of definition of the elliptic curve $E_F$; the theory works over a general $\NF$ (assumed to contain $\sqrt{-1}$) rather than just $\mathbb{Q}$ \cite{IUTchI}. \\
+$\ell$ (Teichm\"uller prime) & 1 & prime & A single auxiliary prime $\geq 5$ whose $\ell$-torsion supplies the ``coordinate system'' (labels, symmetries) for the construction \cite{IUTchI}. \\
+$\mathbb{P}$ (set of primes) & 1 & prime; set & Indexes the residue characteristics over which the local theory and the $abc$-type product run (standard). \\
+$\Zhat$ (profinite $\mathbb{Z}$) & 1 & $\mathbb{Z}/n\mathbb{Z}$; inverse limit & The receptacle for all Galois/\'etale data; $\Zhat=\varprojlim \mathbb{Z}/n\mathbb{Z}$ is the coefficient ring of profinite fundamental groups (standard). \\
+$\Fbar$ (algebraic closure) & 2 & $F$; algebraic closure & Fixed once and for all so that Galois groups $\GF=\Gal(\Fbar/F)$ and all torsion points have a common ambient field \cite{IUTchI}. \\
+$F_v$ (local field) & 2 & $F$; valuation; completion & The completion of $F$ at $v$; for $v$ nonarch.\ it is a mixed-characteristic local field ($\MLF$), the local stage for theta and log-shells \cite{Hoshi}. \\
+$\lstar=\tfrac{\ell-1}{2}$ & 2 & $\ell$; integer arithmetic & The order of $\FLstar$; counts the nontrivial ``multiplicative'' $\ell$-torsion labels $\{1,\dots,\lstar\}$ \cite{IUTchI}. \\
+$\ldag=\tfrac{\ell+1}{2}$ & 2 & $\ell$; integer arithmetic & The order of $\FLdag$; counts the ``additive''/$\pm$ labels used by the $\Theta^{\pm\mathrm{ell}}$-symmetry \cite{IUTchI}. \\
+$\Zhat(1)$ (cyclotome) & 2 & $\Zhat$; roots of unity $\boldsymbol{\mu}$; Tate twist & The fundamental building block on which every rigidity isomorphism is built; its three non-canonical realizations model IUTT's central difficulty \cite{Hoshi}. \\
+$\Fmod$ (field of moduli) & 3 & number field; $j$-invariant; Galois descent & The minimal field $\mathbb{Q}(j(E_F))$ over which the moduli of $E_F$ live; the Vojta/Szpiro inequality is formulated here so the bound is canonical \cite{IUTchI}. \\
+$K$ ($\ell$-torsion field) & 3 & $F$; elliptic curve $\ell$-torsion; $\GL_2(\Fl)$ & $K=F(E_F[\ell])$, the large Galois extension ($[K:F]\sim\ell^3$) giving the bookkeeping capacity for $\ell$-labels in Hodge theaters \cite{IUTchI}. \\
+$\FLstar=\Fl^{\times}/\{\pm1\}$ & 3 & $\Fl$; unit group; $\lstar$ & The index group for the \emph{multiplicative} ($\Theta^{\times}$) symmetry permuting $\ell$-torsion labels at the level of $K$ \cite{IUTchI}. \\
+$\FLdag=\Fl/\{\pm1\}$ & 3 & $\Fl$; quotient by $\pm1$; $\ldag$ & The index \emph{set} for the \emph{additive} ($\Theta^{\pm\mathrm{ell}}$) symmetry; a quotient set, not a field \cite{IUTchI}. \\
+$p_v$ (residue char.) & 3 & $F_v$; residue field; prime & The residue characteristic at $v$; separates the nonarch.\ primes (where bad reduction and theta live) by their local arithmetic \cite{Hoshi}. \\
+$\Fsol$ (max.\ solvable ext.) & 4 & $\Fmod$; $\Fbar$; solvable Galois extension & The maximal solvable extension of $\Fmod$ in $\Fbar$; isolates the ``solvable core'' reconstructible by absolute (mono-)anabelian geometry \cite{AbsTopIII}. \\
+$K_v$ (local field over $K$) & 4 & $K$; valuation; completion & The completion of $K$ at $v$; the actual local stage at which prime-strips, $\Pi_v$ and the local theta are assembled \cite{IUTchI}. \\
+\end{longtable}
+
+\paragraph{Deepest term I: $\Fsol$ (maximal solvable extension), depth 4.}
+The maximal solvable extension $\Fsol \subseteq \Fbar$ of $\Fmod$ sits one layer
+above three prerequisites. Its base is the \emph{field of moduli} $\Fmod$
+(depth 3): $\Fsol$ is an extension \emph{of $\Fmod$}, so it cannot be understood
+before $\Fmod$ is. The ambient field is the fixed algebraic closure $\Fbar$
+(depth 2), inside which ``maximal solvable'' is taken. The defining adjective is
+\emph{solvable Galois extension}, which reduces to the notion of a finite Galois
+group together with the solvability of its composition series---both depth-1
+facts resting on the depth-0 leaves \emph{group} and \emph{field}. Following the
+chain down: $\Fsol \to \Fmod \to$ number field $\to$ field/$\mathbb{Q}$
+(leaves), while in parallel $\Fmod \to j$-invariant $\to$ elliptic curve $\to$
+field (leaves), and solvability $\to$ group (leaf). The longest of these chains
+has length $4$, fixing $\mathrm{depth}(\Fsol)=4$. IUTT introduces $\Fsol$
+because absolute mono-anabelian reconstruction recovers exactly the solvable
+quotient of the arithmetic fundamental group; the solvable closure is the
+precise field-theoretic shadow of what the Galois group alone can ``see''
+\cite{AbsTopIII}.
+
+\paragraph{Deepest term II: $K_v$ (completion of $K$ at $v$), depth 4.}
+The local field $K_v$ is the completion of $K$ at a valuation $v$. Its immediate
+prerequisites are $K$ (depth 3)---one must first build the $\ell$-torsion field
+$K=F(E_F[\ell])$, whose own chain runs $K \to F$/elliptic-curve $\ell$-torsion
+$\to \GL_2(\Fl)$/field (leaves)---together with the depth-1 notions
+\emph{valuation} and \emph{completion} (the metric-completion of $K$ for the
+$v$-adic absolute value, exactly as $F_v$ completes $F$, cf.\
+\S\ref{sec:local-fields-prereq}). The longest chain therefore passes through $K$
+and has length $4$. The theory needs $K_v$, rather than the smaller $F_v$,
+because the prime-strips, the tempered fundamental group $\Pi_v$ of the local
+covering, and the local theta function are all assembled over the $\ell$-torsion
+field's completions, where the required $\ell$-torsion structure is rational
+\cite{IUTchI}.

@@ -1,0 +1,85 @@
+\subsection{Prime-Strips}
+\label{app:reduce-prime-strips}
+
+A prime-strip is the local bookkeeping unit of inter-universal Teichm\"uller
+theory: a collection of data indexed by a chosen set of valuations
+$\underline{V}$ of the number field, one ``strip'' of data per ``prime.'' The
+single conceptual job that binds this cluster is to package the arithmetic of
+$\Spec(K)\to\Spec(\Fmod)$ \emph{valuation-by-valuation}, so that the global
+$\Theta$-link of \S\ref{sec:theta-link} can be expressed as a poly-isomorphism of
+such strips and the inequality of \S\ref{sec:ineq-to-abc} can be assembled
+locally \cite{IUTchI}. Every term here sits at \textbf{depth $4$--$5$}: the four
+core strips $\Dstrip,\Dstarstrip,\Fstrip,\Fstarstrip$ reduce to depth-$3$ machinery
+(tempered $\pi_1$, the Frobenioid, the \'etale theta function, the
+holomorphic/mono-analytic dichotomy), while the specialized $\Fstarstrip$-variants
+and the global $\Fmodstrip,\Fthtstrip$ strips reduce one further layer to the core
+strips themselves. The depth-$4$ calibration of the strips matches the depth ladder
+entry ``prime-strips D/D$^{\divideontimes}$/F/F$^{\divideontimes}$.''
+
+\begin{longtable}{p{2.7cm} c p{3.8cm} p{5.0cm}}
+\toprule
+\textbf{Term (symbol)} & \textbf{Depth} & \textbf{Reduces to} & \textbf{Why IUTT needs it (motivation)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\Dstrip$ (hol.\ base) & 4 & tempered $\pi_1$ ($\Piv$); Galois category $\Bt(\Piv)^0$; selected vals.\ $\underline{V}$ & The base-level building block: it remembers the full tempered/\'etale covering structure at each prime, i.e.\ the \emph{arithmetic holomorphic} (ring-theoretic) base data needed to reconstruct local geometry \cite{IUTchI}. \\
+$\Dstarstrip$ (mono-an.\ base) & 4 & decomposition group $\Gv$; Galois category $\Bt(\Gv)$; mono-anabelian reconstruction & The mono-analytic shadow of $\Dstrip$: built directly from the abstract topological group $\Gv$ (forgetting ring structure), so that base data can be \emph{shared} across the $\Theta$-link, where holomorphic structure is not preserved \cite{IUTchI}. \\
+$\Fstrip$ (hol.\ Frobenioid) & 4 & Frobenioid; monoid $\cO_{\Fbar_v}^{\rhd}$ with $\Gv$-action; tempered $\pi_1$ ($\Piv$) & Adds the order-conscious multiplicative monoid carrying arithmetic-degree data over the base strip; this is the \emph{Frobenius-like} (value-bearing) layer the $\Theta$-pilot and $q$-pilot are built from \cite{IUTchI}. \\
+$\Fstarstrip$ (mono-an.\ Frobenioid) & 4 & Frobenioid; decomposition group $\Gv$; $\vec{O}^{\times}$; $q$-parameter $\qQ$ & The mono-analytic monoid model $\Gv\curvearrowright\vec{O}^{\times}\!\cdot\qQ^{\mathbb{N}}$ (the mono-analytic counterpart of $\Fstrip$); it carries unit and $q$-power data in a form that survives the $\Theta$-link, making it the standard vehicle for pilot objects \cite{IUTchI}. \\
+$\Fstriptimes$ & 5 & $\Fstarstrip$ (restrict to units); $\vec{O}^{\times}$ & The unit-group portion $\Gv\curvearrowright\vec{O}^{\times}$ alone; isolating units lets the log-link / Kummer theory act on the ``rotating'' part without disturbing the value-group part \cite{IUTchII}. \\
+$\Fstriprhd$ & 5 & $\Fstarstrip$; $\vec{O}^{\rhd}$ (mod roots of unity) & The nonzero-elements monoid $\Gv\curvearrowright\vec{O}^{\rhd}$ mod $\boldsymbol{\mu}$; the multiplicative-monoid variant needed when degree (valuation) data, not just units, must be tracked \cite{IUTchII}. \\
+$\Fstripvectimes$ & 5 & $\Fstarstrip$; $\vec{O}^{\times}$; $\qQ$ & The variant $\Gv\curvearrowright\vec{O}^{\times}\!\cdot\qQ^{\mathbb{N}}$ (units \emph{with} $q$-powers) used in the multiradial decomposition of \cite{IUTchII}, \S4.9. \\
+$\Fstripvec$ & 5 & $\Fstarstrip$; $q$-parameter $\qQ$ & The pure $q$-data variant $\Gv\curvearrowright\qQ^{\mathbb{N}}$, isolating the value-group/$\Theta$-value portion so the multiradial representation of \cite{IUTchIII} can transport it. \\
+$\Fstripdiv$ & 5 & $\Fstarstrip$; $\boldsymbol{\mu}_{2\ell}$; $\qQ$ & The variant $\Gv\curvearrowright\boldsymbol{\mu}_{2\ell}\!\cdot\qQ^{\mathbb{N}}$ retaining the $2\ell$-th roots of unity together with $q$-powers, used in the splitting/processing of \cite{IUTchIII}, \S2.4. \\
+$\Fmodstrip$ ($F_{\mathrm{mod}}$-strip) & 5 & $\Fstarstrip$; field of moduli $\Fmod$; global realified Frobenioid & The \emph{global} strip tied to $\Fmod$ (adding a global realified Frobenioid, the IUTT Arakelov degree): it glues the local strips by the product formula so degrees compare globally \cite{IUTchI}. \\
+$\Fthtstrip$ ($F_{\mathrm{tht}}$-strip) & 5 & $\Fstarstrip$; \'etale theta function $\thetasym$; theta-value monoid & The $\Theta$-side strip carrying the theta-value monoid; it is the source object of the $\Theta$-link, opposite the $q$-side strip, and is itself the strip from which the $\Theta$-pilot is built \cite{IUTchII}. \\
+$\Fstarstrip\bolddot$ (variants) & 5 & $\Fstarstrip$; global realified Frobenioid; $\adeg$ & Any $\Fstarstrip$-strip with a global realified Frobenioid appended, equipping the local monoid data with $\mathbb{R}$-valued arithmetic degrees linked by the product formula \cite{IUTchIII}. \\
+$\ell$-torsion labels & 4 & $\FLdag$- / $\FLstar$-symmetry; cusps of $\XK,\CK$; $\Fl$ & The labeling scheme that organizes strips inside a Hodge theater by $\ell$-torsion points, so the additive (geometric) and multiplicative (arithmetic) indexings can be glued \cite{IUTchI}. \\
+hol.\ vs mono-an.\ base data & 4 & (mono-)anabelian reconstruction; abstract topological group $\Gv$; forgetting ring/scheme structure (mono-analyticization) & The distinction between ring-theoretic ($\hol$) and group-theoretic ($\mono$) data; mono-analyticization is what permits objects on opposite sides of the $\Theta$-link to be compared at all \cite{Alien}. \\
+\end{longtable}
+
+\paragraph{The deepest terms: the $\Fstarstrip$-variants ($\Fstriptimes,\Fstripvec,\Fstripdiv$).}
+These specialized strips are depth $5$ because they reduce \emph{to the
+$\Fstarstrip$-prime-strip itself} (depth $4$) by selecting a sub-monoid of its model
+$\Gv\curvearrowright\vec{O}^{\times}\!\cdot\qQ^{\mathbb{N}}$. The immediate prerequisite,
+$\Fstarstrip$, sits one layer below because a variant is literally a piece of it:
+$\Fstriptimes$ keeps only the unit group $\vec{O}^{\times}$, $\Fstripvec$ keeps only
+the value powers $\qQ^{\mathbb{N}}$, and $\Fstripdiv$ keeps the $2\ell$-torsion
+$\boldsymbol{\mu}_{2\ell}$ with the value powers. Following the chain down: the four
+core strips $\Dstrip,\Dstarstrip,\Fstrip,\Fstarstrip$ form a single depth-$4$ layer
+(the ladder bundles them together), each reducing to the depth-$3$ machinery directly
+below it. Thus $\Fstarstrip$ (4) reduces to the notion of a \emph{Frobenioid} (3), the
+decomposition group $\Gv$ (2), the units $\vec{O}^{\times}$, and the $q$-parameter $\qQ$
+(2); $\Fstrip$ (4) reduces to a \emph{Frobenioid} (3), the multiplicative monoid
+$\cO_{\Fbar_v}^{\rhd}$ with $\Gv$-action, and the \emph{tempered fundamental group}
+$\Piv$ (3); and $\Dstrip$ (4) reduces to $\Piv$ (3) and the associated Galois category
+$\Bt(\Piv)^0$. (The relations $\Fstrip\!\rightsquigarrow\!\Fstarstrip$ and
+$\Dstrip\!\rightsquigarrow\!\Dstarstrip$ are mono-analyticizations \emph{within} this
+depth-$4$ layer, not strict prerequisites that would raise the depth.) From there the
+chain reaches depth-$2$ leaves (tempered $\pi_1$
+unwinds through \'etale $\pi_1$, decomposition/inertia, local fields) and finally the
+depth-$0$ Wikipedia leaves: \emph{group}, \emph{monoid}, \emph{field}, \emph{prime},
+$\Fl$, $\mathbb{Z}/n\mathbb{Z}$, and \emph{topological space}. The theory introduces
+these variants because the multiradial algorithms of \cite{IUTchII}, \S4.9 and
+\cite{IUTchIII}, \S2.4 must transport the unit part, the value part, and the
+torsion part \emph{separately}: only by splitting the full monoid into these
+sub-strips can the $\Theta$-link be made compatible with the three indeterminacies.
+
+\paragraph{$\Dstarstrip$ and holomorphic-vs-mono-analytic base data.}
+The $\Dstarstrip$-strip (depth $4$) is the mono-analytic counterpart of $\Dstrip$,
+sitting in the same depth-$4$ layer. Rather than being built \emph{on top of}
+$\Dstrip$, it is constructed directly from the abstract topological group $\Gv$
+(depth $2$): $\Dstarstrip_v$ is the Galois category $\Bt(\Gv)$ of finite continuous
+$\Gv$-sets. The passage $\Dstrip\!\rightsquigarrow\!\Dstarstrip$ is the
+\emph{mono-analyticization}, which discards the ring/scheme (holomorphic, $\hol$)
+structure and keeps only $\Gv$ (the mono-analytic, $\mono$, datum); this is a relation
+within the depth-$4$ layer, not a strict prerequisite. The depth-$4$ calibration comes
+instead from (mono-)anabelian reconstruction (3) --- the fact that
+a group like $\Piv$ or $\Gv$ already determines the geometry it came from. That
+reconstruction reduces through cyclotomic rigidity and tempered/\'etale $\pi_1$
+(depth $3$/$2$) down to the depth-$0$ leaves \emph{group}, \emph{field}, and
+\emph{topological space}. IUTT needs the $\hol$/$\mono$ split because the
+$\Theta$-link does \emph{not} preserve ring structure; only mono-analytic data
+($\Dstarstrip$, $\Fstarstrip$) can serve as the shared ``coric'' coordinate system
+across the link, which is the central design principle described in \cite{Alien}.

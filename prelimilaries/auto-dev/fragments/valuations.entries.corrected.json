@@ -1,0 +1,108 @@
+[
+ {
+  "term": "V(F) (all valuations)",
+  "symbol": "$V(F)$",
+  "depth": 2,
+  "reduces_to": [
+   "number field F",
+   "valuation / place of a field"
+  ],
+  "plain_def": "The set of all valuations (places) of the number field F, comprising both the nonarchimedean (p-adic) and archimedean places.",
+  "motivation": "It is the universe of local data from which every later local structure in IUTT (prime-strips, local Galois groups, monoids) is drawn; one must name all places before sorting them into analytic versus p-adic strata.",
+  "source": "IUTchI",
+  "cluster": "valuations"
+ },
+ {
+  "term": "V^non (nonarchimedean valuations)",
+  "symbol": "$\\Vnon$",
+  "depth": 3,
+  "reduces_to": [
+   "V(F)",
+   "nonarchimedean absolute value / p-adic completion"
+  ],
+  "plain_def": "The subset of V(F) consisting of nonarchimedean (p-adic) places, whose completions are mixed-characteristic local fields (MLF).",
+  "motivation": "These are the places carrying Tate curves, q-parameters and tempered fundamental groups, i.e. where the etale theta function and the Theta-link actually operate.",
+  "source": "IUTchI",
+  "cluster": "valuations"
+ },
+ {
+  "term": "V^arc (archimedean valuations)",
+  "symbol": "$\\Varc$",
+  "depth": 3,
+  "reduces_to": [
+   "V(F)",
+   "archimedean absolute value / complex archimedean field (CAF)"
+  ],
+  "plain_def": "The subset of V(F) consisting of archimedean places, whose completions are complex archimedean fields.",
+  "motivation": "These places carry the angular/log-volume analytic data and must be tracked separately because no scheme-theoretic completion exists there, unlike at the nonarchimedean places.",
+  "source": "IUTchI",
+  "cluster": "valuations"
+ },
+ {
+  "term": "V_mod (valuations of the field of moduli)",
+  "symbol": "$\\Vmod$",
+  "depth": 4,
+  "reduces_to": [
+   "field of moduli F_mod",
+   "the V(-) all-valuations operation on a field"
+  ],
+  "plain_def": "The set V(F_mod) of all places of the field of moduli F_mod of E_F, the canonical minimal field of definition of the curve.",
+  "motivation": "Indexing the global construction by places of F_mod rather than of the auxiliary field K makes it canonical and independent of the arbitrary choice of K.",
+  "source": "IUTchI",
+  "cluster": "valuations"
+ },
+ {
+  "term": "V_mod^bad (selected bad places of F_mod)",
+  "symbol": "$\\Vmod^{\\mathrm{bad}}$",
+  "depth": 5,
+  "reduces_to": [
+   "V_mod",
+   "bad multiplicative reduction / Tate curve q-parameter"
+  ],
+  "plain_def": "A nonempty chosen set of nonarchimedean places of F_mod, of odd residue characteristic, at which E_F has bad multiplicative reduction (is a Tate curve).",
+  "motivation": "Selecting a nonempty subset (not all bad places) is precisely where the Theta-link is switched on; nonemptiness guarantees a q-parameter exists, giving the theory its 'teeth' (Warning warn:Vbad-nonempty).",
+  "source": "IUTchI",
+  "cluster": "valuations"
+ },
+ {
+  "term": "underline V (section of V(K) onto V_mod)",
+  "symbol": "$\\underline{V}$",
+  "depth": 5,
+  "reduces_to": [
+   "V(K)",
+   "V_mod",
+   "section of a surjection of valuation sets"
+  ],
+  "plain_def": "A subset of V(K) chosen so that the inclusion F-subset-K induces a bijection underline V -> V_mod, i.e. a section of the surjection V(K) onto V_mod (one place of K above each place of F_mod).",
+  "motivation": "It is the global bookkeeping device pinning down exactly which local copy of each datum is used; it makes the global index set a canonical set of representatives over V_mod.",
+  "source": "IUTchI",
+  "cluster": "valuations"
+ },
+ {
+  "term": "V^bad (bad places of underline V)",
+  "symbol": "$\\Vbad$",
+  "depth": 6,
+  "reduces_to": [
+   "underline V",
+   "V_mod^bad",
+   "fibre product V_mod^bad x_{V_mod} underline V"
+  ],
+  "plain_def": "The pullback V_mod^bad x_{V_mod} underline V, contained in underline V: the places of underline V lying over the selected bad locus.",
+  "motivation": "At these places one must use tempered fundamental groups and the l-th root of the theta function (covering X_v-bar), which produce the Theta-pilot object that is the source of the Theta-link.",
+  "source": "IUTchI",
+  "cluster": "valuations"
+ },
+ {
+  "term": "V^good (good places of underline V)",
+  "symbol": "$\\Vgood$",
+  "depth": 7,
+  "reduces_to": [
+   "underline V",
+   "V^bad (set complement)"
+  ],
+  "plain_def": "The complement underline V minus V^bad: the places of underline V not over the selected bad locus.",
+  "motivation": "At these places no q-parameter exists, so ordinary finite etale coverings X_v-tilde of degree l suffice; this confines the heavy tempered/theta machinery to the nonempty bad locus V^bad.",
+  "source": "IUTchI",
+  "cluster": "valuations"
+ }
+]

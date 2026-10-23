@@ -1,0 +1,28 @@
+% =====================================================================
+%  FRAGMENT TEMPLATE — copy this STRUCTURE exactly.
+%  Produce ONLY this content. Do NOT emit \documentclass, \begin{document},
+%  \newcommand, \usepackage, \section, or \part. Subsection-level only.
+% =====================================================================
+\subsection{CLUSTER TITLE HERE}
+\label{app:reduce-KEY}
+
+One intro paragraph (plain prose, motivation-first): the single conceptual job
+that binds the terms in this cluster, and the depth range they span. Reference
+the relevant body section with \ref{...} where useful (e.g. \S\ref{sec:initial-theta}).
+
+\begin{longtable}{p{2.7cm} c p{3.8cm} p{5.0cm}}
+\toprule
+\textbf{Term (symbol)} & \textbf{Depth} & \textbf{Reduces to} & \textbf{Why IUTT needs it (motivation)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\Fmod$ (field of moduli) & 3 & number field $\to$ field; Galois descent & The minimal field over which the curve's moduli live; working over $\Fmod$ makes the construction canonical rather than tied to an arbitrary choice of $K$ \cite{IUTchI}. \\
+% ... one row per term in the cluster ...
+\end{longtable}
+
+\paragraph{Deepest term in this cluster.}
+For the 1--2 highest-depth terms, expand the reduction chain in words: name each
+immediate prerequisite, say why it sits one layer below the term, and follow the
+chain down to its depth-0 Wikipedia leaves. End by citing the reference that
+motivates the term (why the theory introduces it at all).

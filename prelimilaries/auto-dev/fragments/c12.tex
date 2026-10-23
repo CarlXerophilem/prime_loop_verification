@@ -1,0 +1,165 @@
+\providecommand{\HT}{\mathcal{HT}}
+\subsection*{C.12\quad Worked reductions: the deepest objects drawn as trees}
+\addcontentsline{toc}{subsection}{C.12\quad Worked reductions (the deepest objects)}
+\label{app:reduce-worked}
+
+The four objects that sit at the top of the reduction tree (Figure~\ref{fig:depth-ladder})---the $\Theta$-link, the log-theta-lattice, the multiradial representation, and the three indeterminacies---are exactly the ones a newcomer finds most forbidding. Here each is drawn as an explicit reduction tree: the object is the leftmost node, every arrow points to an \emph{immediate} prerequisite, and following the arrows rightward terminates, in finitely many steps, at depth-$0$ Wikipedia leaves. The badge $[d{=}n]$ on each node is its depth; the longest root-to-leaf path is the chain that fixes the object's depth. Minor branches whose own reduction is tabulated above are stopped early and marked ``(see table).''
+
+\paragraph{The $\Theta$-link.} The $\Theta$-link is the central, genuinely \emph{inter-universal} move of IUTT: a full poly-isomorphism of $\Fstarstrip$-prime-strips between two $\Theta^{\pm\mathrm{ell}}\NF$-Hodge theaters that identifies the theta-values $\thetavec$ of the domain with the $q$-parameters $\qQ$ of the codomain (\S\ref{sec:theta-link}). Because this identification is incompatible with the \emph{additive} structure of the two ring-theoretic sides, it can be realized by no scheme morphism---which is exactly why an anabelian glue is needed. Its depth $7$ is fixed by the longest reduction path, which runs through the Hodge-theater branch rather than the pilot objects: $\Theta$-link\,$(7)\to\HTellNF$\,$(6)\to\Theta^{\pm\mathrm{ell}}$-HT\,$(5)\to\Dstrip$-prime-strip\,$(4)\to$ tempered $\pi_1$\,$(3)\to$ once-punctured elliptic curve $\XF$\,$(2)\to$ elliptic curve $\EF$\,$(1)\to$ field\,$(0)$---a chain of length $7$. Its motivation is the height bound itself: the log-volume comparison $-|\log q|\le-|\log\Theta|$ across this link is what carries the $j^2$ Teichm\"uller dilation between universes and yields $abc$.
+
+\begin{figure}[h!]\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\scriptsize, draw, rounded corners, inner sep=2.2pt, anchor=west}, edge/.style={draw, -{Stealth[length=4pt]}, gray!65}]
+  \node[fill=red!12] (n0) at (0.0mm,0.0mm) {$\Theta$-link $\HT \overset{\Theta}{\dashrightarrow} \HT'$\,{\tiny[$d{=}7$]}};
+  \node[fill=orange!14] (n1) at (33.0mm,-6.6mm) {$\mathcal{HT}^{\Theta\pm\mathrm{ell}}\mathrm{NF}$\,{\tiny[$d{=}6$]}};
+  \node[fill=orange!8] (n2) at (66.0mm,-13.2mm) {$\mathcal{HT}^{\Theta\pm\mathrm{ell}}$\,{\tiny[$d{=}5$]}};
+  \node[fill=yellow!18] (n3) at (99.0mm,-19.8mm) {$\mathbf{D}$-prime-strip\,{\tiny[$d{=}4$]}};
+  \node[fill=green!14] (n4) at (132.0mm,-26.4mm) {$\pi_1^{\mathrm{tp}}$\,{\tiny[$d{=}3$]}};
+  \node[fill=teal!14] (n5) at (165.0mm,-33.0mm) {$X_F = E_F \setminus \{O\}$\,{\tiny[$d{=}2$]}};
+  \node[fill=blue!12] (n6) at (198.0mm,-39.6mm) {$E_F$\,{\tiny[$d{=}1$]}};
+  \node[fill=black!6] (n7) at (231.0mm,-46.2mm) {field\,{\tiny[$d{=}0$]}};
+  \node[fill=orange!8] (n8) at (66.0mm,-52.8mm) {$\mathcal{HT}^{\mathrm{NF}}$ (see table)\,{\tiny[$d{=}5$]}};
+  \node[fill=orange!8] (n9) at (33.0mm,-59.4mm) {$\underline{\underline{\Theta}}$\,{\tiny[$d{=}5$]}};
+  \node[fill=yellow!18] (n10) at (66.0mm,-66.0mm) {$\{\underline q_v^{\,j^2}\}$ (see table)\,{\tiny[$d{=}4$]}};
+  \node[fill=yellow!18] (n11) at (66.0mm,-72.6mm) {$\vec{\boldsymbol{\Theta}}_v$ (see table)\,{\tiny[$d{=}4$]}};
+  \node[fill=orange!8] (n12) at (33.0mm,-79.2mm) {$\underline{\underline{q}}$\,{\tiny[$d{=}5$]}};
+  \node[fill=yellow!18] (n13) at (66.0mm,-85.8mm) {$\mathbf{F}^{\divideontimes}$ (see table)\,{\tiny[$d{=}4$]}};
+  \node[fill=orange!8] (n14) at (33.0mm,-92.4mm) {full poly-iso $\rightrightarrows$ (see table)\,{\tiny[$d{=}5$]}};
+  \node[fill=yellow!18] (n15) at (33.0mm,-99.0mm) {mutually alien copies (see table)\,{\tiny[$d{=}4$]}};
+  \draw[edge] (n0.south) |- (n1.west);
+  \draw[edge] (n1.south) |- (n2.west);
+  \draw[edge] (n2.south) |- (n3.west);
+  \draw[edge] (n3.south) |- (n4.west);
+  \draw[edge] (n4.south) |- (n5.west);
+  \draw[edge] (n5.south) |- (n6.west);
+  \draw[edge] (n6.south) |- (n7.west);
+  \draw[edge] (n1.south) |- (n8.west);
+  \draw[edge] (n0.south) |- (n9.west);
+  \draw[edge] (n9.south) |- (n10.west);
+  \draw[edge] (n9.south) |- (n11.west);
+  \draw[edge] (n0.south) |- (n12.west);
+  \draw[edge] (n12.south) |- (n13.west);
+  \draw[edge] (n0.south) |- (n14.west);
+  \draw[edge] (n0.south) |- (n15.west);
+\end{tikzpicture}}
+\caption{Reduction tree for The $\Theta$-link. Leftmost node is the object; arrows point to immediate prerequisites; rightmost nodes are depth-$0$ leaves. (16 nodes.)}
+\label{fig:tree-theta-link}
+\end{figure}
+
+\paragraph{The log-theta-lattice.} The log-theta-lattice is the non-commutative $\mathbb{Z}\times\mathbb{Z}$ grid of Hodge theaters whose horizontal edges are $\Theta$-links (dilating value groups) and whose vertical edges are log-links (rotating the additive and multiplicative dimensions through the $p$-adic logarithm) (\S\ref{sec:log-theta-lattice}). Its non-commutativity, $\Theta\circ\log\neq\log\circ\Theta$, is precisely what endows the coric log-shell $\Ish$ with information-bearing rigidity; the whole grid is the arithmetic analogue of the canonical lifting and its canonical Frobenius action in $p$-adic Teichm\"uller theory. The depth-fixing path is log-theta-lattice\,$(7)\to\HTellNF$\,$(6)\to\Theta^{\pm\mathrm{ell}}$-HT\,$(5)\to\Dstrip$-prime-strip\,$(4)\to$ tempered $\pi_1$\,$(3)\to$ \'etale $\pi_1$\,$(2)\to$ \'etale covering\,$(1)\to$ topological space\,$(0)$. It is introduced because the comparison behind $abc$ needs a \emph{two-dimensional} arena in which the universe-deforming $\Theta$-dilation can be measured against the fixed coric container produced by iterating the log-link---something no one-dimensional Frobenius chain can supply.
+
+\begin{figure}[h!]\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\scriptsize, draw, rounded corners, inner sep=2.2pt, anchor=west}, edge/.style={draw, -{Stealth[length=4pt]}, gray!65}]
+  \node[fill=red!12] (n0) at (0.0mm,0.0mm) {$\{{}^{(n,m)}\mathcal{HT}\}_{(n,m)\in\mathbb{Z}^2}$\,{\tiny[$d{=}7$]}};
+  \node[fill=orange!14] (n1) at (33.0mm,-6.6mm) {$\mathcal{HT}^{\Theta\pm\mathrm{ell}}\mathrm{NF}$\,{\tiny[$d{=}6$]}};
+  \node[fill=orange!8] (n2) at (66.0mm,-13.2mm) {$\mathcal{HT}^{\Theta\pm\mathrm{ell}}$\,{\tiny[$d{=}5$]}};
+  \node[fill=yellow!18] (n3) at (99.0mm,-19.8mm) {$\mathbf{D}$\,{\tiny[$d{=}4$]}};
+  \node[fill=green!14] (n4) at (132.0mm,-26.4mm) {$\Pi_v^{\mathrm{tp}}$\,{\tiny[$d{=}3$]}};
+  \node[fill=teal!14] (n5) at (165.0mm,-33.0mm) {$\pi_1^{\mathrm{et}}$\,{\tiny[$d{=}2$]}};
+  \node[fill=blue!12] (n6) at (198.0mm,-39.6mm) {finite etale $Y\to X$\,{\tiny[$d{=}1$]}};
+  \node[fill=black!6] (n7) at (231.0mm,-46.2mm) {topological space\,{\tiny[$d{=}0$]}};
+  \node[fill=orange!8] (n8) at (66.0mm,-52.8mm) {$\mathcal{HT}^{\mathrm{NF}}$\,{\tiny[$d{=}5$]}};
+  \node[fill=orange!8] (n9) at (33.0mm,-59.4mm) {$\overset{\log}{\dashrightarrow}$\,{\tiny[$d{=}5$]}};
+  \node[fill=teal!14] (n10) at (66.0mm,-66.0mm) {$\log_v:\mathcal{O}_{K_v}^{\times}\to K_v$\,{\tiny[$d{=}2$]}};
+  \node[fill=yellow!18] (n11) at (66.0mm,-72.6mm) {$\mathbf{F}$\,{\tiny[$d{=}4$]}};
+  \node[fill=orange!8] (n12) at (33.0mm,-79.2mm) {log-shell $\mathcal{I}_v$\,{\tiny[$d{=}5$]}};
+  \node[fill=green!14] (n13) at (66.0mm,-85.8mm) {$\Pi\rightsquigarrow$ scheme\,{\tiny[$d{=}3$]}};
+  \draw[edge] (n0.south) |- (n1.west);
+  \draw[edge] (n1.south) |- (n2.west);
+  \draw[edge] (n2.south) |- (n3.west);
+  \draw[edge] (n3.south) |- (n4.west);
+  \draw[edge] (n4.south) |- (n5.west);
+  \draw[edge] (n5.south) |- (n6.west);
+  \draw[edge] (n6.south) |- (n7.west);
+  \draw[edge] (n1.south) |- (n8.west);
+  \draw[edge] (n0.south) |- (n9.west);
+  \draw[edge] (n9.south) |- (n10.west);
+  \draw[edge] (n9.south) |- (n11.west);
+  \draw[edge] (n0.south) |- (n12.west);
+  \draw[edge] (n12.south) |- (n13.west);
+\end{tikzpicture}}
+\caption{Reduction tree for The log-theta-lattice. Leftmost node is the object; arrows point to immediate prerequisites; rightmost nodes are depth-$0$ leaves. (14 nodes.)}
+\label{fig:tree-logtheta}
+\end{figure}
+
+\paragraph{The multiradial representation.} The multiradial representation (IUTT III, Theorem~3.11) is the parallel-transport mechanism that re-expresses the $j^2$-dilated $\Theta$-pilot of the $(0,0)$-theater inside the choice-independent coric log-shell, in a form simultaneously valid for \emph{every} identification of the mono-analytic cores (\S\ref{sec:indeterminacies}). The chain fixing its depth descends through that coric base: multiradial\,$(7)\to$ mono-analytic core $\Dstarstrip$\,$(6)\to$ full poly-isomorphism\,$(5)\to$ poly-isomorphism\,$(4)\to$ poly-morphism\,$(3)\to$ isomorph\,$(2)\to$ category/functor\,$(1)\to$ set\,$(0)$. Its two genuine co-apex dependencies---the log-theta-lattice and the three indeterminacies, both depth $7$---are mutually circular with it at the very top of the ladder, so in the tree each is entered through its strictly lower depth-$6$ gateway, preserving the strict depth-decrease. It exists so the dilated $\Theta$-pilot can be compared with the $q$-pilot up to three controlled, volume-bounded indeterminacies---the comparison whose log-volume gives $-|\log q|\le-|\log\Theta|$ and hence $abc$.
+
+\begin{figure}[h!]\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\scriptsize, draw, rounded corners, inner sep=2.2pt, anchor=west}, edge/.style={draw, -{Stealth[length=4pt]}, gray!65}]
+  \node[fill=red!12] (n0) at (0.0mm,0.0mm) {multiradial rep. (IUTT III, Thm. 3.11)\,{\tiny[$d{=}7$]}};
+  \node[fill=orange!14] (n1) at (33.0mm,-6.6mm) {$\mathbf{D}^{\divideontimes}_{>}$\,{\tiny[$d{=}6$]}};
+  \node[fill=orange!8] (n2) at (66.0mm,-13.2mm) {$A\rightrightarrows B$ (all isos)\,{\tiny[$d{=}5$]}};
+  \node[fill=yellow!18] (n3) at (99.0mm,-19.8mm) {$A\rightrightarrows B$\,{\tiny[$d{=}4$]}};
+  \node[fill=green!14] (n4) at (132.0mm,-26.4mm) {$A\to B$ as a set of maps\,{\tiny[$d{=}3$]}};
+  \node[fill=teal!14] (n5) at (165.0mm,-33.0mm) {isomorph\,{\tiny[$d{=}2$]}};
+  \node[fill=blue!12] (n6) at (198.0mm,-39.6mm) {$\mathrm{Hom}(A,B)$\,{\tiny[$d{=}1$]}};
+  \node[fill=black!6] (n7) at (231.0mm,-46.2mm) {set\,{\tiny[$d{=}0$]}};
+  \node[fill=yellow!18] (n8) at (66.0mm,-52.8mm) {$\mathbf{D}^{\divideontimes}$\,{\tiny[$d{=}4$]}};
+  \node[fill=orange!8] (n9) at (33.0mm,-59.4mm) {log-shell $\mathcal{I}_v$\,{\tiny[$d{=}5$]}};
+  \node[fill=teal!14] (n10) at (66.0mm,-66.0mm) {$\log_v:\mathcal{O}_{K_v}^{\times}\to K_v$\,{\tiny[$d{=}2$]}};
+  \node[fill=green!14] (n11) at (66.0mm,-72.6mm) {$\Pi\rightsquigarrow$ scheme\,{\tiny[$d{=}3$]}};
+  \node[fill=orange!8] (n12) at (33.0mm,-79.2mm) {$\underline{\underline{\Theta}}$ (see table)\,{\tiny[$d{=}5$]}};
+  \node[fill=orange!14] (n13) at (33.0mm,-85.8mm) {$\mathcal{O}^{\times}\curvearrowright\mathcal{I}_v$\,{\tiny[$d{=}6$]}};
+  \node[fill=orange!14] (n14) at (33.0mm,-92.4mm) {$\cdots\overset{\Theta}{\dashrightarrow}\mathcal{HT}\overset{\Theta}{\dashrightarrow}\cdots$\,{\tiny[$d{=}6$]}};
+  \draw[edge] (n0.south) |- (n1.west);
+  \draw[edge] (n1.south) |- (n2.west);
+  \draw[edge] (n2.south) |- (n3.west);
+  \draw[edge] (n3.south) |- (n4.west);
+  \draw[edge] (n4.south) |- (n5.west);
+  \draw[edge] (n5.south) |- (n6.west);
+  \draw[edge] (n6.south) |- (n7.west);
+  \draw[edge] (n1.south) |- (n8.west);
+  \draw[edge] (n0.south) |- (n9.west);
+  \draw[edge] (n9.south) |- (n10.west);
+  \draw[edge] (n9.south) |- (n11.west);
+  \draw[edge] (n0.south) |- (n12.west);
+  \draw[edge] (n0.south) |- (n13.west);
+  \draw[edge] (n0.south) |- (n14.west);
+\end{tikzpicture}}
+\caption{Reduction tree for The multiradial representation. Leftmost node is the object; arrows point to immediate prerequisites; rightmost nodes are depth-$0$ leaves. (15 nodes.)}
+\label{fig:tree-multiradial}
+\end{figure}
+
+\paragraph{The three indeterminacies.} The three indeterminacies $\Ind{1}$, $\Ind{2}$, $\Ind{3}$ are the controlled, compact actions on the coric log-shell that the multiradial representation is built to tolerate (\S\ref{sec:indeterminacies}): $\Ind{1}$ the discrete \'etale-like rotations carried by the label and symmetry groups ($\FLstar$, $\{\pm1\}$, $\Aut(\Gv)$); $\Ind{2}$ the $\cOtimes$-blurring acting on the log-shell $\Ish$; and $\Ind{3}$ the log-Kummer upper-semi-compatibility that enlarges to the compact hull through the log-link. Structurally they are pinned to the depth-$6$ mono-analytic core---the choice-independent canvas on which they act---giving the depth-fixing path indeterminacies\,$(7)\to$ mono-analytic core\,$(6)\to$ full poly-isomorphism\,$(5)\to$ poly-isomorphism\,$(4)\to$ poly-morphism\,$(3)\to$ isomorph\,$(2)\to$ category/functor\,$(1)\to$ set\,$(0)$. They are introduced as the exact, quantified \emph{price} of comparing mutually alien arithmetic universes: each is volume-bounded, which is what lets the comparison absorb the $j^2$ inflation of the $\Theta$-pilot without becoming vacuous, and so yields the inequality behind $abc$.
+
+\begin{figure}[h!]\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\scriptsize, draw, rounded corners, inner sep=2.2pt, anchor=west}, edge/.style={draw, -{Stealth[length=4pt]}, gray!65}]
+  \node[fill=red!12] (n0) at (0.0mm,0.0mm) {$(\mathrm{Ind1}),(\mathrm{Ind2}),(\mathrm{Ind3})$\,{\tiny[$d{=}7$]}};
+  \node[fill=orange!14] (n1) at (33.0mm,-6.6mm) {$\mathbf{D}^{\divideontimes}_{>}$\,{\tiny[$d{=}6$]}};
+  \node[fill=orange!8] (n2) at (66.0mm,-13.2mm) {$A\rightrightarrows B$ (all isos)\,{\tiny[$d{=}5$]}};
+  \node[fill=yellow!18] (n3) at (99.0mm,-19.8mm) {$A\rightrightarrows B$\,{\tiny[$d{=}4$]}};
+  \node[fill=green!14] (n4) at (132.0mm,-26.4mm) {$A\to B$ as a set of maps\,{\tiny[$d{=}3$]}};
+  \node[fill=teal!14] (n5) at (165.0mm,-33.0mm) {isomorph\,{\tiny[$d{=}2$]}};
+  \node[fill=blue!12] (n6) at (198.0mm,-39.6mm) {$\mathrm{Hom}(A,B)$\,{\tiny[$d{=}1$]}};
+  \node[fill=black!6] (n7) at (231.0mm,-46.2mm) {set\,{\tiny[$d{=}0$]}};
+  \node[fill=yellow!18] (n8) at (66.0mm,-52.8mm) {$\mathbf{D}^{\divideontimes}$\,{\tiny[$d{=}4$]}};
+  \node[fill=yellow!18] (n9) at (33.0mm,-59.4mm) {$\mathbb{F}_{\ell}^{\divideontimes},\,\{\pm1\},\,\mathrm{Aut}(G_v)$\,{\tiny[$d{=}4$]}};
+  \node[fill=green!14] (n10) at (66.0mm,-66.0mm) {$\mathbb{F}_{\ell}^{\divideontimes}$\,{\tiny[$d{=}3$]}};
+  \node[fill=orange!14] (n11) at (33.0mm,-72.6mm) {$\mathcal{O}^{\times}\curvearrowright\mathcal{I}_v$\,{\tiny[$d{=}6$]}};
+  \node[fill=orange!8] (n12) at (66.0mm,-79.2mm) {log-shell $\mathcal{I}_v$\,{\tiny[$d{=}5$]}};
+  \node[fill=teal!14] (n13) at (99.0mm,-85.8mm) {$\mathcal{O}^{\times}$\,{\tiny[$d{=}2$]}};
+  \node[fill=orange!14] (n14) at (33.0mm,-92.4mm) {log-link $\overset{\log}{\dashrightarrow}$ vs. Kummer\,{\tiny[$d{=}6$]}};
+  \node[fill=orange!8] (n15) at (66.0mm,-99.0mm) {$\overset{\log}{\dashrightarrow}$\,{\tiny[$d{=}5$]}};
+  \draw[edge] (n0.south) |- (n1.west);
+  \draw[edge] (n1.south) |- (n2.west);
+  \draw[edge] (n2.south) |- (n3.west);
+  \draw[edge] (n3.south) |- (n4.west);
+  \draw[edge] (n4.south) |- (n5.west);
+  \draw[edge] (n5.south) |- (n6.west);
+  \draw[edge] (n6.south) |- (n7.west);
+  \draw[edge] (n1.south) |- (n8.west);
+  \draw[edge] (n0.south) |- (n9.west);
+  \draw[edge] (n9.south) |- (n10.west);
+  \draw[edge] (n0.south) |- (n11.west);
+  \draw[edge] (n11.south) |- (n12.west);
+  \draw[edge] (n12.south) |- (n13.west);
+  \draw[edge] (n0.south) |- (n14.west);
+  \draw[edge] (n14.south) |- (n15.west);
+\end{tikzpicture}}
+\caption{Reduction tree for The three indeterminacies. Leftmost node is the object; arrows point to immediate prerequisites; rightmost nodes are depth-$0$ leaves. (16 nodes.)}
+\label{fig:tree-ind}
+\end{figure}
+

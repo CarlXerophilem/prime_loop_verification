@@ -1,0 +1,11 @@
+{
+  "governance": "wall-clock proxy (account usage is not machine-readable; see auto-dev references/governance.md)",
+  "session_target_hours": 5,
+  "warn_at_hours": 3.5,
+  "shed_at_hours": 4.25,
+  "hard_stop_hours": 5,
+  "max_iterations": 8,
+  "kb_disk_cap_gib": 1,
+  "kb_root": "D:/MATHs/IUTT/prelimilaries/auto-dev/kb",
+  "notes": "max_usage=1 GiB from the launch prompt is interpreted as the autoarxiv KB on-disk cap, enforced before/after each expand. Token/account budget is governed by wall-clock + a human /usage reading relayed at next launch."
+}

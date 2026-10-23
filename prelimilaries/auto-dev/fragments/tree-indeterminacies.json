@@ -1,0 +1,107 @@
+{
+  "name": "the three indeterminacies (Ind1, Ind2, Ind3)",
+  "sym": "(\\mathrm{Ind1}),(\\mathrm{Ind2}),(\\mathrm{Ind3})",
+  "depth": 7,
+  "children": [
+    {
+      "name": "mono-analytic core (coric data the actions act on)",
+      "sym": "$\\mathbf{D}^{\\divideontimes}_{>}$",
+      "depth": 6,
+      "children": [
+        {
+          "name": "full poly-isomorphism (coric identification across theaters)",
+          "sym": "$A\\rightrightarrows B$ (all isos)",
+          "depth": 5,
+          "children": [
+            {
+              "name": "poly-isomorphism",
+              "sym": "$A\\rightrightarrows B$",
+              "depth": 4,
+              "children": [
+                {
+                  "name": "poly-morphism (A => B)",
+                  "sym": "$A\\to B$ as a set of maps",
+                  "depth": 3,
+                  "children": [
+                    {
+                      "name": "isomorph",
+                      "sym": "isomorph",
+                      "depth": 2,
+                      "children": [
+                        {
+                          "name": "category / functor (Hom-set, object, morphism)",
+                          "sym": "$\\mathrm{Hom}(A,B)$",
+                          "depth": 1,
+                          "children": [
+                            {
+                              "name": "set",
+                              "sym": "set",
+                              "depth": 0,
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "D*-prime-strip (mono-analytic base data) (see table)",
+          "sym": "$\\mathbf{D}^{\\divideontimes}$",
+          "depth": 4,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Ind1 carrier: relabeling / symmetry groups on the log-shell",
+      "sym": "$\\mathbb{F}_{\\ell}^{\\divideontimes},\\,\\{\\pm1\\},\\,\\mathrm{Aut}(G_v)$",
+      "depth": 4,
+      "children": [
+        {
+          "name": "F_ell^star = F_l^x / {+-1} (see table)",
+          "sym": "$\\mathbb{F}_{\\ell}^{\\divideontimes}$",
+          "depth": 3,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Ind2 carrier: O^times-action (unit blurring) on the log-shell I_v",
+      "sym": "$\\mathcal{O}^{\\times}\\curvearrowright\\mathcal{I}_v$",
+      "depth": 6,
+      "children": [
+        {
+          "name": "log-shell I_v (coric container) (see table)",
+          "sym": "log-shell $\\mathcal{I}_v$",
+          "depth": 5,
+          "children": [
+            {
+              "name": "O^times (units) (see table)",
+              "sym": "$\\mathcal{O}^{\\times}$",
+              "depth": 2,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ind3 carrier: log-Kummer upper-semicompatibility (compact hull)",
+      "sym": "log-link $\\overset{\\log}{\\dashrightarrow}$ vs. Kummer",
+      "depth": 6,
+      "children": [
+        {
+          "name": "the log-link (see table)",
+          "sym": "$\\overset{\\log}{\\dashrightarrow}$",
+          "depth": 5,
+          "children": []
+        }
+      ]
+    }
+  ]
+}

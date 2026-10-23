@@ -1,0 +1,182 @@
+[
+ {
+  "term": "D-prime-strip (holomorphic base data)",
+  "symbol": "\\Dstrip",
+  "depth": 4,
+  "reduces_to": [
+   "tempered fundamental group (Pi_v)",
+   "Galois category B^temp(Pi_v)^0",
+   "selected valuation set underline-V"
+  ],
+  "plain_def": "A collection {D_v} indexed by selected valuations where each D_v is the (Galois) category of connected tempered/etale coverings at v, i.e. the arithmetic-holomorphic (ring-theoretic) base datum at each prime.",
+  "motivation": "The base-level building block of a Hodge theater: it remembers the full tempered/etale covering structure, the holomorphic base data from which local geometry can be reconstructed.",
+  "source": "IUTchI",
+  "cluster": "prime-strips"
+ },
+ {
+  "term": "D*-prime-strip (mono-analytic base data)",
+  "symbol": "\\Dstarstrip",
+  "depth": 4,
+  "reduces_to": [
+   "D-prime-strip via mono-analyticization",
+   "decomposition group G_v",
+   "mono-anabelian reconstruction"
+  ],
+  "plain_def": "The mono-analytic counterpart of the D-prime-strip: forget the ring/scheme structure and keep only the abstract topological group G_v as a Galois category.",
+  "motivation": "Since the Theta-link does not preserve ring structure, only mono-analytic base data can serve as the shared coordinate system across the link, so D* is the base datum that is actually shared between the two sides.",
+  "source": "IUTchI",
+  "cluster": "prime-strips"
+ },
+ {
+  "term": "F-prime-strip (Frobenius-like monoid data)",
+  "symbol": "\\Fstrip",
+  "depth": 4,
+  "reduces_to": [
+   "D-prime-strip",
+   "Frobenioid",
+   "monoid O_Fbar_v^rhd with G_v-action"
+  ],
+  "plain_def": "A collection {F_v} where each F_v is data isomorphic to the multiplicative monoid O_Fbar_v^rhd of nonzero integers with its natural G_v-action, i.e. the holomorphic Frobenioid-theoretic prime-strip.",
+  "motivation": "Adds the order-conscious, arithmetic-degree-bearing multiplicative monoid on top of the base strip; this Frobenius-like value layer is what the q-pilot and Theta-pilot are built from.",
+  "source": "IUTchI",
+  "cluster": "prime-strips"
+ },
+ {
+  "term": "F*-prime-strip (mono-analytic monoid data)",
+  "symbol": "\\Fstarstrip",
+  "depth": 4,
+  "reduces_to": [
+   "F-prime-strip via mono-analyticization",
+   "D*-prime-strip",
+   "q-parameter q_v"
+  ],
+  "plain_def": "The mono-analytic monoid model G_v acting on vec-O^times . q_v^N (units mod roots of unity, times powers of a 2l-th root of the q-parameter).",
+  "motivation": "Carries unit and q-power data in a mono-analytic form that survives the Theta-link, making it the standard vehicle for the pilot objects compared across the link.",
+  "source": "IUTchI",
+  "cluster": "prime-strips"
+ },
+ {
+  "term": "F*-prime-strip variant (times)",
+  "symbol": "\\Fstriptimes",
+  "depth": 5,
+  "reduces_to": [
+   "F*-prime-strip (restrict to units)",
+   "vec-O^times"
+  ],
+  "plain_def": "The unit-group portion alone: G_v acting on vec-O^times = O_Fbar_v^times / mu.",
+  "motivation": "Isolating the unit (rotating) part lets the log-link and Kummer theory act on it without disturbing the value-group part, as needed in the multiradial decomposition.",
+  "source": "IUTchII",
+  "cluster": "prime-strips"
+ },
+ {
+  "term": "F*-prime-strip variant (rhd)",
+  "symbol": "\\Fstriprhd",
+  "depth": 5,
+  "reduces_to": [
+   "F*-prime-strip",
+   "vec-O^rhd (nonzero elements mod roots of unity)"
+  ],
+  "plain_def": "The nonzero-elements monoid variant: G_v acting on vec-O^rhd = O_Fbar_v^rhd / mu.",
+  "motivation": "The multiplicative-monoid variant required when degree (valuation) data, not merely units, must be tracked through the construction.",
+  "source": "IUTchII",
+  "cluster": "prime-strips"
+ },
+ {
+  "term": "F*-prime-strip variant (vec-times)",
+  "symbol": "\\Fstripvectimes",
+  "depth": 5,
+  "reduces_to": [
+   "F*-prime-strip",
+   "vec-O^times",
+   "q-parameter q_v"
+  ],
+  "plain_def": "The variant G_v acting on vec-O^times . q_v^N: units together with powers of the q-parameter.",
+  "motivation": "Packages units with q-powers for the multiradial representation algorithms of IUTT II, where the unit and value parts must be transported together.",
+  "source": "IUTchII",
+  "cluster": "prime-strips"
+ },
+ {
+  "term": "F*-prime-strip variant (vec)",
+  "symbol": "\\Fstripvec",
+  "depth": 5,
+  "reduces_to": [
+   "F*-prime-strip",
+   "q-parameter q_v"
+  ],
+  "plain_def": "The pure q-data variant: G_v acting on q_v^N (only the powers of the q-parameter).",
+  "motivation": "Isolates the value-group/Theta-value portion so the multiradial representation can transport it separately from the units.",
+  "source": "IUTchIII",
+  "cluster": "prime-strips"
+ },
+ {
+  "term": "F*-prime-strip variant (div)",
+  "symbol": "\\Fstripdiv",
+  "depth": 5,
+  "reduces_to": [
+   "F*-prime-strip",
+   "mu_2l (2l-th roots of unity)",
+   "q-parameter q_v"
+  ],
+  "plain_def": "The variant G_v acting on mu_2l . q_v^N: the 2l-th roots of unity together with powers of the q-parameter.",
+  "motivation": "Retains the torsion (roots-of-unity) datum alongside the value powers, as required in the splitting/processing steps of IUTT III, S2.4.",
+  "source": "IUTchIII",
+  "cluster": "prime-strips"
+ },
+ {
+  "term": "F_mod-strip (global F-prime-strip)",
+  "symbol": "\\Fmodstrip",
+  "depth": 5,
+  "reduces_to": [
+   "F*-prime-strip",
+   "field of moduli F_mod",
+   "global realified Frobenioid"
+  ],
+  "plain_def": "The global prime-strip tied to the field of moduli F_mod, obtained by adjoining a global realified Frobenioid to the local strips.",
+  "motivation": "Glues the local strips by the product formula and equips them with R-valued arithmetic (Arakelov) degrees, so degrees can be compared globally.",
+  "source": "IUTchI",
+  "cluster": "prime-strips"
+ },
+ {
+  "term": "F_tht-strip (theta-side F-prime-strip)",
+  "symbol": "\\Fthtstrip",
+  "depth": 5,
+  "reduces_to": [
+   "F*-prime-strip",
+   "etale theta function Theta",
+   "Theta-pilot / q-pilot"
+  ],
+  "plain_def": "The Theta-side prime-strip carrying the theta-value monoid, i.e. the strip built from the etale theta function rather than the q-parameter.",
+  "motivation": "It is the source object of the Theta-link, sitting opposite the q-side strip; the link is a poly-isomorphism relating F_tht-data to q-data.",
+  "source": "IUTchII",
+  "cluster": "prime-strips"
+ },
+ {
+  "term": "ell-torsion label architecture",
+  "symbol": "$\\ell$-torsion labels ($\\FLdag$/$\\FLstar$)",
+  "depth": 4,
+  "reduces_to": [
+   "F_l-dag (additive) symmetry",
+   "F_l-star (multiplicative) symmetry",
+   "cusps of X_K and C_K",
+   "F_l"
+  ],
+  "plain_def": "The labeling scheme indexing prime-strips inside a Hodge theater by l-torsion points: the F_l-dag-symmetry gives additive/geometric labels {-l*,...,l*} (cusps of X_K), the F_l-star-symmetry gives multiplicative/arithmetic labels {1,...,l*} (cusps of C_K).",
+  "motivation": "Provides the bookkeeping that organizes prime-strips by l-torsion and glues the additive (Theta^pm-ell) and multiplicative (NF) labelings, by which the two kinds of Hodge theater are combined.",
+  "source": "IUTchI",
+  "cluster": "prime-strips"
+ },
+ {
+  "term": "holomorphic vs mono-analytic base data",
+  "symbol": "$\\hol$ vs $\\mono$",
+  "depth": 4,
+  "reduces_to": [
+   "holomorphic/mono-analytic marker dichotomy",
+   "(mono-)anabelian reconstruction",
+   "mono-analyticization D -> D*"
+  ],
+  "plain_def": "The systematic distinction between holomorphic (ring/scheme-theoretic, marker O) data and mono-analytic (group-theoretic, marker dot) data; mono-analyticization passes from the former to the latter by discarding ring structure.",
+  "motivation": "Because the Theta-link does not preserve ring structure, only mono-analytic data can be shared across it; this dichotomy is the central design principle that makes objects on opposite sides of the link comparable.",
+  "source": "Alien",
+  "cluster": "prime-strips"
+ }
+]

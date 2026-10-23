@@ -1,0 +1,137 @@
+[
+ {
+  "term": "isomorph",
+  "symbol": "\\isomorph",
+  "depth": 2,
+  "reduces_to": [
+   "isomorphism in a category",
+   "category/functor",
+   "object and morphism"
+  ],
+  "plain_def": "An isomorphic copy of an object, regarded with no chosen identification to any other copy.",
+  "motivation": "IUTT manipulates many isomorphs of the same structure so that no single copy is privileged, which is the prerequisite for choice-independent comparisons.",
+  "source": "IUTchI",
+  "cluster": "categories-polymorph"
+ },
+ {
+  "term": "poly-morphism (A => B)",
+  "symbol": "A \\polyiso B",
+  "depth": 3,
+  "reduces_to": [
+   "isomorph",
+   "Hom(A,B) as a set in a category"
+  ],
+  "plain_def": "A subset of Hom(A,B): a collection of morphisms A to B treated as a single arrow.",
+  "motivation": "Lets the theory carry a whole family of comparison maps at once instead of singling out one, which is essential when relating objects across different Hodge theaters.",
+  "source": "IUTchI",
+  "cluster": "categories-polymorph"
+ },
+ {
+  "term": "poly-isomorphism",
+  "symbol": "A \\polyiso B",
+  "depth": 4,
+  "reduces_to": [
+   "poly-morphism (A => B)",
+   "isomorph"
+  ],
+  "plain_def": "A poly-morphism all of whose member morphisms are isomorphisms.",
+  "motivation": "The natural object when two structures are abstractly isomorphic but not canonically identified, bundling several isomorphisms without choosing one.",
+  "source": "IUTchI",
+  "cluster": "categories-polymorph"
+ },
+ {
+  "term": "full poly-isomorphism",
+  "symbol": "A \\polyiso B",
+  "depth": 5,
+  "reduces_to": [
+   "poly-isomorphism",
+   "Aut acting as a torsor on the set of isomorphisms"
+  ],
+  "plain_def": "The poly-isomorphism consisting of ALL isomorphisms A to B.",
+  "motivation": "Encodes exactly the indeterminacy between objects living in different set-theoretic universes, making Theta-link statements independent of any arbitrary identification.",
+  "source": "IUTchI",
+  "cluster": "categories-polymorph"
+ },
+ {
+  "term": "capsule",
+  "symbol": "\\{A_j\\}_{j\\in J}",
+  "depth": 2,
+  "reduces_to": [
+   "objects of a category",
+   "finite index set J"
+  ],
+  "plain_def": "A finite collection {A_j} of objects of a category together with its bookkeeping index set J.",
+  "motivation": "Tracks the many labelled copies (l-torsion labels, prime-strips) that IUTT must keep distinct, providing the indexing on which later gluings act.",
+  "source": "IUTchI",
+  "cluster": "categories-polymorph"
+ },
+ {
+  "term": "morphism of capsules",
+  "symbol": "\\{A_j\\}_{j\\in J} \\to \\{A'_k\\}_{k\\in K}",
+  "depth": 3,
+  "reduces_to": [
+   "capsule",
+   "injection iota: J hookrightarrow K",
+   "per-index morphism A_j -> A'_{iota(j)}"
+  ],
+  "plain_def": "An injection of index sets together with, for each index j, a morphism A_j to A'_{iota(j)}.",
+  "motivation": "The correct notion of map between labelled bundles, permitting relabelling and inclusion of one capsule into a larger one.",
+  "source": "IUTchI",
+  "cluster": "categories-polymorph"
+ },
+ {
+  "term": "capsule-full poly-morphism",
+  "symbol": "\\{A_j\\}_{j\\in J} \\polyiso \\{A'_k\\}_{k\\in K}",
+  "depth": 6,
+  "reduces_to": [
+   "morphism of capsules",
+   "full poly-isomorphism"
+  ],
+  "plain_def": "A fixed injection iota together with ALL families of componentwise isomorphisms {A_j iso A'_{iota(j)}}_{j in J}.",
+  "motivation": "The capsule-level analogue of the full poly-isomorphism, used to re-identify labelled prime-strip / l-torsion data across distinct Hodge theaters uniformly and without any arbitrary choice.",
+  "source": "IUTchI",
+  "cluster": "categories-polymorph"
+ },
+ {
+  "term": "Frobenioid",
+  "symbol": "\\Fstrip",
+  "depth": 3,
+  "reduces_to": [
+   "monoid",
+   "Galois category B(G)",
+   "arithmetic (Arakelov) degree"
+  ],
+  "plain_def": "A category-theoretic monoid of arithmetic degrees (divisors / metrized line bundles) fibred over a Galois base category D.",
+  "motivation": "The Frobenius-like structure carrying arithmetic data (degrees, q-parameters, theta values) so that the etale-like symmetries of the base can act on it and deform it across the Theta-link.",
+  "source": "FrdI",
+  "cluster": "categories-polymorph"
+ },
+ {
+  "term": "tempered Frobenioid (bad primes)",
+  "symbol": "\\Fstrip_v",
+  "depth": 4,
+  "reduces_to": [
+   "Frobenioid",
+   "tempered fundamental group Pi_v^{tp}",
+   "etale theta function"
+  ],
+  "plain_def": "A Frobenioid whose base category is the category of tempered coverings of the covering X_v at a bad prime v.",
+  "motivation": "The unique essential and nontrivial Frobenioid type in IUTT, because the Frobenioid-theoretic theta function Theta and its l-th root can only be realized inside it.",
+  "source": "EtTh",
+  "cluster": "categories-polymorph"
+ },
+ {
+  "term": "global realified Frobenioid",
+  "symbol": "\\Fstarstrip\\bolddot",
+  "depth": 4,
+  "reduces_to": [
+   "Frobenioid",
+   "product formula (gluing local data)",
+   "realification (R-valued degree groups)"
+  ],
+  "plain_def": "The global Frobenioid bundling all local Frobenioid data via the product formula, with arithmetic-degree groups extended from Z to R.",
+  "motivation": "Provides the R-valued log-volumes |log q| and |log Theta| that are compared across the Theta-link to derive the key inequality.",
+  "source": "FrdII",
+  "cluster": "categories-polymorph"
+ }
+]

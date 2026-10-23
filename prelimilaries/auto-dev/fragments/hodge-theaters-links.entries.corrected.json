@@ -1,0 +1,144 @@
+[
+ {
+  "term": "Theta-Hodge theater",
+  "symbol": "\\HTTheta",
+  "depth": 5,
+  "reduces_to": [
+   "F-prime-strip",
+   "Frobenioid",
+   "field of moduli F_mod",
+   "V^bad/V^good split"
+  ],
+  "plain_def": "A package of local split Frobenioids {F_v} at each v in underline-V together with a global number-field (F_mod) Frobenioid compatible via restriction functors.",
+  "motivation": "It is the minimal self-contained container in which both the theta function and the q-parameters can be expressed Frobenius-theoretically at a single arithmetic holomorphic structure.",
+  "source": "IUTchI",
+  "cluster": "hodge-theaters-links"
+ },
+ {
+  "term": "Theta^{+-ell}-Hodge theater",
+  "symbol": "\\mathcal{HT}^{\\Theta\\pm\\mathrm{ell}}",
+  "depth": 5,
+  "reduces_to": [
+   "D-prime-strip",
+   "F_ell^dagger additive symmetry / ell-torsion labels",
+   "B(X_K)^0 base category"
+  ],
+  "plain_def": "A bookkeeping device for the additive F_ell^dagger-symmetry that assigns a D-prime-strip to each label in {-l*,...,0,...,l*}, with a poly-action of F_ell^dagger.",
+  "motivation": "It realizes the geometry of the ell-torsion labels (additive symmetry) needed to organize Hodge-Arakelov evaluation of the theta function.",
+  "source": "IUTchI",
+  "cluster": "hodge-theaters-links"
+ },
+ {
+  "term": "NF-Hodge theater",
+  "symbol": "\\mathcal{HT}^{\\mathrm{NF}}",
+  "depth": 5,
+  "reduces_to": [
+   "D-prime-strip",
+   "F_ell^divideontimes multiplicative symmetry",
+   "B(C_K)^0 base category"
+  ],
+  "plain_def": "A bookkeeping device for the multiplicative F_ell^divideontimes-symmetry that assigns a D-prime-strip to each label in {1,...,l*}, with a poly-action of F_ell^divideontimes.",
+  "motivation": "It lets the global number-field structure descend compatibly to each ell-torsion label (multiplicative symmetry), the F_ell^divideontimes counterpart of the Theta^{+-ell} theater.",
+  "source": "IUTchI",
+  "cluster": "hodge-theaters-links"
+ },
+ {
+  "term": "the full Theta^{+-ell}NF-Hodge theater",
+  "symbol": "\\HTellNF",
+  "depth": 6,
+  "reduces_to": [
+   "Theta^{+-ell}-Hodge theater",
+   "NF-Hodge theater",
+   "gluing 0 = +-epsilon <-> j"
+  ],
+  "plain_def": "The single 'universe' obtained by gluing a Theta^{+-ell}-Hodge theater to an NF-Hodge theater, identifying the label 0 = +-epsilon of the additive side with a chosen label j in F_ell^divideontimes of the multiplicative side.",
+  "motivation": "It holds all data (pilots, both symmetries, all Frobenioids) at one arithmetic holomorphic structure, and is the object on which the Theta-link and log-link act.",
+  "source": "IUTchI",
+  "cluster": "hodge-theaters-links"
+ },
+ {
+  "term": "q-pilot",
+  "symbol": "\\qpilot",
+  "depth": 5,
+  "reduces_to": [
+   "q-parameter / Tate curve",
+   "F^divideontimes-prime-strip / global realified Frobenioid"
+  ],
+  "plain_def": "A Frobenius-like object encoding the collection of (2l-th roots of) Tate parameters {q_v} over v in underline-V^bad and their powers.",
+  "motivation": "It is the 'source/49' side of the comparison whose log-volume is -|log q|; it provides the degeneration reference against which the dilated theta data is measured.",
+  "source": "IUTchI",
+  "cluster": "hodge-theaters-links"
+ },
+ {
+  "term": "Theta-pilot",
+  "symbol": "\\Thpilot",
+  "depth": 5,
+  "reduces_to": [
+   "etale theta function",
+   "Hodge-Arakelov evaluation / j^2-Gaussian",
+   "F^divideontimes-prime-strip"
+  ],
+  "plain_def": "A Frobenius-like object encoding the theta values {Theta_v(q_v^j)} for j = 1,...,l* at each v in underline-V^bad, the evaluation of the etale theta function at ell-torsion points.",
+  "motivation": "Its arithmetic degree is ~j^2 times the q-pilot's, and its log-volume -|log Theta| is the left-hand side of the spine inequality that yields abc.",
+  "source": "IUTchI",
+  "cluster": "hodge-theaters-links"
+ },
+ {
+  "term": "the Theta-link",
+  "symbol": "\\thetalink",
+  "depth": 7,
+  "reduces_to": [
+   "full Theta^{+-ell}NF-Hodge theater",
+   "Theta-pilot",
+   "q-pilot",
+   "full poly-isomorphism",
+   "mutually alien copies"
+  ],
+  "plain_def": "The full poly-isomorphism F_tht --(full poly-iso)--> F_mod' of F^divideontimes-prime-strips between two Theta^{+-ell}NF-Hodge theaters, identifying theta-values theta-vec_v with q-parameters q_v'.",
+  "motivation": "It glues distinct Hodge theaters by an identification incompatible with the additive part of the ring structures, so it lies outside scheme theory; this 'inter-universal' move is the one whose log-volume gives abc.",
+  "source": "IUTchI",
+  "cluster": "hodge-theaters-links"
+ },
+ {
+  "term": "the log-link",
+  "symbol": "\\loglink",
+  "depth": 5,
+  "reduces_to": [
+   "p-adic logarithm",
+   "F-prime-strip",
+   "rotation of additive/multiplicative dimensions"
+  ],
+  "plain_def": "The prime-strip-level operation applying the p-adic logarithm log_v at every v, turning the unit (additive) data of one theater into the value-group-carrying (multiplicative) data of the next.",
+  "motivation": "It is the vertical arrow of the log-theta-lattice and the arithmetic analogue of the Frobenius morphism; its non-commutativity with the Theta-link generates the structure for the multiradial representation.",
+  "source": "IUTchIII",
+  "cluster": "hodge-theaters-links"
+ },
+ {
+  "term": "the log-shell I",
+  "symbol": "\\Ish_v",
+  "depth": 5,
+  "reduces_to": [
+   "p-adic logarithm of units",
+   "mono-analytic vs holomorphic",
+   "mono-anabelian reconstruction"
+  ],
+  "plain_def": "The compact O_{K_v}-submodule I_v = (1/2p) log_v(O_{K_v}^times) at nonarchimedean v (the closed unit ball at archimedean v), a bounded 'shell' containing the logarithms of all units.",
+  "motivation": "Being mono-anabelianly reconstructible from the abstract group G_v alone, it is coric: 'the same' container in every Hodge theater, the IUTT realization of the common Z of the 49-and-7 analogy in which the final comparison is measured.",
+  "source": "IUTchIII",
+  "cluster": "hodge-theaters-links"
+ },
+ {
+  "term": "the logical AND/OR structure of the Theta-link",
+  "symbol": "\\AND \\text{ vs.\\ } \\ORr",
+  "depth": 8,
+  "reduces_to": [
+   "the Theta-link",
+   "mutually alien copies",
+   "propositional logic (AND, OR)"
+  ],
+  "plain_def": "The characterization that the Theta-link is a logical AND (it asserts theta-vec_v = q_v AND preserves the unit-group data simultaneously, on mutually alien copies), not a logical OR (an alternative/interchangeable identification).",
+  "motivation": "Distinguishing AND from OR is the crux of the Scholze-Stix dispute: their critique amounts to collapsing the AND into an OR, and whether that simplification is faithful to the definition decides IUTT's claimed internal consistency.",
+  "source": "EssLgc",
+  "cluster": "hodge-theaters-links"
+ }
+]

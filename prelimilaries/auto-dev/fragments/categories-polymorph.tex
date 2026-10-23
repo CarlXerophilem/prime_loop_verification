@@ -1,0 +1,81 @@
+% =====================================================================
+%  FRAGMENT: categories-polymorph
+%  Cluster: Categories, Poly-Morphisms, Capsules and Frobenioids
+% =====================================================================
+\subsection{Categories, Poly-Morphisms, Capsules and Frobenioids}
+\label{app:reduce-categories-polymorph}
+
+The terms in this cluster all answer one question: \emph{how does IUTT relate
+objects living in genuinely different copies of arithmetic, without smuggling in
+an arbitrary identification?} Ordinary category theory hands us a single
+$\Hom$-set; IUTT instead works with \emph{collections} of morphisms
+(poly-morphisms), \emph{finite bundles} of objects (capsules), and
+category-theoretic packages of arithmetic degree data (Frobenioids). The cluster
+spans depth $2$ (an isomorph is barely more than the notion of isomorphism) up to
+depth $6$ (a capsule-full poly-morphism, which simultaneously stacks the
+``all isomorphisms'' idea over a finite indexing). These devices are exactly what
+make the $\Theta$-link of \S\ref{sec:theta-link} and the prime-strips of
+\S\ref{sec:prime-strips} well defined without a privileged basepoint; the
+Frobenioids of \S\ref{sec:frobenioids} are the Frobenius-like carriers of the
+arithmetic that deforms across that link.
+
+\begin{longtable}{p{2.7cm} c p{3.8cm} p{5.0cm}}
+\toprule
+\textbf{Term (symbol)} & \textbf{Depth} & \textbf{Reduces to} & \textbf{Why IUTT needs it (motivation)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Isomorph ($\isomorph$) & 2 & isomorphism in a category; category/functor $\to$ object, morphism (standard) & A bare ``isomorphic copy'' of an object, with no chosen identification; IUTT manipulates many isomorphs of the same structure so that no copy is privileged \cite{IUTchI}. \\
+Poly-morphism ($A \polyiso B$) & 3 & $\Hom(A,B)$ as a set in a category; subset of a $\Hom$-set & A \emph{subset} of $\Hom(A,B)$ rather than one morphism (members are arbitrary morphisms, not necessarily isomorphisms); lets the theory carry a whole family of comparison maps at once instead of choosing one \cite{IUTchI}. \\
+Poly-isomorphism & 4 & poly-morphism; isomorph & A poly-morphism all of whose members are isomorphisms; the natural object when two structures are abstractly isomorphic but not canonically identified \cite{IUTchI}. \\
+Full poly-isomorphism & 5 & poly-isomorphism; $\Aut$ as a torsor on the iso-set & The poly-isomorphism of \emph{all} isomorphisms $A \isomorph B$; encodes precisely the indeterminacy across different set-theoretic universes, so $\Theta$-link statements become choice-independent \cite{IUTchI}. \\
+Capsule ($\{A_j\}_{j\in J}$) & 2 & objects of a category; finite index set $J$ (standard) & A finite collection of objects with a bookkeeping index set; tracks the many labelled copies ($\ell$-torsion labels, prime-strips) that IUTT keeps distinct \cite{IUTchI}. \\
+Morphism of capsules & 3 & capsule; injection $\iota:J\hookrightarrow K$; per-index morphism & An injection of index sets plus a morphism on each indexed object; the right notion of map between labelled bundles, allowing relabelling and inclusion \cite{IUTchI}. \\
+Capsule-full poly-morphism & 6 & morphism of capsules; full poly-isomorphism & A fixed injection $\iota$ together with \emph{all} families of componentwise isomorphisms; the capsule-level analogue of the full poly-isomorphism, used to glue Hodge-theater data choice-freely \cite{IUTchI}. \\
+Frobenioid ($\Fstrip$) & 3 & monoid; Galois category $\BCat{G}$; arithmetic (Arakelov) degree $\adeg$ & A monoid of arithmetic degrees fibred over a Galois ``base'' category $\Dstrip$; the Frobenius-like object that carries $q$-parameters and theta values \cite{FrdI}. \\
+Tempered Frobenioid & 4 & Frobenioid; tempered fund.\ group $\Pitp{v}$; tempered coverings of $\Xvbar$ & A Frobenioid whose base category is tempered coverings of $\Xvbar$ at $v\in\Vbad$; the only ``essential'' type, since the theta function $\thetasym$ lives there \cite{EtTh}. \\
+Global realified Frobenioid ($\Fstarstrip\bolddot$) & 4 & Frobenioid; product formula; realification ($\mathbb{R}$-degrees) & The global Frobenioid bundling all local data, with degree groups extended to $\mathbb{R}$; provides the log-volumes compared across the $\Theta$-link \cite{FrdII}. \\
+\end{longtable}
+
+\paragraph{Capsule-full poly-morphism (depth 6) --- the deepest term.}
+This term sits at the top of the cluster because it superimposes the two hardest
+ideas below it. Its immediate prerequisites are the \textbf{morphism of capsules}
+(depth $3$) and the \textbf{full poly-isomorphism} (depth $5$); since
+$6 = 1 + \max(3,5)$ the invariant depth$(T) > \max_P$ depth$(P)$ holds. Unwinding
+one layer at a time: a \emph{full poly-isomorphism} (depth $5$) is the set of
+\emph{all} isomorphisms $A \isomorph A'$, which refines a \emph{poly-isomorphism}
+(depth $4$, a poly-morphism whose members happen to be isos --- here the notion
+of an \emph{isomorph}, depth $2$, enters), which refines a
+\emph{poly-morphism} (depth $3$, a chosen subset of $\Hom(A,A')$ whose members
+are arbitrary morphisms). That chain bottoms out at the depth-$0$ Wikipedia leaves
+\emph{category}, \emph{morphism} and \emph{set}. The other prerequisite, a
+\emph{morphism of capsules} (depth $3$), reduces to a \emph{capsule} (depth $2$, a
+finite collection $\{A_j\}_{j\in J}$ of objects) together with an
+\emph{injection of finite index sets} (depth $0$) and a per-index morphism. The
+capsule-full poly-morphism then fixes one injection $\iota:J\hookrightarrow K$ and
+takes \emph{all} families $\{A_j \isomorph A'_{\iota(j)}\}_{j\in J}$ of
+componentwise isomorphisms at once. IUTT needs exactly this object because the
+$\ell$-torsion labels and prime-strips it indexes must be re-identified across
+distinct Hodge theaters without ever choosing a single identification --- the same
+``avoid arbitrary choice'' imperative that motivates the full poly-isomorphism,
+now carried out uniformly over a finite capsule \cite{IUTchI}.
+
+\paragraph{Tempered Frobenioid (depth 4) --- where the theta function lives.}
+A \textbf{Frobenioid} (depth $3$) is, concretely, a category of metrized line
+bundles / Arakelov divisors fibred over a Galois base category $\Dstrip$: its
+immediate prerequisites are a \emph{monoid} (depth $1$, the divisor / degree data),
+a \emph{Galois category} $\BCat{G}$ (depth $2$, the étale-like localization data),
+and the \emph{arithmetic (Arakelov) degree} $\adeg$ (depth $2$, the
+$\mathbb{R}$-valued invariant the Frobenius exponent multiplies). These in turn
+reduce to the depth-$0$ leaves \emph{monoid}, \emph{group}, \emph{ring} and
+\emph{field}. A \textbf{tempered Frobenioid} (depth $4$) is one extra layer up: it
+replaces the finite-\'etale base by the base category of \emph{tempered} coverings
+of $\Xvbar$, so its new prerequisite is the \emph{tempered fundamental group}
+$\Pitp{v}$ (depth $3$), itself built on $\pi_1^{\mathrm{et}}$ and the
+profinite/discrete-amalgam structure of tempered groups. This is the unique
+``essential and nontrivial'' Frobenioid type in IUTT precisely because the
+Frobenioid-theoretic theta function $\thetasym$ and its $\ell$-th root
+$\thetavec$ can only be realized inside it, at the bad primes $v\in\Vbad$
+\cite{EtTh}; the number-field, $p$-adic and archimedean Frobenioids are
+comparatively elementary \cite{FrdI,FrdII}.

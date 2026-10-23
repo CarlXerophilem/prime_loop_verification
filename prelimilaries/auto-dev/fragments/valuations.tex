@@ -1,0 +1,89 @@
+% =====================================================================
+%  CLUSTER: valuations  —  "Valuations and the Set V"
+%  Subsection-level fragment for Appendix C. No preamble.
+% =====================================================================
+\subsection{Valuations and the Set $\underline{V}$}
+\label{app:reduce-valuations}
+
+Every later structure in IUTT is \emph{local-at-a-valuation} before it is
+glued globally: prime-strips, Hodge theaters, and the $\Theta$-link are all
+assembled valuation-by-valuation and only afterwards bundled across a global
+index set. The terms in this cluster build that index set. Starting from the
+depth-1 notion of a \emph{valuation} of a number field, they organise the
+places of $K$ and of the field of moduli $\Fmod$ into the precise bookkeeping
+device --- a chosen section $\underline{V}$ of $V(K)\twoheadrightarrow\Vmod$,
+filtered into archimedean/nonarchimedean and good/bad-reduction strata ---
+that the initial $\Theta$-data of \S\ref{sec:initial-theta} requires. The
+cluster therefore spans depth~$2$ (the raw set $V(F)$) up to depth~$7$ (the
+stratum $\Vgood=\underline{V}\setminus\Vbad$, the complement of the depth-$6$
+bad locus $\Vbad$; these two strata decide, valuation-by-valuation, whether a
+\emph{tempered} or a plain \'etale fundamental group is used; see
+Fig.~\ref{fig:V-filtration}). The single conceptual job is: \emph{turn the
+abstract curve $E_F$ into a finite-information combinatorial address book of
+local arithmetic data}.
+
+\begin{longtable}{p{2.7cm} c p{3.8cm} p{5.0cm}}
+\toprule
+\textbf{Term (symbol)} & \textbf{Depth} & \textbf{Reduces to} & \textbf{Why IUTT needs it (motivation)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$V(F)$ (all valuations) & 2 & number field $F$; valuation (place) (standard) & The set of all places of $F$, the universe from which every later local datum is drawn; without naming all places one cannot separate the archimedean analytic places from the $p$-adic ones \cite{IUTchI}. \\
+$\Vnon$ (nonarchimedean) & 3 & $V(F)$; nonarchimedean absolute value / $p$-adic completion (standard) & Isolates the $p$-adic places, where local fields are $\MLF$s carrying Tate curves and tempered fundamental groups; this is where the $q$-parameters and the $\Theta$-link actually live \cite{IUTchI}. \\
+$\Varc$ (archimedean) & 3 & $V(F)$; archimedean absolute value / $\CAF$ (standard) & Isolates the complex archimedean places; these contribute the ``angular''/$\log$-volume data on the analytic side and must be tracked separately because no scheme-theoretic completion exists there \cite{IUTchI}. \\
+$\Vmod$ (places of $\Fmod$) & 4 & $V({-})$ on a field; field of moduli $\Fmod$ & The canonical, minimal index set: working over the places of $\Fmod$ rather than of $K$ makes the global construction independent of the arbitrary auxiliary field $K$ \cite{IUTchI}. \\
+$\Vmod^{\mathrm{bad}}$ (selected bad places) & 5 & $\Vmod$; bad multiplicative reduction / Tate curve $q_v$ & The \emph{nonempty} chosen set of odd-residue-characteristic places of $\Fmod$ where $E_F$ is a Tate curve; selecting a subset (not all bad places) is where the $\Theta$-link is switched on, and nonemptiness gives the theory ``teeth'' (Warning~\ref{warn:Vbad-nonempty}) \cite{IUTchI}. \\
+$\underline{V}$ (section onto $\Vmod$) & 5 & $V(K)$; $\Vmod$; section of a surjection of valuation sets & A chosen set of representatives, one place of $K$ above each place of $\Fmod$, i.e.\ a splitting of $V(K)\twoheadrightarrow\Vmod$; it pins down \emph{which} local copy of each datum the global bookkeeping uses \cite{IUTchI}. \\
+$\Vbad$ (bad places of $\underline{V}$) & 6 & $\underline{V}$; $\Vmod^{\mathrm{bad}}$; fibre product $\Vmod^{\mathrm{bad}}\!\times_{\Vmod}\!\underline{V}$ & The pullback of $\Vmod^{\mathrm{bad}}$ along $\underline{V}\!\isomorph\!\Vmod$; at these places one uses \emph{tempered} fundamental groups and the $\ell$-th root of the theta function $\Xvbar$, the source of the $\Theta$-pilot \cite{IUTchI}. \\
+$\Vgood$ (good places of $\underline{V}$) & 7 & $\underline{V}$; $\Vbad$ (complement) & The complement $\underline{V}\setminus\Vbad$; at these places ordinary \'etale coverings $\Xvtilde$ of degree $\ell$ suffice, so the heavy tempered/theta machinery is confined to $\Vbad$ \cite{IUTchI}. \\
+\end{longtable}
+
+\paragraph{Deepest terms: $\Vbad$ (depth 6) and $\Vgood$ (depth 7).}
+These two strata partition the global index set $\underline{V}$ and sit at the
+top of the cluster because each one is a \emph{derived} set built on top of the
+section $\underline{V}$ and the selected bad locus $\Vmod^{\mathrm{bad}}$.
+
+\emph{Building $\Vbad$ (depth 6).} The immediate prerequisites of $\Vbad$ are
+(i) the section $\underline{V}$ (depth 5) and (ii) the selected bad locus
+$\Vmod^{\mathrm{bad}}$ (depth 5), combined by the fibre product
+$\Vbad=\Vmod^{\mathrm{bad}}\times_{\Vmod}\underline{V}\subseteq\underline{V}$,
+so $\Vbad$ has depth $1+\max(5,5)=6$.
+
+\emph{Building $\Vgood$ (depth 7).} Per the initial $\Theta$-data of
+\S\ref{sec:initial-theta}, $\Vgood$ is defined as the set-theoretic complement
+$\underline{V}\setminus\Vbad$ \emph{against $\Vbad$ itself}. Its immediate
+prerequisites are therefore $\underline{V}$ (depth 5) and $\Vbad$ (depth 6) ---
+the subtracted set $\Vbad$ is a genuine depth-6 object that must be constructed
+first --- so $\Vgood$ has depth $1+\max(5,6)=7$. Although the two strata
+partition $\underline{V}$, $\Vgood$ is thus one layer \emph{deeper} than $\Vbad$
+rather than a peer of it: the asymmetry simply records that $\Vbad$ is the
+primary selected object and $\Vgood$ is what is left over.
+
+\emph{Two layers down.} The section $\underline{V}$ (depth 5) reduces to
+$\Vmod=V(\Fmod)$ (depth 4) together with the depth-0 notion of a section of a
+surjection of sets; and $\Vmod^{\mathrm{bad}}$ (depth 5) reduces to $\Vmod$
+(depth 4) together with the depth-2 notion of \emph{bad multiplicative
+reduction}, i.e.\ that $E_F\times_F K_v$ is a Tate curve
+$\overline{K}_v^{\times}/q_v^{\mathbb{Z}}$ with Tate parameter
+$q_v$ (\S\ref{sec:initial-theta}).
+
+\emph{Three layers down.} $\Vmod=V(\Fmod)$ (depth 4) reduces to the field of
+moduli $\Fmod$ (depth 3) and the depth-1 ``set of all valuations'' operation
+$V({-})$. Field of moduli reduces in turn through number field
+(depth 1) and Galois descent (depth 2) down to the depth-0 Wikipedia leaf
+\emph{field}; the parallel branch through \emph{valuation} (depth 1) bottoms
+out at the depth-0 leaves \emph{field} and \emph{absolute value/ordering}, and
+the bad-reduction branch bottoms out at the depth-0 leaf \emph{elliptic curve
+over a local field}. Thus every chain terminates at a self-contained,
+undergraduate-level Wikipedia concept.
+
+The reason IUTT introduces this $\Vbad/\Vgood$ filtration at all is that the
+two halves demand genuinely different local geometry: at $\Vbad$ the curve is a
+Tate curve, so one has a $q$-parameter and the \'etale theta function and must
+use a \emph{tempered} fundamental group to see the theta-covering $\Xvbar$;
+at $\Vgood$ no $q$-parameter exists and an ordinary finite \'etale covering
+$\Xvtilde$ of degree $\ell$ suffices. Confining the theta machinery to the
+nonempty selected locus $\Vbad$ is exactly what makes the $\Theta$-link, and
+ultimately the inequality leading to $abc$, nonvacuous
+(\S\ref{sec:initial-theta}, Warning~\ref{warn:Vbad-nonempty}) \cite{IUTchI}.

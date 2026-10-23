@@ -1,0 +1,84 @@
+% =====================================================================
+%  CLUSTER: monoids-theta
+%  Monoids, Roots of Unity and the Theta Function
+% =====================================================================
+\subsection{Monoids, Roots of Unity and the Theta Function}
+\label{app:reduce-monoids-theta}
+
+This cluster traces the chain that turns a local arithmetic ring into the
+multiplicative bookkeeping device on which the $\Theta$-link runs. The
+conceptual job is uniform: IUTT must compare two ``sizes'' (arithmetic degrees)
+across distinct ring structures, and to do so it strips the ring
+$\cO_{\Fbar_v}$ down to \emph{multiplicative} data---first the monoid
+$\cOrt$ of nonzero elements, then its unit group $\cOtimes$, then the torsion
+$\cOmu$ that one quotients away to obtain the ``vectorial'' monoids
+$\vec{O}^{\times}$, $\vec{O}^{\rhd}$. Onto this skeleton one grafts the
+Tate parameter (through its $2\ell$-th root $\qQ$) and the theta function
+$\thetasym$, whose values at $\ell$-torsion realize the $j^{2}$-Gaussian that
+\S\ref{sec:theta-fn} and \S\ref{sec:theta-link} must transport. The depths span
+$1$ (the ring $\cO_{\Fbar_v}$, a local-field staple) to $6$ (the
+$\Gv$-monoid $\vec{O}^{\times}\cdot\qQ^{\mathbb{N}}$ that models the
+$\Fstarstrip$-prime-strip of \S\ref{sec:initial-theta}); the étale theta
+function $\thetasym$ sits at depth $4$, one layer above the depth-$3$ tempered
+$\pi_1$ it is reconstructed from, and its $\ell$-th root $\thetavec$ at depth
+$5$ alongside $\qQ$.
+
+\begin{longtable}{p{2.7cm} c p{3.8cm} p{5.0cm}}
+\toprule
+\textbf{Term (symbol)} & \textbf{Depth} & \textbf{Reduces to} & \textbf{Why IUTT needs it (motivation)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\cO_{\Fbar_v}$ (ring of integers) & 1 & ring (standard); valuation/completion $\to$ local field & The local arithmetic ring at $v$: it is the substrate carrying both additive (ring) and multiplicative structure that the whole theory later decouples \cite{IUTchI}. \\
+$\cOrt$ (mult.\ monoid of nonzero elts) & 2 & $\cO_{\Fbar_v}$; monoid (standard) & Forgetting addition leaves the multiplicative monoid $\cO\setminus\{0\}$; this ``Frobenius-like'' monoid is what the $\Fstrip$-prime-strip records, isolating the data the $\Theta$-link manipulates \cite{IUTchI}. \\
+$\cOtimes$ (units) & 2 & $\cO_{\Fbar_v}$; group of units (standard) & The unit group carries the $\Gv$-action with no degree; separating units from the value group is the first step in measuring arithmetic degree cleanly \cite{IUTchI}. \\
+$\cOmu$ (roots of unity) & 3 & $\cOtimes$; $\boldsymbol{\mu}$ (standard) & The torsion subgroup of $\cOtimes$; it is exactly the ambiguity (``up to a root of unity'') that the mono-analytic formalism is built to tolerate, so it must be named and quotiented \cite{EtTh}. \\
+$\boldsymbol{\mu}_{2\ell}(\cO_{\Fbar_v})$ & 4 & $\cOmu$; prime $\ell$ (standard) & The finite cyclic piece of order $2\ell$ inside which the choice of a $2\ell$-th root of $q_v$ is pinned down; the ``$2\ell$'' matches $\ell$-torsion labels and the sign in $\thetasym$ \cite{IUTchII}. \\
+$\qQ$ ($2\ell$-th root of $q$-param) & 5 & $q$-parameter / Tate curve; $\boldsymbol{\mu}_{2\ell}(\cO_{\Fbar_v})$ & The $2\ell$-th root $\underline q_v^{\,2\ell}=q_v$ of the Tate parameter; this technical refinement makes the theta values $\underline q_v^{\,j^2}$ and the $\ell$-torsion labels compatible \cite{IUTchII}. \\
+$\vec{O}^{\times}$ (units mod $\boldsymbol{\mu}$) & 4 & $\cOtimes$; $\cOmu$ & $\cOtimes/\boldsymbol{\mu}$: the unit group with root-of-unity indeterminacy divided out, giving a ``vectorial'' (torsion-free) target where degrees add unambiguously \cite{IUTchII}. \\
+$\vec{O}^{\rhd}$ (nonzero mod $\boldsymbol{\mu}$) & 4 & $\cOrt$; $\cOmu$ & $\cOrt/\boldsymbol{\mu}$: the full nonzero monoid modulo roots of unity; it packages value-group plus units after the same torsion quotient, ready to receive $\qQ^{\mathbb{N}}$ \cite{IUTchII}. \\
+$\vec{O}^{\times}\cdot\qQ^{\mathbb{N}}$ (the monoid) & 6 & $\vec{O}^{\times}$; $\qQ$; $\Gv$-action & The $\Gv$-monoid that \emph{is} the model of the $\Fstarstrip$-prime-strip: units (mod $\boldsymbol{\mu}$) together with the nonnegative powers of $\qQ$, i.e.\ the carrier of both pilot objects \cite{IUTchI}. \\
+$\thetasym$ (theta function) & 4 & $q$-parameter / Tate curve; tempered $\pi_1$ & The (\'etale) theta function on the Tate curve; its quadratic exponent $n^2$ makes it the arithmetic ``Gaussian'' whose dilation the $\Theta$-link incarnates \cite{EtTh}. \\
+$\thetavec$ ($\ell$-th root of $\thetasym$) & 5 & $\thetasym$; $\boldsymbol{\mu}_{2\ell}(\cO_{\Fbar_v})$ & A chosen $\ell$-th root of the theta function, rigidified by cyclotomic data; it is the function actually evaluated at $\ell$-torsion to produce the $j^2$-Gaussian of theta values \cite{EtTh}. \\
+\end{longtable}
+
+\paragraph{The deepest term: the monoid $\vec{O}^{\times}\cdot\qQ^{\mathbb{N}}$ (depth 6).}
+This $\Gv$-monoid is the concrete content of the $\Fstarstrip$-prime-strip
+(\S\ref{sec:initial-theta}; Notation Dictionary, \S\ref{sec:notation}). Its two
+immediate prerequisites sit one layer below for complementary reasons. First,
+$\vec{O}^{\times}$ (depth $4$) supplies the ``unit'' direction: it is
+$\cOtimes/\boldsymbol{\mu}$, the units of the local ring with all roots of unity
+divided out, so that the residual group is torsion-free and arithmetic degrees
+behave additively. Following \emph{that} chain down, $\vec{O}^{\times}$ reduces
+to $\cOtimes$ (units, depth $2$) and $\cOmu$ (roots of unity, depth $3$); $\cOmu$
+reduces to $\cOtimes$ and to the depth-$0$ notion $\boldsymbol{\mu}$ of roots of
+unity; $\cOtimes$ reduces to the ring $\cO_{\Fbar_v}$ (depth $1$), which in turn
+rests on the depth-$0$ leaves \emph{ring}, \emph{valuation} and \emph{field}.
+Second, $\qQ$ (depth $5$) supplies the ``value-group'' direction: it is a
+$2\ell$-th root of the Tate parameter $q_v$, hence reduces to the
+\emph{$q$-parameter/Tate curve} (depth $2$ on the ladder) and to
+$\boldsymbol{\mu}_{2\ell}(\cO_{\Fbar_v})$ (depth $4$), which fixes the root up to
+$2\ell$-torsion; $\boldsymbol{\mu}_{2\ell}$ in turn reduces to $\cOmu$ (depth $3$)
+and the prime $\ell$ (depth $0$). The monoid sits strictly above both
+prerequisites because it adds the third datum, the continuous $\Gv$-action, that
+welds units and powers of $\qQ$ into a single object on which the $\Theta$-link
+can act. IUTT introduces precisely this monoid because it is the smallest
+structure simultaneously holding the $q$-pilot data (powers of $\qQ$) and the
+unit indeterminacies that the multiradial algorithm must tolerate \cite{IUTchI}.
+
+\paragraph{The $2\ell$-th root $\qQ$ of the $q$-parameter (depth 5).}
+The Tate parameter $q_v\in K_v^{\times}$ (depth $2$) records the bad
+multiplicative reduction of $E_F$ at $v$ via $E_F(\overline K_v)\cong
+\overline K_v^{\times}/q_v^{\mathbb{Z}}$. IUTT does not work with $q_v$ directly
+but with a $2\ell$-th root $\qQ=\underline q_v$ satisfying
+$\underline q_v^{\,2\ell}=q_v$ (\S\ref{sec:theta-fn}). This forces the second
+prerequisite $\boldsymbol{\mu}_{2\ell}(\cO_{\Fbar_v})$ (depth $4$): the root is
+defined only up to a $2\ell$-th root of unity, so the choice lives in a
+$\boldsymbol{\mu}_{2\ell}$-torsor. The refinement is not cosmetic---it is exactly
+what makes the leading-order theta values $\Theta_v(\underline q_v^{\,2j})\doteq
+\underline q_v^{\,j^2}$ land as honest powers of $\qQ$ indexed by the labels
+$j\in\mathbb{F}_\ell^{\divideontimes}$, producing the discrete Gaussian
+$\{\underline q_v^{\,1},\underline q_v^{\,4},\dots,\underline q_v^{\,(\ell^{\divideontimes})^2}\}$
+whose degree gap over the bare $q$-pilot is the dilation the whole architecture
+must absorb \cite{IUTchII}.

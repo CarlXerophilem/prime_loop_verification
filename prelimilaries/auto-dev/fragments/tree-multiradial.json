@@ -1,0 +1,98 @@
+{
+  "name": "the multiradial representation",
+  "sym": "multiradial rep. (IUTT III, Thm. 3.11)",
+  "depth": 7,
+  "children": [
+    {
+      "name": "mono-analytic core (coric data, shared across the lattice)",
+      "sym": "$\\mathbf{D}^{\\divideontimes}_{>}$",
+      "depth": 6,
+      "children": [
+        {
+          "name": "full poly-isomorphism (choice-free coric identification)",
+          "sym": "$A\\rightrightarrows B$ (all isos)",
+          "depth": 5,
+          "children": [
+            {
+              "name": "poly-isomorphism",
+              "sym": "$A\\rightrightarrows B$",
+              "depth": 4,
+              "children": [
+                {
+                  "name": "poly-morphism (A => B)",
+                  "sym": "$A\\to B$ as a set of maps",
+                  "depth": 3,
+                  "children": [
+                    {
+                      "name": "isomorph",
+                      "sym": "isomorph",
+                      "depth": 2,
+                      "children": [
+                        {
+                          "name": "category / functor (Hom-set, object, morphism)",
+                          "sym": "$\\mathrm{Hom}(A,B)$",
+                          "depth": 1,
+                          "children": [
+                            {
+                              "name": "set",
+                              "sym": "set",
+                              "depth": 0,
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "D*-prime-strip (mono-analytic base data) (see table)",
+          "sym": "$\\mathbf{D}^{\\divideontimes}$",
+          "depth": 4,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "log-shell (the coric container the Theta-pilot is presented inside)",
+      "sym": "log-shell $\\mathcal{I}_v$",
+      "depth": 5,
+      "children": [
+        {
+          "name": "p-adic logarithm of units (see table)",
+          "sym": "$\\log_v:\\mathcal{O}_{K_v}^{\\times}\\to K_v$",
+          "depth": 2,
+          "children": []
+        },
+        {
+          "name": "mono-anabelian reconstruction (see table)",
+          "sym": "$\\Pi\\rightsquigarrow$ scheme",
+          "depth": 3,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Theta-pilot (the object being represented)",
+      "sym": "$\\underline{\\underline{\\Theta}}$ (see table)",
+      "depth": 5,
+      "children": []
+    },
+    {
+      "name": "Ind2 O^times-blurring on the log-shell (the deepest indeterminacy carrier) (see table)",
+      "sym": "$\\mathcal{O}^{\\times}\\curvearrowright\\mathcal{I}_v$",
+      "depth": 6,
+      "children": []
+    },
+    {
+      "name": "Frobenius/etale pictures of the log-theta-lattice (the stage) (see table)",
+      "sym": "$\\cdots\\overset{\\Theta}{\\dashrightarrow}\\mathcal{HT}\\overset{\\Theta}{\\dashrightarrow}\\cdots$",
+      "depth": 6,
+      "children": []
+    }
+  ]
+}

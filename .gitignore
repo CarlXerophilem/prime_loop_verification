@@ -1,1 +1,19 @@
 /.lake
+
+# Machine-local settings and caches.
+/.claude/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# LaTeX intermediates and local conversation exports, not research PDFs.
+/prelimilaries/*.aux
+/prelimilaries/**/*.log
+/prelimilaries/*.out
+/prelimilaries/*.toc
+/prelimilaries/*.fls
+/prelimilaries/*.fdb_latexmk
+/prelimilaries/*.synctex.gz
+/prelimilaries/*-this-session-is-being-continued-from-a-previous-c.txt

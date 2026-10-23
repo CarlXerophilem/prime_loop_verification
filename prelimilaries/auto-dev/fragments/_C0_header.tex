@@ -1,0 +1,95 @@
+% =====================================================================
+%  APPENDIX C — THE REDUCTION TREE  (host-authored header + C.0)
+% =====================================================================
+\newpage
+\section*{Appendix C: The Reduction Tree --- Every IUTT Term Traced to Wikipedia-Basics}
+\addcontentsline{toc}{section}{Appendix C: The Reduction Tree (terminology by depth)}
+\label{sec:reduction-tree}
+
+\subsection*{C.0\quad How to read this appendix: the depth metric}
+\addcontentsline{toc}{subsection}{C.0 The depth metric}
+\label{app:reduce-c0}
+
+The single complaint every newcomer makes about Inter-universal Teichm\"uller
+Theory is lexical: the prose is a dense lattice of named objects
+(\emph{Hodge theaters}, \emph{$\Theta$-links}, \emph{log-shells},
+\emph{multiradial representations}) each of which is defined in terms of three
+or four \emph{other} named objects, so that any single definition, read cold,
+expands into an apparently bottomless regress. This appendix makes that regress
+explicit and \emph{finite}. For every piece of IUTT vocabulary we give: a
+one-line plain definition; the \textbf{reduction chain} that rewrites it in terms
+of simpler objects; a \textbf{depth} number measuring how far that chain runs; and
+the \textbf{motivation}---the problem the term was invented to solve---cited to a
+specific source. Read top-to-bottom, the appendix is a glossary; read
+bottom-to-top, it is a constructive proof that every IUTT term bottoms out in
+mathematics a strong undergraduate already owns.
+
+\begin{keyidea}
+\textbf{The depth metric.} Call a concept a \emph{depth-$0$ leaf} if it has a
+self-contained Wikipedia article that a first-year graduate student already
+understands: \emph{set, group, ring, field, prime number,
+$\mathbb{Z}/\mathbb{Q}/\mathbb{R}/\mathbb{C}$, polynomial, topological space,
+$\mathrm{GL}_2$, the finite field $\mathbb{F}_\ell$}. For any other term $T$,
+write $\mathrm{reduces\text{-}to}(T)$ for its \emph{immediate} prerequisites and set
+\[
+  \operatorname{depth}(T) \;=\; 1 + \max_{P \,\in\, \mathrm{reduces\text{-}to}(T)} \operatorname{depth}(P),
+  \qquad \operatorname{depth}(\text{leaf}) = 0 .
+\]
+Thus $\operatorname{depth}(T)$ is the length of the \emph{longest} path from $T$
+down to a Wikipedia leaf---a measure of conceptual distance, cross-checked
+against both Wikipedia article-existence and the local source tree
+(Mochizuki's papers, Hoshi's survey). The construction enforces one
+\textbf{ordering invariant}: \emph{no term is used before every prerequisite of
+strictly smaller depth has been introduced.} The exposition is therefore a
+topological sort of the reduction tree, and Figure~\ref{fig:depth-ladder} is that
+sort, drawn here as a stack of strata with the deepest objects at the top.
+\end{keyidea}
+
+\begin{center}
+\begin{tikzpicture}[
+  >=stealth,
+  band/.style={draw, rounded corners, align=left, font=\scriptsize,
+               text width=11.4cm, minimum height=9mm, inner sep=4pt},
+  lab/.style={font=\bfseries\footnotesize, anchor=east},
+  up/.style={->, thick, gray!55, shorten >=1pt}
+]
+  \node[band, fill=red!24,     line width=1pt] (d8) {\textbf{Essential logical structure}: the logical \textsc{and} ($\wedge$) / \textsc{or} ($\vee$) relation organizing the $\Theta$-link \cite{EssLgc}};
+  \node[band, fill=red!12, below=2.2mm of d8, line width=1pt] (d7) {\textbf{$\Theta$-link} $\bullet$ \textbf{multiradial representation} $\bullet$ \textbf{three indeterminacies} (Ind1/Ind2/Ind3) $\bullet$ \textbf{log-theta-lattice} $\bullet$ the inequality $|\log\Theta|\le|\log q|\Rightarrow abc$};
+  \node[band, fill=orange!14, below=2.2mm of d7] (d6) {the Frobenius picture / \'etale picture $\bullet$ the mono-analytic core $\bullet$ $V^{\mathrm{bad}}$, the distinguished cusp $\varepsilon$};
+  \node[band, fill=orange!8,  below=2.2mm of d6] (d5) {\textbf{Hodge theaters} ($\Theta$, $\Theta^{\pm\mathrm{ell}}$, NF) $\bullet$ $\Theta$-pilot \& $q$-pilot $\bullet$ \textbf{log-shell} $\bullet$ log-link};
+  \node[band, fill=yellow!18, below=2.2mm of d5] (d4) {\textbf{Prime-strips} ($\mathbf{D},\mathbf{D}^{\divideontimes},\mathbf{F},\mathbf{F}^{\divideontimes}$) $\bullet$ Frobenius-like vs.\ \'etale-like $\bullet$ mono-analytic vs.\ holomorphic $\bullet$ Hodge--Arakelov evaluation $\bullet$ the $j^2$-Gaussian $\bullet$ conjugate synchronization $\bullet$ $\ell$-torsion labels};
+  \node[band, fill=green!14,  below=2.2mm of d4] (d3) {\textbf{Tempered $\pi_1$} $\bullet$ (mono-)anabelian reconstruction $\bullet$ cyclotomic rigidity $\bullet$ \'etale theta function $\bullet$ \textbf{Frobenioid} $\bullet$ poly-morphism \& capsule $\bullet$ field of moduli / $K$-core $\bullet$ $V^{\mathrm{bad}}/V^{\mathrm{good}}$};
+  \node[band, fill=teal!14,   below=2.2mm of d3] (d2) {\textbf{Cyclotome} $\widehat{\mathbb{Z}}(1)$ $\bullet$ local field (MLF/CAF) $\bullet$ \'etale $\pi_1$ $\bullet$ decomposition/inertia $\bullet$ Kummer theory $\bullet$ $H^1$ Galois cohomology $\bullet$ $q$-parameter (Tate curve) $\bullet$ hyperbolic orbicurve};
+  \node[band, fill=blue!12,   below=2.2mm of d2] (d1) {$\widehat{\mathbb{Z}}$ $\bullet$ $p$-adic field $\bullet$ valuation $\bullet$ absolute Galois group $\bullet$ roots of unity $\boldsymbol{\mu}$ $\bullet$ category \& functor $\bullet$ monoid $\bullet$ elliptic curve $\bullet$ cusp $\bullet$ \'etale covering};
+  \node[band, fill=black!6,   below=2.2mm of d1] (d0) {\textbf{Depth-0 (Wikipedia leaves):} set $\bullet$ group $\bullet$ ring $\bullet$ field $\bullet$ prime $\bullet$ $\mathbb{Z},\mathbb{Q},\mathbb{R},\mathbb{C}$ $\bullet$ polynomial $\bullet$ topological space $\bullet$ $\mathrm{GL}_2$ $\bullet$ $\mathbb{F}_\ell$};
+
+  \foreach \a/\b in {d8/d7, d7/d6, d6/d5, d5/d4, d4/d3, d3/d2, d2/d1, d1/d0}
+    \draw[up] (\a.west) to[bend right=55] (\b.west);
+
+  \node[lab, left=5mm of d8] {8};
+  \node[lab, left=5mm of d7] {7};
+  \node[lab, left=5mm of d6] {6};
+  \node[lab, left=5mm of d5] {5};
+  \node[lab, left=5mm of d4] {4};
+  \node[lab, left=5mm of d3] {3};
+  \node[lab, left=5mm of d2] {2};
+  \node[lab, left=5mm of d1] {1};
+  \node[lab, left=5mm of d0] {0};
+\end{tikzpicture}
+\captionof{figure}{The reduction tree as a schematic of its principal strata,
+deepest at top. Each named IUTT object is rewritten in terms of objects in lower
+strata; following any term downward terminates, in a bounded number of steps, at
+the depth-$0$ Wikipedia leaves (bottom band). The band numbers are the
+\emph{coarse} calibration scale; the per-cluster tables and the master index
+(\S\ref{app:reduce-master}) assign each term its \emph{exact} immediate
+prerequisites and depth, which range from $0$ to $8$ and may refine a term's
+position relative to the band shown here.}
+\label{fig:depth-ladder}
+\end{center}
+
+\noindent\textbf{How to read a cluster entry.} Each subsection below treats one
+family of terms. Its table has four columns---\emph{Term}, \emph{Depth},
+\emph{Reduces to} (the immediate prerequisites, not the whole chain), and
+\emph{Why IUTT needs it} (the motivation, cited). The master index in
+\S\ref{app:reduce-master} re-sorts every term by depth so the global
+topological order is visible at a glance.

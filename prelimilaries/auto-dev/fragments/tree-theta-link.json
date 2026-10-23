@@ -1,0 +1,105 @@
+{
+  "name": "the Theta-link",
+  "sym": "$\\Theta$-link $\\HT \\overset{\\Theta}{\\dashrightarrow} \\HT'$",
+  "depth": 7,
+  "children": [
+    {
+      "name": "full Theta^{+-ell}NF-Hodge theater",
+      "sym": "$\\mathcal{HT}^{\\Theta\\pm\\mathrm{ell}}\\mathrm{NF}$",
+      "depth": 6,
+      "children": [
+        {
+          "name": "Theta^{+-ell}-Hodge theater (additive symmetry)",
+          "sym": "$\\mathcal{HT}^{\\Theta\\pm\\mathrm{ell}}$",
+          "depth": 5,
+          "children": [
+            {
+              "name": "D-prime-strip (holomorphic base data)",
+              "sym": "$\\mathbf{D}$-prime-strip",
+              "depth": 4,
+              "children": [
+                {
+                  "name": "tempered fundamental group",
+                  "sym": "$\\pi_1^{\\mathrm{tp}}$",
+                  "depth": 3,
+                  "children": [
+                    {
+                      "name": "once-punctured elliptic curve",
+                      "sym": "$X_F = E_F \\setminus \\{O\\}$",
+                      "depth": 2,
+                      "children": [
+                        {
+                          "name": "elliptic curve over F",
+                          "sym": "$E_F$",
+                          "depth": 1,
+                          "children": [
+                            {
+                              "name": "field",
+                              "sym": "field",
+                              "depth": 0,
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "NF-Hodge theater (multiplicative symmetry)",
+          "sym": "$\\mathcal{HT}^{\\mathrm{NF}}$ (see table)",
+          "depth": 5,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Theta-pilot object",
+      "sym": "$\\underline{\\underline{\\Theta}}$",
+      "depth": 5,
+      "children": [
+        {
+          "name": "Hodge-Arakelov evaluation / j^2-Gaussian",
+          "sym": "$\\{\\underline q_v^{\\,j^2}\\}$ (see table)",
+          "depth": 4,
+          "children": []
+        },
+        {
+          "name": "etale theta function",
+          "sym": "$\\vec{\\boldsymbol{\\Theta}}_v$ (see table)",
+          "depth": 4,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "q-pilot object",
+      "sym": "$\\underline{\\underline{q}}$",
+      "depth": 5,
+      "children": [
+        {
+          "name": "F*-prime-strip / global realified Frobenioid",
+          "sym": "$\\mathbf{F}^{\\divideontimes}$ (see table)",
+          "depth": 4,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "full poly-isomorphism",
+      "sym": "full poly-iso $\\rightrightarrows$ (see table)",
+      "depth": 5,
+      "children": []
+    },
+    {
+      "name": "mutually alien copies",
+      "sym": "mutually alien copies (see table)",
+      "depth": 4,
+      "children": []
+    }
+  ]
+}

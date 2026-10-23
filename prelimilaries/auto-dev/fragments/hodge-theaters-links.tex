@@ -1,0 +1,96 @@
+% =====================================================================
+%  FRAGMENT: hodge-theaters-links
+%  Cluster: Hodge Theaters, the Theta-Link and the Log-Link
+%  Subsection-level only. Uses ONLY pre-existing macros / bibkeys.
+% =====================================================================
+\subsection{Hodge Theaters, the $\Theta$-Link and the Log-Link}
+\label{app:reduce-hodge-theaters-links}
+
+This cluster sits at the structural summit of the construction: a
+\emph{Hodge theater} is the self-contained ``miniature model of scheme
+theory'' that bundles, at one arithmetic holomorphic structure, every
+datum needed to run the comparison---the local and global Frobenioids,
+the $\FLdag$- and $\FLstar$-symmetry bookkeeping, and the two
+\emph{pilot} objects ($\qpilot$, $\Thpilot$) that measure degeneration
+and theta-dilation. The two \emph{links} are the only morphisms allowed
+to leave a theater: the \emph{$\Theta$-link} glues the theta-side of one
+theater to the $q$-side of the next (a non-ring-theoretic
+identification, hence ``inter-universal''), and the \emph{log-link}
+rotates additive into multiplicative data, producing the \emph{coric}
+\emph{log-shell} in which the final inequality is measured
+(\S\ref{sec:hodge-theaters}, \S\ref{sec:theta-link},
+\S\ref{sec:log-theta-lattice}). Every term here reduces to the
+prime-strip / Frobenioid layer (depth~4) of \S\ref{sec:prime-strips},
+so the cluster spans depths~5--8: the individual theaters, pilots,
+log-link and log-shell sit at depth~5; the fully glued
+$\HTellNF$ at depth~6; the $\Theta$-link, which relates two such
+theaters, at depth~7; and the AND/OR \emph{logical} characterization of
+that link---the crux of the Scholze--Stix dispute---one level higher
+still.
+
+\begin{longtable}{p{2.7cm} c p{3.8cm} p{5.0cm}}
+\toprule
+\textbf{Term (symbol)} & \textbf{Depth} & \textbf{Reduces to} & \textbf{Why IUTT needs it (motivation)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\Theta$-Hodge theater ($\HTTheta$) & 5 & $\Fstrip$-prime-strips ($\to$ Frobenioid, prime-strip; depth 4); $\Fmod$-Frobenioid; $\Vbad/\Vgood$ split & The first package of local split Frobenioids $\{\Fstrip_v\}$ plus a global number-field Frobenioid; it is the minimal container in which the theta function and $q$-parameters can both be expressed Frobenius-theoretically \cite{IUTchI}. \\
+$\Theta^{\pm\mathrm{ell}}$-Hodge theater ($\mathcal{HT}^{\Theta\pm\mathrm{ell}}$) & 5 & $\Dstrip$-prime-strips (depth 4); $\FLdag$ additive symmetry / $\ell$-torsion labels (depth 4); $\BCat{\XK}^0$ & Bookkeeping device for the \emph{additive} $\FLdag$-symmetry: it assigns a $\Dstrip$-prime-strip to each label $-\lstar,\dots,0,\dots,\lstar$, realizing the geometry of $\ell$-torsion needed for Hodge--Arakelov evaluation \cite{IUTchI}. \\
+$\NF$-Hodge theater ($\mathcal{HT}^{\mathrm{NF}}$) & 5 & $\Dstrip$-prime-strips (depth 4); $\FLstar$ multiplicative symmetry (depth 4); $\BCat{\CK}^0$ & Bookkeeping device for the \emph{multiplicative} $\FLstar$-symmetry on labels $1,\dots,\lstar$; it is what lets the global number-field structure descend compatibly to each $\ell$-torsion label \cite{IUTchI}. \\
+full $\Theta^{\pm\mathrm{ell}}\NF$-Hodge theater ($\HTellNF$) & 6 & $\Theta^{\pm\mathrm{ell}}$-HT (depth 5); $\NF$-HT (depth 5); gluing $0=\pm\varepsilon\leftrightarrow j$ & The single ``universe'' obtained by gluing the additive and multiplicative theaters along the label identification; it holds \emph{all} data at one holomorphic structure and is the object the links act on \cite{IUTchI}. \\
+$q$-pilot ($\qpilot$) & 5 & $q$-parameter/Tate curve (depth 2); $\Fstarstrip$-prime-strip / global realified Frobenioid (depth 4) & Encodes the Tate parameters $\{\qQ\}_{v\in\Vbad}$ as a Frobenius-like object; it is the ``$49$'' of the $49$-and-$7$ analogy and the source/codomain reference whose log-volume is $-|\log q|$ \cite{IUTchI}. \\
+$\Theta$-pilot ($\Thpilot$) & 5 & \'etale theta function (depth 3); Hodge--Arakelov evaluation / $j^2$-Gaussian (depth 4); $\Fstarstrip$-prime-strip (depth 4) & Encodes the theta values $\{\Theta_v(\qQ^{\,j})\}_{j=1}^{\lstar}$; its arithmetic degree is $\sim j^2$ times the $q$-pilot's, and its log-volume $-|\log\Theta|$ is the left side of the spine inequality \cite{IUTchI}. \\
+the $\Theta$-link ($\thetalink$) & 7 & $\HTellNF$ (depth 6); $\Thpilot,\qpilot$ (depth 5); full poly-isomorphism (depth 3); mutually alien copies & The full poly-isomorphism $\Fthtstrip\rightrightarrows\Fmodstrip'$ identifying $\thetavec_v\leftrightarrow\qQ'$; it glues distinct theaters \emph{outside} ring theory, the move whose log-volume yields $abc$ \cite{IUTchI}. \\
+the log-link ($\loglink$) & 5 & $p$-adic logarithm (depth 2); $\Fstrip$-prime-strips (depth 4); rotation of additive/multiplicative dimensions & Applies $\log_v$ at every $v$ to turn unit (additive) data into value-group (multiplicative) data; the arithmetic analogue of Frobenius, and the vertical arrow of the log-theta-lattice \cite{IUTchIII}. \\
+the log-shell ($\Ish_v$) & 5 & $p$-adic logarithm of units (depth 2); mono-analytic vs.\ holomorphic (depth 4); mono-anabelian reconstruction (depth 3) & The compact $\cO_{K_v}$-module $\tfrac{1}{2p}\log_v(\cO_{K_v}^{\times})$; being mono-anabelianly reconstructible it is \emph{coric}---``the same'' container in every theater, the IUTT analogue of $\mathbb{Z}$ \cite{IUTchIII}. \\
+logical AND/OR structure of the $\Theta$-link ($\AND$ vs.\ $\ORr$) & 8 & the $\Theta$-link (depth 7); mutually alien copies; propositional logic ($\AND,\ORr$; standard) & The link asserts $\thetavec_v\cong\qQ$ \emph{and} preserves unit data simultaneously ($\AND$), not alternatively ($\ORr$); whether collapsing this $\AND$ to $\ORr$ is faithful is the entire Scholze--Stix dispute \cite{EssLgc}. \\
+\end{longtable}
+
+\paragraph{The $\Theta$-link (depth 7).}
+The $\Theta$-link is the deepest \emph{morphism} of the cluster. Its
+immediate prerequisite is the fully glued $\HTellNF$ (depth~6), because
+the link is a relation \emph{between two} such theaters, $\HTellNF
+\thetalink \HTellNF'$, built from the same initial $\Theta$-data. One
+layer down, $\HTellNF$ is itself glued from a $\Theta^{\pm\mathrm{ell}}$-
+and an $\NF$-Hodge theater (depth~5) by identifying the
+$0=\pm\varepsilon$ label of the additive side with a chosen
+$j\in\FLstar$ on the multiplicative side; each of those theaters in turn
+assembles $\Dstrip$- and $\Fstrip$-prime-strips (depth~4) carrying
+Frobenioids (depth~3) over tempered/\'etale base categories. The other
+immediate prerequisites are the two \emph{pilots} (depth~5): concretely
+the link is the \emph{full poly-isomorphism} (depth~3, a collection of
+\emph{all} isomorphisms) of $\Fstarstrip$-prime-strips
+$\Fthtstrip\rightrightarrows\Fmodstrip'$, where $\Fthtstrip$ is built
+from the $\Theta$-pilot (the theta function, additive/geometric data)
+and $\Fmodstrip'$ from the $q$-pilot (the Tate parameters,
+multiplicative/arithmetic data). Following these chains down reaches the
+depth-2 leaves---the Tate $q$-parameter (depth 2, from elliptic curve and
+$p$-adic field at depth 1) and the \'etale theta function (depth 3, from
+theta/Kummer theory)---and ultimately the depth-0 Wikipedia leaves group,
+field, prime, and the elliptic curve. The reason IUTT introduces the link
+at all is that the identification $\thetavec_v\leftrightarrow\qQ$ is
+\emph{incompatible} with the additive part of the ring structures on
+either side: no scheme morphism can effect it, so the only objects living
+simultaneously on both sides are topological groups and monoids---``the''
+inter-universal step \cite{IUTchI,Alien}.
+
+\paragraph{The AND/OR structure of the $\Theta$-link (depth 8).}
+One level above the link sits its \emph{logical} characterization, which
+is why the cluster tops out at depth~8. The point is not new mathematics
+but a precise reading of the link: it is a \textbf{logical AND}
+($\AND$)---it simultaneously asserts the value-group identification
+$\thetavec_v\cong\qQ$ \emph{and} the preservation of the unit-group data,
+on \emph{mutually alien copies} that are isomorphic as abstract structures
+yet must be kept logically distinct (like two photographs of one object in
+different coordinate systems). Its immediate prerequisite is therefore the
+$\Theta$-link itself (depth~7), together with the notion of mutually alien
+copies and bare propositional logic ($\AND,\ORr$; standard, depth~0).
+The motivation for isolating this layer is entirely foundational: the
+Scholze--Stix critique \cite{SS2018} amounts to a simplification that
+collapses the $\AND$ into an \textbf{OR} ($\ORr$)---treating the two sides
+as interchangeable rather than simultaneously asserted---and Mochizuki's
+reply \cite{EssLgc} is that this collapse is \emph{not} faithful to the
+definition. The entire dispute about IUTT's internal consistency lives at
+this depth, above all the scheme-theoretic and Frobenioid-theoretic
+machinery that the link is built from.

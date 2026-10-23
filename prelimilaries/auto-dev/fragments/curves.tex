@@ -1,0 +1,89 @@
+% =====================================================================
+%  CLUSTER: curves  —  "Curves and Orbicurves"
+%  Subsection fragment for Appendix C (reduction tree). Subsection-level
+%  content only; uses existing macros only.
+% =====================================================================
+\subsection{Curves and Orbicurves}
+\label{app:reduce-curves}
+
+The geometric input to inter-universal Teichm\"uller theory is not a bare
+elliptic curve but a carefully engineered tower of curves, punctured curves,
+orbicurves and their degree-$\ell$ coverings. Their single conceptual job is
+to convert the Diophantine content of the Szpiro/$abc$ inequality into a
+\emph{rigid anabelian geometry} that an arithmetic fundamental group can see:
+the elliptic curve $\EF$ supplies the $q$-parameters whose degrees the
+$\Theta$-link will compare, the puncture and the $\{\pm1\}$-quotient strip away
+the irrelevant automorphisms, the $\ell$-torsion field $K$ and the rank-$1$
+quotient $Q$ install the combinatorial $\Fl$-labels, and the coverings
+$\Xvbar,\Xvtilde,\XKh,\CKh$ together with the distinguished cusp
+$\underline{\varepsilon}$ pin down exactly where the \'etale theta function is
+to be evaluated (\S\ref{sec:initial-theta}, \S\ref{sec:theta-fn}). The cluster
+spans depths $1$ (the elliptic curve, a Wikipedia leaf) through $7$ (the
+distinguished cusp, which presupposes the entire covering tower).
+
+\begin{longtable}{p{2.7cm} c p{3.8cm} p{5.0cm}}
+\toprule
+\textbf{Term (symbol)} & \textbf{Depth} & \textbf{Reduces to} & \textbf{Why IUTT needs it (motivation)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\EF$ (elliptic curve) & 1 & elliptic curve (standard); number field $F$; group law on a cubic & The arithmetic object whose Szpiro inequality $abc$ would bound; its $q$-parameters at bad primes carry the degree data the $\Theta$-link manipulates \cite{IUTchI}. \\
+$\XF$ (once-punctured elliptic curve) & 2 & $\EF$; deleting the origin $O$ (a cusp) & Removing $O$ makes $\XF=\EF\setminus\{O\}$ a \emph{hyperbolic} curve of type $(1,1)$, so its tempered/\'etale $\pi_1$ is anabelian-rigid enough to reconstruct the geometry group-theoretically \cite{IUTchI}. \\
+$\CF$ (hyperbolic orbicurve) & 3 & $\XF$; stack-theoretic quotient by $\{\pm1\}$ & The involution $[-1]$ is the only nontrivial automorphism of $\XF$; passing to the orbicurve $\CF=[\XF/\{\pm1\}]$ removes that ambiguity so the construction is canonical \cite{IUTchI}. \\
+$\XK$ & 3 & $\XF$; base-change to $K=F(\EF[\ell])$ & Base-changing to the $\ell$-torsion field $K$ trivialises the Galois action on $\EF[\ell]$, exposing the $\Fl$-structure needed for the $\ell$-labels \cite{IUTchI}. \\
+$Q$ (rank-$1$ quotient of $E_K[\ell]$) & 3 & $\EF[\ell]\cong\Fl^{\oplus2}$; quotient $\cong\mathbb{Z}/\ell\mathbb{Z}$; $\GL_2(\Fl)$-action & A choice of rank-one quotient $\EF[\ell]\twoheadrightarrow Q$ singles out one ``direction'' of $\ell$-torsion, which determines the degree-$\ell$ coverings and the distinguished cusp \cite{IUTchI}. \\
+$\CK$ ($K$-core) & 4 & $\CF$; base-change to $K$; $K$-core condition \cite{CanLift} & The $K$-core hypothesis guarantees $\CK$ has no further descent, giving the maximal anabelian rigidity required by the reconstruction algorithms of \cite{AbsTopIII}. \\
+$\Xvtilde$ (covering at good $v$) & 4 & $\XK$; degree-$\ell$ \'etale covering from $Q$; good reduction & At $v\in\Vgood$ there is no theta function, so the local covering is the finite \'etale degree-$\ell$ cover cut out directly by the rank-one quotient $Q$ \cite{IUTchI}. \\
+$\Xvbar$ (covering at bad $v$) & 4 & \'etale theta fn \cite{EtTh}; tempered $\pi_1$; $q$-parameter / Tate curve & At $v\in\Vbad$ the theta function exists; extracting its $\ell$-th root yields the tempered covering $\Xvbar$ on which $\thetasym$ is single-valued \cite{EtTh}. \\
+$\XKh$ (degree-$\ell$ \'etale covering) & 5 & $\XK$; $Q$; local coverings $\Xvbar$ (bad), $\Xvtilde$ (good) & The global degree-$\ell$ cover of type $(1,\ell\text{-tors})$, determined by $Q$ over $\XK$ and compatible with the local coverings $\Xvbar,\Xvtilde$ that it interpolates across all $v$ \cite{IUTchI}. \\
+$\CKh$ (degree-$\ell$ \'etale covering) & 6 & $\CK$; $\XKh$; $Q$; cusps $\leftrightarrow\FLstar$-orbits & The orbicurve cover whose cusps are identified with $\FLstar$-orbits of $\EF[\ell]\setminus\{O\}$; this identification is what assigns the $\ell$-labels to cusps \cite{IUTchI}. \\
+$\underline{\varepsilon}$ (the cusp) & 7 & $\CKh$ and its cusps; canonical generator of $Q$ & The distinguished cusp picking out the canonical generator (up to $\pm1$) of $Q$; it is the point about which the $\Theta$-link is organised at each bad prime \cite{IUTchI}. \\
+\end{longtable}
+
+\paragraph{The distinguished cusp $\underline{\varepsilon}$ (depth 7).}
+This is the deepest term in the cluster, and its reduction chain threads through
+almost every other curve here. Immediately below $\underline\varepsilon$ sits
+$\CKh$ (depth 6): $\underline\varepsilon$ is by definition a cusp \emph{of} the
+covering orbicurve $\CKh$, distinguished among all cusps by corresponding, under
+the natural bijection between cusps of $\CKh$ and $\FLstar$-orbits of
+$\EF[\ell]\setminus\{O\}$, to the canonical generator (up to $\pm1$) of the
+rank-one quotient $Q$ (\S\ref{sec:initial-theta}, component (f)). Thus its two
+immediate prerequisites are $\CKh$ and $Q$. One layer down, $\CKh$ (depth 6)
+reduces to the $K$-core $\CK$ (depth 4) and to the once-punctured cover $\XKh$
+(depth 5), because $\CKh$ is the degree-$\ell$ \'etale covering of $\CK$ whose
+cusp combinatorics is read off from $\XKh$. The global cover $\XKh$ (depth 5) is
+determined by $\XK$ (depth 3) and the rank-one quotient $Q$ (depth 3), but it is
+required to be compatible with the prescribed \emph{local} coverings $\Xvbar$
+(bad, depth 4) and $\Xvtilde$ (good, depth 4) that it interpolates; taking the
+longest of these prerequisites gives $\XKh$ depth $1+4=5$. Continuing down, the
+bad-prime cover $\Xvbar$ (depth 4) reduces to the \'etale theta function
+(depth 3), the tempered $\pi_1$ (depth 3) and the $q$-parameter (depth 2), while
+$\XK$ reduces to $\XF$ (depth 2) by base-change to $K=F(\EF[\ell])$, and $Q$
+reduces to the $\ell$-torsion module $\EF[\ell]\cong\Fl^{\oplus2}$ with its
+$\GL_2(\Fl)$-action. Then $\XF$ reduces to the elliptic curve $\EF$ (depth 1) by
+deleting the origin, and $\EF$ reduces to the depth-$0$ Wikipedia leaves
+``elliptic curve'', ``number field'', and ``group''. The chain
+$\underline\varepsilon\to\CKh\to\XKh\to\Xvbar\to(\text{\'etale theta fn})\to
+\cdots\to(\text{leaf})$ has length $7$, fixing the depth. IUTT introduces $\underline\varepsilon$ because the
+evaluation of the \'etale theta function, and hence the whole $\Theta$-link, must
+be anchored at one geometrically canonical point determined purely by the
+$\ell$-torsion combinatorics \cite{IUTchI,EtTh}.
+
+\paragraph{The bad-prime covering $\Xvbar$ (depth 4).}
+At a valuation $v\in\Vbad$ the elliptic curve $\EF\times_FK_v$ is a Tate curve
+$\overline K_v^{\times}/q_v^{\mathbb{Z}}$ with Tate parameter $q_v$
+(\S\ref{sec:elliptic-data}), and the \'etale theta function $\thetasym$ of
+\cite{EtTh} lives on a tempered covering. The covering $\Xvbar=\underline X_v$ is
+obtained by extracting an $\ell$-th root of $\thetasym$, which is a degree-$\ell$
+\emph{tempered} (not merely finite \'etale) covering --- hence its three
+immediate prerequisites are the \'etale theta function (ladder depth 3), the
+tempered fundamental group $\Pitp{v}$ (depth 3), and the $q$-parameter / Tate
+curve structure (depth 2). The tempered $\pi_1$ in turn reduces to ordinary
+\'etale $\pi_1$ plus the discrete (non-profinite) covers detected by the dual
+graph of the N\'eron polygon; the $q$-parameter reduces to the valuation theory
+of the local field $K_v$. Taking the longest of these chains down to a
+depth-$0$ leaf gives depth $4$. The point of $\Xvbar$ is that it is the unique
+local geometry on which the theta function is single-valued, so that its values
+$\Theta_v(\underline q_v^{\,j})$ at the $\ell$-torsion translates can be read off
+and packaged into the $\Theta$-pilot object \cite{EtTh,IUTchI}.
